@@ -1,12 +1,12 @@
 // Jeu « Les jumeaux » (cahier 7.9, demandé le 2026-11-08) : la carte A montre 4 dessins, la carte B 4 mots
 // (haut-parleurs, ou mots écrits dans la version sans son). Un seul mot de B va avec un dessin de A : l'enfant touche ce dessin.
 // 8 manches, un jumeau différent à chaque fois. Version difficile : 6 + 6. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=f6ed3824';
-import { cheminSon } from './donnees.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { visuel } from './cartes.js?v=f6ed3824';
-import { melanger, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
+import { el, icone, muet } from './outils.js?v=73c56d26';
+import { cheminSon } from './donnees.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { visuel } from './cartes.js?v=73c56d26';
+import { melanger, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
 
 const MANCHES = 8;
 const utilisables = (contenu) => contenu.mots.filter((m) => m.son || muet); // version muette : le mot est écrit
@@ -105,7 +105,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-jumeaux.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-jumeaux.css?v=f6ed3824' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-jumeaux.css?v=73c56d26' }));
   }
 }
 
@@ -127,7 +127,6 @@ function manche(q, ctx, rang, total, fin) {
   const motsB = q.b.map((m, k) => {
     const lecteur = muet ? null : creerLecteur(cheminSon(m, dossier), { nom: `le mot ${FORMES[k][0]}`, avecBarre: false, lent: false });
     const bloc = el('div', { class: 'mot-jumeaux' }, muet ? el('span', { class: 'mot', lang: langue }, m.mot) : forme(k), lecteur || '');
-    bloc.lecteur = lecteur;
     return bloc;
   });
   const bJumeau = motsB[q.b.indexOf(q.jumeau)];
@@ -150,7 +149,6 @@ function manche(q, ctx, rang, total, fin) {
       bJumeau.append(el('span', { class: 'marque-ex' }, icone('coche')));
       dire('sourire', bravo(), 'content');
       relier(b, bJumeau);
-      bJumeau.lecteur?.jouer(); // le jumeau prononcé, juste après le toucher (permis sur iPhone)
       suite.hidden = false;
       suite.focus();
       return;

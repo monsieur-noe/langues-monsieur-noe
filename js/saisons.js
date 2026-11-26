@@ -3,8 +3,9 @@
 // Pendant une fête de contenu/fetes.txt : frise de la fête et, autour du jour même, un message dans la langue du site.
 // À l'arrivée sur le site (accueil, écran 1) : une seule pluie de motifs, environ 4 s, coupée si l'appareil demande moins d'animations.
 // Aperçu pour l'enseignant (page de contrôle) : ?fete=noel ou ?saison=hiver dans l'adresse.
-import { chargerTexte, lireFetes } from './donnees.js?v=f6ed3824';
-import { parametre } from './outils.js?v=f6ed3824';
+import { chargerTexte, lireFetes } from './donnees.js?v=73c56d26';
+import { parametre } from './outils.js?v=73c56d26';
+import { porterFete } from './heros.js?v=73c56d26';
 
 export const SAISONS = ['hiver', 'printemps', 'ete', 'automne'];
 export const saisonDe = (mois) => SAISONS[Math.floor(((mois + 1) % 12) / 3)]; // déc.-fév. hiver, mars-mai printemps…
@@ -29,6 +30,9 @@ const MOTIFS = {
   oeuf: '<path d="M12 2.5c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.4"/><path d="M5.3 12.5 8 10.5l2.7 2 2.6-2 2.7 2 2.7-2" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="9" cy="16.5" r="1" fill="#facc15"/><circle cx="14.5" cy="17" r="1" fill="#facc15"/>',
   cloche: '<path d="M12 3.5c-3.5 0-5.5 3-5.5 6.5v4L4.5 17h15l-2-3v-4c0-3.5-2-6.5-5.5-6.5z" fill="#facc15" stroke="#a16207" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="19" r="1.8" fill="#a16207"/><path d="M10 3.5c.5-1.2 3.5-1.2 4 0" fill="none" stroke="#dc2626" stroke-width="1.6"/>',
   ballon: '<path d="M12 2.5c3.6 0 6 2.8 6 6.3 0 4-3.3 7.2-6 7.2s-6-3.2-6-7.2c0-3.5 2.4-6.3 6-6.3z" fill="#ef4444" stroke="#991b1b" stroke-width="1.4"/><path d="M11 16h2l-1 1.5z" fill="#991b1b"/><path d="M12 17.5c-1 1.5 1 2.5 0 4.5" fill="none" stroke="#4f5a72" stroke-width="1.2"/>',
+  cartable: '<path d="M9 6V4.5h6V6" fill="none" stroke="#7c2d12" stroke-width="1.6"/><rect x="3.5" y="6" width="17" height="14" rx="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4"/><path d="M3.5 11h17" stroke="#7f1d1d" stroke-width="1.4"/><rect x="10" y="9.5" width="4" height="3" rx=".8" fill="#facc15" stroke="#a16207" stroke-width="1"/>',
+  crayon: '<path d="M4 20l1.2-4.6L16.5 4.1a2.1 2.1 0 0 1 3 3L8.2 18.4z" fill="#facc15" stroke="#a16207" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 20l1.2-4.6 3 3z" fill="#fde68a" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/><path d="M15 5.6l3 3" stroke="#a16207" stroke-width="1.4"/><path d="M16.5 4.1a2.1 2.1 0 0 1 3 3l-1 1-3-3z" fill="#f472b6" stroke="#a16207" stroke-width="1.2"/>',
+  cadeau: '<rect x="3.5" y="9" width="17" height="12" rx="1.2" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.4"/><rect x="2.5" y="6.5" width="19" height="4" rx="1" fill="#f87171" stroke="#7f1d1d" stroke-width="1.4"/><path d="M12 6.5V21" stroke="#facc15" stroke-width="2.6"/><path d="M12 6.5C10 3 6.5 3 7 5.2c.4 1.4 3 1.3 5 1.3zM12 6.5c2-3.5 5.5-3.5 5-1.3-.4 1.4-3 1.3-5 1.3z" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>',
   'ballon-bleu': '<path d="M12 2.5c3.6 0 6 2.8 6 6.3 0 4-3.3 7.2-6 7.2s-6-3.2-6-7.2c0-3.5 2.4-6.3 6-6.3z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.4"/><path d="M11 16h2l-1 1.5z" fill="#1e3a8a"/><path d="M12 17.5c-1 1.5 1 2.5 0 4.5" fill="none" stroke="#4f5a72" stroke-width="1.2"/>',
 };
 
@@ -45,6 +49,7 @@ export const THEMES = {
   carnaval: { frise: ['confettis', 'ballon'], pluie: ['confettis'], trajet: 'tombe', message: { nl: 'Prettig carnaval!', en: 'Happy carnival!', fr: 'Bon carnaval !' } },
   paques: { frise: ['oeuf', 'cloche'], pluie: ['oeuf', 'cloche'], trajet: 'tombe', message: { nl: 'Vrolijk Pasen!', en: 'Happy Easter!', fr: 'Joyeuses Pâques !' } },
   'fin-annee': { frise: ['ballon', 'soleil', 'ballon-bleu'], pluie: ['ballon', 'ballon-bleu'], trajet: 'monte', message: { nl: 'Fijne vakantie!', en: 'Have a great summer!', fr: 'Bonnes vacances !' } },
+  rentree: { frise: ['cartable', 'crayon'], pluie: ['crayon', 'cartable'], trajet: 'tombe', message: { nl: 'Welkom terug!', en: 'Welcome back!', fr: 'Bon retour à l\'école !' } },
 };
 
 // Minuit, n jours plus tard (par le calendrier : juste même au changement d'heure).
@@ -60,7 +65,7 @@ export function themeDuJour(fetes, date = new Date()) {
   };
 }
 
-function dessin(nom, attributs = {}) {
+export function dessin(nom, attributs = {}) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   for (const [k, v] of Object.entries(attributs)) svg.setAttribute(k, v);
@@ -131,21 +136,47 @@ function message(theme, nom, langue) {
   return ligne;
 }
 
+// Aperçu de l'enseignant (page de contrôle) : ?saison=hiver ou ?fete=noel dans l'adresse.
+function apercu() {
+  const saisonVoulue = SAISONS.includes(parametre('saison')) && parametre('saison');
+  const feteVoulue = THEMES[parametre('fete')]?.message && parametre('fete');
+  const moisFete = { halloween: 9, 'saint-nicolas': 11, noel: 11, 'nouvel-an': 0, carnaval: 1, paques: 2, 'fin-annee': 5, rentree: 8 }[feteVoulue];
+  return { saisonVoulue, feteVoulue, saison: saisonVoulue || saisonDe(moisFete ?? new Date().getMonth()) }; // l'aperçu d'une fête prend sa saison
+}
+
+// Saison et fête du jour pour toute la page (fichier des fêtes lu une seule fois) : habillage, boss, héros.
+let jourDuSite;
+export function leJour() {
+  jourDuSite ??= (async () => {
+    const { saisonVoulue, feteVoulue, saison } = apercu();
+    let jour;
+    if (saisonVoulue) jour = { saison, fete: '', message: false };
+    else if (feteVoulue) jour = { saison, fete: feteVoulue, message: true };
+    else {
+      try {
+        jour = themeDuJour(lireFetes(await chargerTexte('contenu/fetes.txt')).fetes);
+      } catch {
+        jour = themeDuJour([]); // pas de fichier : seulement les saisons
+      }
+    }
+    porterFete(jour.fete); // accessoire de fête du héros (site seulement)
+    return jour;
+  })();
+  return jourDuSite;
+}
+
+// Objet de fête posé à côté du boss pendant une fête (les dessins des boss sont trop différents pour un chapeau).
+export const OBJET_BOSS = { halloween: 'citrouille', 'saint-nicolas': 'mandarine', noel: 'cadeau', 'nouvel-an': 'etoile', carnaval: 'ballon', paques: 'oeuf', 'fin-annee': 'ballon-bleu', rentree: 'cartable' };
+export async function objetDeFete(monstre) {
+  const { fete } = await leJour();
+  if (OBJET_BOSS[fete]) monstre.append(dessin(OBJET_BOSS[fete], { class: 'objet-fete', 'aria-hidden': 'true' }));
+}
+
 // Habille la page : à appeler une fois. `langue` : celle du site (vide à l'accueil avant le choix). `arrivee` : jouer la pluie.
 // `annonce` : le message de fête (accueil seulement : sur la page de chapitre, il ferait descendre les cartes et le combat sous l'écran du téléphone).
 export async function habiller({ langue = '', arrivee = false, annonce = true } = {}) {
-  // Aperçu de l'enseignant (page de contrôle) : ?saison=hiver ou ?fete=noel.
-  const saisonVoulue = SAISONS.includes(parametre('saison')) && parametre('saison');
-  const feteVoulue = THEMES[parametre('fete')]?.message && parametre('fete');
-  const moisFete = { halloween: 9, 'saint-nicolas': 11, noel: 11, 'nouvel-an': 0, carnaval: 1, paques: 2, 'fin-annee': 5 }[feteVoulue];
-  const saison = saisonVoulue || saisonDe(moisFete ?? new Date().getMonth()); // l'aperçu d'une fête prend sa saison
-  document.documentElement.dataset.saison = saison; // tout de suite, avant de lire le fichier des fêtes
-  let fetes = [];
-  try {
-    fetes = lireFetes(await chargerTexte('contenu/fetes.txt')).fetes;
-  } catch { /* pas de fichier : seulement les saisons */ }
-  const jour = saisonVoulue ? { saison, fete: '', message: false }
-    : feteVoulue ? { saison, fete: feteVoulue, message: true } : themeDuJour(fetes);
+  document.documentElement.dataset.saison = apercu().saison; // tout de suite, avant de lire le fichier des fêtes
+  const jour = await leJour();
   const theme = THEMES[jour.fete || jour.saison];
   const entete = document.querySelector('.marque');
   if (entete) entete.append(frise(theme.frise));

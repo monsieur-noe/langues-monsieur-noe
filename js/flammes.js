@@ -2,9 +2,9 @@
 // la flamme du jour. Samedi et dimanche peuvent en allumer une, mais ne cassent jamais la série. Un jour de semaine
 // manqué se rattrape jusqu'au jour de semaine suivant compris, en finissant deux chapitres différents le même jour.
 // Seule mémoire du site (cahier §2 et §10) : gardée sur l'appareil, jamais envoyée. Navigateur qui refuse : rien ne s'affiche.
-import { el, icone, parametre } from './outils.js?v=f6ed3824';
-import { fete } from './exercices.js?v=f6ed3824'; // pluie d'étoiles des paliers
-import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=f6ed3824'; // récompenses du héros (§7.12)
+import { el, icone, parametre } from './outils.js?v=73c56d26';
+import { fete } from './exercices.js?v=73c56d26'; // pluie d'étoiles des paliers
+import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=73c56d26'; // récompenses du héros (§7.12)
 
 const CLE = 'flammes';
 const JOURS = ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'];
@@ -212,6 +212,8 @@ export function allumerFlamme(auj = jour()) {
   const { etat: neuf, allumee, sauvee, avant, apres: n } = noter(etat, auj, chapitre);
   if (!ecrire(neuf)) return '';
   const { aSauver } = serie(neuf.jours, auj);
+  // Flamme déjà allumée aujourd'hui, rien de neuf : pas d'encadré dans le bilan, l'accueil la montre (demande du 2026-11-26).
+  if (!allumee && !sauvee && !aSauver) return '';
   const atteint = franchi(avant, n); // palier du jour : son nom en titre, et la pluie d'étoiles
   const titre = atteint ? atteint.fete : sauvee ? 'Ta série est sauvée !' : allumee ? 'Ta flamme du jour brille !' : 'Ta flamme brille déjà aujourd\'hui.';
   // Rattrapage en cours : un bouton ramène à la liste des chapitres de l'année, pour en choisir un autre (v1.90).

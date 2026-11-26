@@ -1,13 +1,13 @@
 // Jeu « Le cadenas à images » (cahier 7.9) : on écoute 3 mots (version sans son : on les lit), puis on règle
 // les 3 roues du cadenas sur leurs images, dans l'ordre, et on touche « Ouvrir ». 5 cadenas par partie.
 // Rien ne sonne seul : les 3 mots partent au toucher de « Écouter » (un seul lecteur, les sons à la suite).
-import { el, icone, muet } from './outils.js?v=f6ed3824';
-import { cheminSon } from './donnees.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { visuel } from './cartes.js?v=f6ed3824';
-import { melanger, bilanEntraine, bravo, fete } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
-import { motsDuLoto } from './jeu-loto.js?v=f6ed3824'; // mêmes mots que le loto : indice visuel, son, indices tous différents
+import { el, icone, muet } from './outils.js?v=73c56d26';
+import { cheminSon } from './donnees.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { visuel } from './cartes.js?v=73c56d26';
+import { melanger, bilanEntraine, bravo, fete } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
+import { motsDuLoto } from './jeu-loto.js?v=73c56d26'; // mêmes mots que le loto : indice visuel, son, indices tous différents
 
 const NOMBRE = 5; // cadenas par partie
 const TAILLE = 6; // images par roue : les 3 mots du code et 3 leurres
@@ -62,7 +62,7 @@ function chaine(ouverts) {
 if (typeof document !== 'undefined') {
   ajouterPictogrammes();
   if (!document.querySelector('link[href*="jeu-cadenas.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-cadenas.css?v=f6ed3824' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-cadenas.css?v=73c56d26' }));
   }
 }
 
@@ -158,7 +158,6 @@ function cadenas(c, ctx, rang, fin) {
       boite.classList.add('ouvert');
       ouvrir.hidden = true;
       dire('sourire', bravo(), 'content');
-      lecteur.jouer(); // les 3 mots redits, juste après le toucher sur « Ouvrir »
       suite.hidden = false;
       suite.focus();
       return;

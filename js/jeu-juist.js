@@ -1,11 +1,11 @@
 // Jeu « Juist of fout ? » (cahier 7.9) : une image, un mot entendu ; l'enfant dit s'ils vont ensemble.
 // Un seul essai par question (deux boutons), puis le bon mot est montré et joué. 8 questions.
-import { el, icone, muet } from './outils.js?v=f6ed3824';
-import { cheminSon } from './donnees.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { visuel } from './cartes.js?v=f6ed3824';
-import { melanger, tirer, bilanEntraine, compteur, bravo } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
+import { el, icone, muet } from './outils.js?v=73c56d26';
+import { cheminSon } from './donnees.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { visuel } from './cartes.js?v=73c56d26';
+import { melanger, tirer, bilanEntraine, compteur, bravo } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
 
 const NOMBRE = 8;
 const avecImageEtSon = (contenu) => contenu.mots.filter((m) => m.ind.type !== 'francais' && (m.son || muet)); // version muette : le mot est écrit
@@ -48,7 +48,7 @@ function question(q, ctx, rang, fin) {
       const son = muet ? '' : creerLecteur(cheminSon(q.image, dossier), { nom: q.image.mot });
       solution.replaceChildren(el('p', {}, 'Sur l\'image : ', el('span', { class: 'mot', lang: langue }, q.image.mot)), son);
       solution.hidden = false;
-      if (son) son.jouer();
+      if (son && !b.juste) son.jouer(); // bonne réponse : rien n'est redit (demande du 2026-11-26)
       suite.hidden = false;
       suite.focus();
       suite.addEventListener('click', () => fin(b.juste));

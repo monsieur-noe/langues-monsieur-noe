@@ -3,13 +3,13 @@
 // À chaque manche, chacun choisit d'abord en secret son action (attaque, bouclier, soin, force : l'idée des intentions
 // du combat de boss, inspirées de Fluyo) ; puis la même question des deux côtés : le premier qui touche la bonne réponse
 // fait son action. Celui qui fait tomber l'autre à 0 cœur gagne. Décor, musique et questions : ceux du combat de boss.
-import { el, icone } from './outils.js?v=f6ed3824';
-import { arreter, creerLecteur } from './audio.js?v=f6ed3824';
-import { cheminSon } from './donnees.js?v=f6ed3824';
-import { jouer, arreterMusique } from './musique.js?v=f6ed3824';
-import { disponibles, question, fete } from './exercices.js?v=f6ed3824';
-import oie, { planOie } from './jeu-oie.js?v=f6ed3824';
-import { boutonMusiqueCombat, decorer, coeurs, bouger, POP, SECOUE } from './jeu-boss.js?v=f6ed3824';
+import { el, icone } from './outils.js?v=73c56d26';
+import { arreter, creerLecteur } from './audio.js?v=73c56d26';
+import { cheminSon } from './donnees.js?v=73c56d26';
+import { jouer, arreterMusique } from './musique.js?v=73c56d26';
+import { disponibles, question, fete } from './exercices.js?v=73c56d26';
+import oie, { planOie } from './jeu-oie.js?v=73c56d26';
+import { boutonMusiqueCombat, decorer, coeurs, bouger, POP, SECOUE } from './jeu-boss.js?v=73c56d26';
 
 // 5 cœurs chacun ; au bout de 20 questions, celui qui a le plus de cœurs gagne (sinon, égalité).
 export const DUEL = { coeurs: 5, limite: 20 };
@@ -212,9 +212,10 @@ function lancer(zone, contenu) {
       const fini = !Math.min(...etat.coeurs) || questions >= DUEL.limite;
       const suite = () => { if (arene.isConnected) (fini ? victoire() : choisir()); };
       const pause = PAUSE[g === null ? 1 : 0];
-      // « Écoute » : le mot est redit après la manche (juste après un toucher : permis), puis la pause.
+      // « Écoute » : le mot est redit après une manche sans bonne réponse (juste après un toucher : permis), puis la pause.
+      // Bonne réponse : rien n'est redit (demande du 2026-11-26).
       const lecteur = parts[0].ecoute;
-      if (!lecteur) return setTimeout(suite, pause);
+      if (!lecteur || g !== null) return setTimeout(suite, pause);
       let attend = false;
       const attendre = () => { if (!attend) { attend = true; setTimeout(suite, pause); } };
       lecteur.addEventListener('fin', attendre, { once: true });

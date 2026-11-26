@@ -1,12 +1,12 @@
 // Jeu « Devinette à indices » (jeu 8 du document de l'enseignant, 2026-11-08) : une carte mystère cache un mot.
 // L'enfant demande des indices quand il veut, toujours dans le même ordre, et choisit le mot parmi 4 boutons.
 // Aucun compte des indices utilisés : ce n'est pas un score. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=f6ed3824';
-import { cheminSon, chargerTexte, lireCatalogue, lireChapitre, cheminChapitre } from './donnees.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { visuel } from './cartes.js?v=f6ed3824';
-import { melanger, tirer, bilanEntraine, compteur, bravo, fete, article, sansArticle } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
+import { el, icone, muet } from './outils.js?v=73c56d26';
+import { cheminSon, chargerTexte, lireCatalogue, lireChapitre, cheminChapitre } from './donnees.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { visuel } from './cartes.js?v=73c56d26';
+import { melanger, tirer, bilanEntraine, compteur, bravo, fete, article, sansArticle } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
 
 const NOMBRE = 6;
 const CHOIX = 4;
@@ -72,7 +72,7 @@ let styleCharge = false;
 function preparerPage() {
   if (styleCharge) return;
   styleCharge = true;
-  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-devinette.css?v=f6ed3824' }));
+  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-devinette.css?v=73c56d26' }));
 }
 
 // Pictogramme du menu et de la carte mystère : une carte avec un point d'interrogation (dessiné par Claude).
@@ -190,10 +190,8 @@ function question(m, ctx, annee, rang, fin) {
       carte.classList.add('trouve-dv');
       if (!haut.firstChild) montrer('dessin');
       dire('sourire', bravo(), 'content');
-      if (m.son) {
-        if (!lecteur) { lecteur = creerLecteur(cheminSon(m, dossier), { nom: m.mot }); bas.replaceChildren(lecteur); }
-        lecteur.jouer();
-      }
+      // Bonne réponse : le mot n'est pas redit (demande du 2026-11-26), mais on peut l'écouter.
+      if (m.son && !lecteur) { lecteur = creerLecteur(cheminSon(m, dossier), { nom: m.mot }); bas.replaceChildren(lecteur); }
       suite.hidden = false;
       suite.focus();
     });

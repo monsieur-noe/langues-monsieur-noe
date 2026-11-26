@@ -2,13 +2,13 @@
 // Le site dit « Auto nummer 3 is rood. » en collant des sons existants (section [voitures] : auto-nummer, is, 1 à 10 ;
 // la couleur vient de [mots]). L'élève touche la voiture 3, puis la couleur ; la voiture se colorie et le reste,
 // comme sur la feuille. Dans « Je m'entraîne » (seconde chance) et « Je vérifie » (un essai, étoiles).
-import { el, icone, muet } from './outils.js?v=f6ed3824';
-import { creerLecteur } from './audio.js?v=f6ed3824';
-import { chargerTexte, cheminSon } from './donnees.js?v=f6ed3824';
-import { visuel } from './cartes.js?v=f6ed3824';
-import { melanger, tirer, serieARepasser, bilanEntraine, bilanVerifie, compteur, bravo } from './exercices.js?v=f6ed3824';
-import { dessin } from './couleurs.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
+import { el, icone, muet } from './outils.js?v=73c56d26';
+import { creerLecteur } from './audio.js?v=73c56d26';
+import { chargerTexte, cheminSon } from './donnees.js?v=73c56d26';
+import { visuel } from './cartes.js?v=73c56d26';
+import { melanger, tirer, serieARepasser, bilanEntraine, bilanVerifie, compteur, bravo } from './exercices.js?v=73c56d26';
+import { dessin } from './couleurs.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
 
 const NUMEROS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 
@@ -65,6 +65,7 @@ function question(q, ctx, verifie, rang, total, fin) {
   const message = el('div', { class: 'message-ex' }, av, retour);
   const suite = el('button', { type: 'button', class: 'action', hidden: '' }, rang === total ? 'Terminer' : 'Suivant', icone('droite'));
   let premierCoup = true;
+  let montree = false; // une bonne réponse a dû être montrée : le son la redit
   suite.addEventListener('click', () => fin(premierCoup));
   const dire = (ic, texte, pose) => { retour.replaceChildren(icone(ic), texte); av.hidden = false; av.pose(pose); };
   const marquer = (b, juste) => { b.classList.add(juste ? 'juste' : 'faux'); b.prepend(el('span', { class: 'marque-ex' }, icone(juste ? 'coche' : 'croix'))); };
@@ -96,6 +97,7 @@ function question(q, ctx, verifie, rang, total, fin) {
         const bonne = boutons.find((x) => x.juste);
         marquer(bonne, true);
         bonne.classList.add('montree');
+        montree = true;
         dire('bulle', verifie ? 'Pas grave, continue !' : 'Voici la bonne réponse.', verifie ? 'encourage' : 'explique');
         finir();
       });
@@ -111,7 +113,7 @@ function question(q, ctx, verifie, rang, total, fin) {
     ctx.peint[q.numero] = q.couleur.ind.fond;
     choisie.querySelector('svg.dessin-voiture').replaceWith(voiture(ctx, q.couleur.ind.fond));
     ecrit.hidden = false;
-    lecteur?.jouer(); // après un toucher : permis sur iPhone
+    if (montree) lecteur?.jouer(); // pas après une bonne réponse (demande du 2026-11-26) ; après un toucher : permis sur iPhone
     if (rang === total && !premierCoup) suite.firstChild.textContent = 'Suivant'; // elle repassera
     suite.hidden = false;
     suite.focus();

@@ -1,0 +1,8 @@
+# Mot du jour de décembre (cahier 7.14) : du 1er au 24 décembre, un mot s'affiche sous les cartes de l'accueil,
+# après le choix de la langue. Une ligne par jour et par langue :
+#   jour | langue | mot | français | image | son
+# jour : de 1 à 24. langue : nl ou en. Image et son : facultatifs, à déposer dans ce dossier (contenu/decembre/), son en .m4a.
+# Un jour sans ligne : rien ne s'affiche ce jour-là. Pour voir un jour à l'avance : page de contrôle, « Saisons et fêtes ».
+# Exemples (enlever le # au début pour les utiliser) :
+# 1 | nl | de ster | l'étoile | ster.png | ster.m4a
+# 1 | en | the star | l'étoile | star.png | star.m4a

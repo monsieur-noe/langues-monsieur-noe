@@ -7,12 +7,12 @@
 // Phrases : celles du chapitre (traduites, sans « ... », avec leur son) ; s'il en a moins de 4, on complète avec
 // celles des chapitres déjà vus (même langue, même année, plus haut dans la liste : décision de l'enseignant).
 // Images : contenu/sentier/<vue>.jpg (Gemini, enseignant) si elles existent, sinon formes simples dessinées ici.
-import { el, icone, muet, parametre } from './outils.js?v=f6ed3824';
-import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents } from './donnees.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { melanger, compteur, bravo } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
-import { allumerFlamme } from './flammes.js?v=f6ed3824';
+import { el, icone, muet, parametre } from './outils.js?v=73c56d26';
+import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents } from './donnees.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { melanger, compteur, bravo } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
+import { allumerFlamme } from './flammes.js?v=73c56d26';
 
 const MAX_FOURCHES = 4;
 const MIN_FOURCHES = 3;
@@ -270,14 +270,9 @@ function fourche(f, ctx, rang, total, vue, fin) {
       // « Suivant » prend la place de l'autre panneau, sous le doigt : sur téléphone, rien ne défile (choix A, 2026-11-09).
       boutons.find((x) => x !== b).remove();
       b.after(suite);
-      if (!muet) {
-        // La phrase écrite s'affiche dans le message (plus au-dessus de l'image, qui aurait été décalée).
-        message.append(el('p', { class: 'fr sentier-phrase', lang: langue }, p.phrase));
-        const son = creerLecteur(cheminSon(p, ctx.dossier), { nom: quoi });
-        son.hidden = true;
-        retour.after(son);
-        son.jouer(); // juste après le toucher de l'enfant : permis (cahier 9)
-      }
+      // La phrase écrite s'affiche dans le message (plus au-dessus de l'image, qui aurait été décalée).
+      // Bonne réponse : elle n'est plus redite (demande du 2026-11-26).
+      if (!muet) message.append(el('p', { class: 'fr sentier-phrase', lang: langue }, p.phrase));
       suite.focus({ preventScroll: true }); // la page ne bouge pas (demande du 2026-11-09)
     });
   }
@@ -302,7 +297,7 @@ function fourche(f, ctx, rang, total, vue, fin) {
 let styleCharge = false;
 async function lancer(zone, contenu) {
   if (!styleCharge) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-sentier.css?v=f6ed3824' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-sentier.css?v=73c56d26' }));
     styleCharge = true;
   }
   const plan = planSentier(contenu.phrases, emprunts, enMots(contenu.mots));

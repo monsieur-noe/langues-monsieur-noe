@@ -2,11 +2,11 @@
 // (4 sur grand écran), de gauche à droite ou de haut en bas. Au-dessus, leurs indices (dessin, couleur, chiffre
 // ou français), jamais le mot écrit. On touche la première puis la dernière lettre d'un mot. 3 grilles par partie.
 // Version sans son (?muet=1) : mêmes indices, sans haut-parleur. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=f6ed3824';
-import { cheminSon } from './donnees.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { melanger, bilanEntraine, bravo, compteur, fete } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
+import { el, icone, muet } from './outils.js?v=73c56d26';
+import { cheminSon } from './donnees.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { melanger, bilanEntraine, bravo, compteur, fete } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
 
 const GRILLES = 3; // grilles par partie
 // Téléphone : 5 × 5, 3 mots de 3 à 5 lettres. Grand écran (tablette, ordinateur) : 6 × 6, 4 mots jusqu'à 6 lettres.
@@ -186,7 +186,6 @@ function lancer(zone, contenu, rang = 1, sortis = new Set()) {
       trouves.add(k);
       erreurs = 0;
       entourer(k);
-      lecteurs[k]?.jouer(); // le mot prononcé (après un toucher de l'enfant)
       if (trouves.size === choisis.length) return finGrille();
       return dire('sourire', bravo(), 'content');
     }
@@ -238,7 +237,7 @@ if (typeof document !== 'undefined') {
     sprite.append(s);
   }
   if (!document.querySelector('link[href*="jeu-mots-caches.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mots-caches.css?v=f6ed3824' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mots-caches.css?v=73c56d26' }));
   }
 }
 

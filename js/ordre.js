@@ -2,10 +2,10 @@
 // et à « Mots en ordre » (Je m'entraîne, section [ordre] de chapitre.txt).
 // Les cases sont mélangées sur de gros boutons ; un toucher les range sur la ligne, un toucher sur la ligne
 // les renvoie en bas. Ligne complète : bon ordre = bravo et suite ; sinon on réessaie, sans limite.
-import { el, icone } from './outils.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
+import { el, icone } from './outils.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
 
 // Les cases dans le désordre, jamais dans le bon ordre (sinon il n'y aurait rien à faire).
 export function desordre(cases) {
@@ -33,7 +33,7 @@ function manche(item, langue, rang, total, fin) {
   // Chaque intrus est glissé à une place au hasard parmi les cases mélangées.
   const tuiles = desordre(cases);
   for (const x of intrus) tuiles.splice(Math.floor(Math.random() * (tuiles.length + 1)), 0, x);
-  const ligne = el('div', { class: 'ligne-phrase', lang: langue, 'aria-label': 'Ta phrase' });
+  const ligne = el('div', { class: 'ligne-phrase', lang: langue, role: 'group', 'aria-label': 'Ta phrase' });
   const reserve = el('div', { class: 'reserve-phrase', lang: langue });
   const retour = el('p', { class: 'retour-ex', 'aria-live': 'polite' });
   const av = avatar('neutre');
@@ -76,7 +76,7 @@ function manche(item, langue, rang, total, fin) {
       retour.replaceChildren(icone('sourire'), bravo());
       av.pose('content');
       if (item.francais) { ecoute.append(el('p', { class: 'fr', lang: 'fr' }, item.francais)); ecoute.hidden = false; }
-      lecteur?.jouer(); // après un toucher : permis sur iPhone
+      // Bonne réponse : la phrase n'est pas redite (demande du 2026-11-26) ; le bouton lecture reste.
       suite.hidden = false;
       suite.focus();
     } else {

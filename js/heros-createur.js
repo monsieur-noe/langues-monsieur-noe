@@ -1,9 +1,9 @@
 // Accueil (cahier §7.12) : « Mon héros », replié comme les flammes. Ouvert : le héros en grand, et une ligne par pièce
 // avec deux flèches (rien à glisser), et le prénom facultatif. Chaque changement est gardé aussitôt sur l'appareil.
 // Récompenses : seules celles que le record des flammes a gagnées se voient ; la suivante est annoncée.
-import { el, icone } from './outils.js?v=f6ed3824';
-import { PIECES, RECOMPENSES, DANSE_VICTOIRE, permis, auHasard, dessinerHeros, dessinerDecor, lireHeros, garderHeros, lirePrenom, garderPrenom, nettoyerPrenom } from './heros.js?v=f6ed3824';
-import { lireProgres, palier } from './flammes.js?v=f6ed3824';
+import { el, icone } from './outils.js?v=73c56d26';
+import { PIECES, RECOMPENSES, DANSE_VICTOIRE, permis, auHasard, dessinerHeros, dessinerDecor, lireHeros, garderHeros, lirePrenom, garderPrenom, nettoyerPrenom, chapeauDuJour, chapeauPorte, mettreChapeau, NOMS_CHAPEAUX } from './heros.js?v=73c56d26';
+import { lireProgres, palier } from './flammes.js?v=73c56d26';
 
 export function encadreHeros() {
   let h = lireHeros();
@@ -50,6 +50,25 @@ export function encadreHeros() {
       fleche(1, 'droite', 'choix suivant'));
   };
   const lignes = PIECES.filter((p) => !p.recompense).map(ligne);
+  // Pendant une fête (cahier 7.14) : l'accessoire de fête, mis ou enlevé avec les mêmes flèches.
+  const fete = chapeauDuJour();
+  if (fete) {
+    const valeur = el('span', { class: 'valeur-heros' });
+    const nom = () => (chapeauPorte() ? NOMS_CHAPEAUX[fete] : 'rien');
+    const basculer = () => {
+      mettreChapeau(!chapeauPorte());
+      valeur.textContent = nom();
+      changer(h, `Fête : ${nom()}`);
+    };
+    const fleche = (icon, sens) => {
+      const b = el('button', { type: 'button', class: 'defile', 'aria-label': `Fête : ${sens}` }, icone(icon));
+      b.addEventListener('click', basculer);
+      return b;
+    };
+    valeur.textContent = nom();
+    lignes.unshift(el('li', {}, fleche('gauche', 'choix précédent'),
+      el('span', { class: 'piece-heros' }, el('span', { class: 'nom-piece' }, 'Fête'), valeur), fleche('droite', 'choix suivant')));
+  }
   const gagnees = PIECES.filter((p) => p.recompense).map(ligne).filter(Boolean);
   // La prochaine récompense : « Encore 4 jours pour la cape ! » (jours qui manquent à la série du moment).
   const suivante = progres && RECOMPENSES.find((r) => r.n > record);

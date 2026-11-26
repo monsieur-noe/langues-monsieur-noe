@@ -267,6 +267,37 @@ const TETE = {
   }).join(''),
 };
 
+// Accessoire de fête (cahier 7.14) : porté pendant une fête du site, à la place de « sur la tête » (pas du casque).
+// Rentrée : aucun. Jamais en mode classe : seul le site appelle porterFete (saisons.js).
+const CHAPEAUX = {
+  halloween: forme('M76 98 C76 54 104 36 132 28 Q148 10 188 4 Q164 18 164 34 C206 42 224 64 224 98Z', '#5B3FA0', '<path d="M176 40 C206 48 222 68 224 98 L198 98 C198 74 190 56 176 40Z" fill="#4a3290" stroke="none"/>')
+    + forme('M92 80 Q150 70 208 80 L214 94 Q150 84 86 94Z', '#F27B2A') + forme('M34 100 Q150 72 266 100 Q150 124 34 100Z', '#3E2A78'),
+  'saint-nicolas': forme('M82 100 L76 40 Q114 14 150 2 Q186 14 224 40 L218 100 Q150 86 82 100Z', '#D93A3A')
+    + fin('M150 8 V88', '#F2B12E', 8) + forme('M86 80 Q150 68 214 80 L216 100 Q150 86 84 100Z', '#F2B12E'),
+  noel: forme('M80 98 C78 40 118 20 154 20 C196 22 226 50 238 104 L214 96Z', '#D93A3A')
+    + forme('M74 84 Q150 70 226 84 L226 106 Q150 94 74 106Z', '#F4F1EA') + '<circle cx="238" cy="108" r="14" fill="#F4F1EA"/>',
+  'nouvel-an': `<g transform="rotate(12 150 60)">${forme('M112 50 L150 10 L188 50 Q150 60 112 50Z', '#F2B12E')
+    + fin('M136 28 L164 40 M130 40 L170 52', '#fff', 4)}<circle cx="150" cy="11" r="8" fill="#E2403F"/></g>`,
+  carnaval: `<g transform="rotate(-12 150 60)">${forme('M112 50 L150 10 L188 50 Q150 60 112 50Z', '#3FA9F5')
+    + '<circle cx="143" cy="36" r="4" fill="#FFD966" stroke="none"/><circle cx="158" cy="44" r="4" fill="#EC4FA8" stroke="none"/><circle cx="152" cy="24" r="3.5" fill="#7BD389" stroke="none"/>'}<circle cx="150" cy="11" r="8" fill="#EC4FA8"/></g>`,
+  paques: fin('M86 86 Q150 30 214 86', '#EC4FA8', 8)
+    + miroir(forme('M114 56 C100 10 110 4 122 6 C134 12 136 40 130 58Z', '#F4F1EA', '<path d="M118 50 C110 20 114 14 120 16 C126 20 128 38 124 50Z" fill="#F7A8C8" stroke="none"/>')),
+  'fin-annee': forme('M84 94 C80 -8 220 -8 216 94Z', '#F2CE5C') + forme('M86 78 Q150 66 214 78 L214 92 Q150 80 86 92Z', '#E2403F')
+    + forme('M30 96 Q150 66 270 96 Q150 126 30 96Z', '#F2CE5C') + fin('M60 98 Q150 80 240 98', '#d4a72c', 3),
+};
+export const NOMS_CHAPEAUX = { halloween: 'chapeau de sorcière', 'saint-nicolas': 'mitre de saint Nicolas', noel: 'bonnet de Noël',
+  'nouvel-an': 'chapeau du Nouvel An', carnaval: 'chapeau de carnaval', paques: 'oreilles de lapin', 'fin-annee': 'chapeau de paille' };
+let feteDuJour = '';
+export const porterFete = (f) => { feteDuJour = CHAPEAUX[f] ? f : ''; };
+export const chapeauDuJour = () => feteDuJour;
+// L'élève a enlevé l'accessoire : on garde le nom de cette fête seulement (il revient à la fête suivante). Mémoire du héros (§2).
+const CLE_FETE = 'heros-sans-fete';
+const sansFete = () => { try { return localStorage.getItem(CLE_FETE) === feteDuJour; } catch { return false; } };
+export function mettreChapeau(oui) {
+  try { if (oui) localStorage.removeItem(CLE_FETE); else localStorage.setItem(CLE_FETE, feteDuJour); } catch { /* refusé : rien de gardé */ }
+}
+export const chapeauPorte = () => !!feteDuJour && !sansFete();
+
 const MOTIF = {
   etoile: `<path d="M0 -20 L6 -7 L20 -6 L9 3 L12 17 L0 9 L-12 17 L-9 3 L-20 -6 L-6 -7Z" fill="#FFD54A"/>`,
   coeur: `<path d="M0 15 C-28 -4 -12 -24 0 -10 C12 -24 28 -4 0 15Z" fill="#F7A8C8"/>`,
@@ -651,7 +682,10 @@ export function dessinerHeros(h, expression = 'content') {
   const stature = (x) => (v.silhouette === 1 ? x : `<g transform="translate(150 0) scale(${v.silhouette} 1) translate(-150 0)">${x}</g>`);
   // Derrière tout, cheveux compris ; groupe `cape` : elle flotte à l'entrée et à la victoire (jeu-boss.js).
   s += stature((AILES[v.ailes] || '') + (v.cape ? `<g class="cape">${cape(v.cape)}</g>` : ''));
-  s += (ARRIERE[coiffure] || (() => ''))(ch);
+  // Chapeau de sorcière (pointe étroite) : les cheveux ne dépassent que sous le bord (pointes, afro).
+  const sousChapeau = (x) => (chapeauPorte() && feteDuJour === 'halloween' && x
+    ? `<defs><clipPath id="hb-sous-chapeau"><rect x="-50" y="96" width="400" height="400"/></clipPath></defs><g clip-path="url(#hb-sous-chapeau)">${x}</g>` : x);
+  s += sousChapeau((ARRIERE[coiffure] || (() => ''))(ch));
   let corps = jambesDe(bas, cb, p, yb) + chaussures(v.chaussures, v.couleurChaussures, p, yb) + dessusBas(bas, cb);
   if (fauteuil) corps += `<rect x="92" y="282" width="116" height="22" rx="8" fill="#888780"/><rect x="100" y="386" width="100" height="10" rx="5" fill="#888780"/>`;
   // Pose (v1.99) : le bras qui tient un objet ne se pose pas sur la hanche ; avec le bouclier (bras droit), le coucou
@@ -697,9 +731,10 @@ export function dessinerHeros(h, expression = 'content') {
     + forme(VISAGES[v.contour], p, `<path clip-path="url(#hb-v-${v.contour})" d="M188 56 C206 80 210 130 190 160 C178 174 164 180 150 182 C176 182 214 160 216 104 C216 80 204 64 188 56Z" fill="${ombre(p)}" stroke="none"/>`);
   s += joues(v.visage) + yeux(v.yeux, expression, coiffure === 'rasés' ? teinte(p, 0.45) : ch, v.couleurYeux)
     + fin('M146 130 C138 138 142 148 152 147 C158 146 160 141 156 138', K, 3) + BOUCHE[expression];
-  s += (AVANT[coiffure] || (() => ''))(ch);
+  s += sousChapeau((AVANT[coiffure] || (() => ''))(ch));
   if (v.lunettes) s += LUNETTES[v.lunettes];
   if (v.armure.includes('c')) s += casque(metal); // le casque remplace ce qui est « sur la tête »
+  else if (chapeauPorte()) s += `<g class="chapeau-fete">${CHAPEAUX[feteDuJour]}</g>`;
   else if (v.tete) s += TETE[v.tete];
   s += '</g>';
   // Compagnon assis à côté du héros, sur le sol (quelle que soit sa taille).

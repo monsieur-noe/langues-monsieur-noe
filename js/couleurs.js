@@ -2,11 +2,11 @@
 // d'un autre chapitre (ligne « couleurs: kleuren » de chapitre.txt), et la phrase « De ____ is ____. »
 // (« The ____ is ____. » en anglais) à compléter : l'objet parmi 5 mots, la couleur parmi 5 mots. Seconde chance pour chaque trou.
 // Seuls les dessins SVG dont une partie est marquée class="teinte" peuvent être repeints.
-import { el, icone } from './outils.js?v=f6ed3824';
-import { creerLecteur } from './audio.js?v=f6ed3824';
-import { lireChapitre, chargerTexte, cheminChapitre, couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=f6ed3824';
-import { melanger, tirer, propositions, article, sansArticle, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
+import { el, icone } from './outils.js?v=73c56d26';
+import { creerLecteur } from './audio.js?v=73c56d26';
+import { lireChapitre, chargerTexte, cheminChapitre, couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=73c56d26';
+import { melanger, tirer, propositions, article, sansArticle, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
 
 const NOMBRE = 10;
 const CHOIX = 5;
@@ -99,6 +99,7 @@ function question(q, ctx, rang, total, fin) {
     { trou: trous[1], bonne: q.couleur.mot, pool: ctx.couleurs.map((c) => c.mot), question: 'Quelle couleur ?' },
   ];
   let finis = 0;
+  let montree = false; // une bonne réponse a dû être montrée : le son la redit
 
   function terminer() {
     // Les deux trous sont remplis : le mot du dessin, puis la couleur, avec les enregistrements existants.
@@ -107,7 +108,7 @@ function question(q, ctx, rang, total, fin) {
     if (sonV && sonC) sonV.addEventListener('fin', () => sonC.jouer());
     ecoute.replaceChildren(...[sonV, sonC].filter(Boolean));
     ecoute.hidden = !sonV && !sonC;
-    (sonV || sonC)?.jouer(); // après un toucher : permis sur iPhone
+    if (montree) (sonV || sonC)?.jouer(); // seulement après une réponse montrée (demande du 2026-11-26) ; après un toucher : permis sur iPhone
     if (!premierCoup) suite.firstChild.textContent = 'Suivant'; // elle repassera : pas encore « Terminer »
     suite.hidden = false;
     suite.focus();
@@ -138,6 +139,7 @@ function question(q, ctx, rang, total, fin) {
         if (essais < 2) return dire('tourner', 'Essaie encore !', 'reflechit');
         marquer(boutons.find((x) => x.juste), true);
         dire('bulle', 'Voici la bonne réponse.', 'explique');
+        montree = true;
         remplir();
       });
     }

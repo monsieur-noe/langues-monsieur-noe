@@ -3,12 +3,12 @@
 // Mots reconnus : ceux du chapitre qui ont un indice visuel (dessin, couleur, chiffre), plus les couleurs et les chiffres
 // des autres chapitres de la même langue et de la même année (jamais leurs dessins : « groot » d'Het uiterlijk
 // n'est pas le « groot » d'une trousse). Formes accordées ou pluriels : contenu/<langue>/alias.txt.
-import { el, icone, muet, parametre } from './outils.js?v=f6ed3824';
-import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { visuel, indice } from './cartes.js?v=f6ed3824';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
+import { el, icone, muet, parametre } from './outils.js?v=73c56d26';
+import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { visuel, indice } from './cartes.js?v=73c56d26';
+import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
 
 const PAR_PARTIE = 5;
 const MIN_PHRASES = 3;
@@ -116,7 +116,7 @@ let styleCharge = false;
 function chargerStyle() {
   if (styleCharge) return;
   styleCharge = true;
-  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-phrase-images.css?v=f6ed3824' }));
+  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-phrase-images.css?v=73c56d26' }));
 }
 
 // L'image touchée glisse de la grille jusqu'à sa case (0,4 s), puis la case rebondit. Le jeu reste jouable pendant le vol.
@@ -185,7 +185,6 @@ function manche(item, contenu, rang, total, fin) {
     for (const x of boutons) x.disabled = true;
     dire('etoile', bravo(), 'bravo');
     cases.forEach((c, k) => { c.style.animationDelay = `${0.4 + k * 0.12}s`; c.classList.add('fini-pi'); }); // une case après l'autre, après le vol
-    if (lecteur) lecteur.jouer();
     if (p.francais) message.append(el('p', { class: 'fr' }, p.francais));
     suite.hidden = false;
     suite.focus();

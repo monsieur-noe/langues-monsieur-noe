@@ -1,11 +1,11 @@
 // « Hoe laat is het? » (v1.77, demande de l'enseignant du 2026-11-14) : l'horloge à aiguilles dessinée par le site
 // et ses trois exercices de « Je m'entraîne » (section [heures] du chapitre) : lire l'horloge, écouter et choisir
 // l'horloge, placer les aiguilles. Les sons sont collés : het-is + morceau des minutes + heure (+ uur-pile).
-import { el, icone, muet } from './outils.js?v=f6ed3824';
-import { creerLecteur } from './audio.js?v=f6ed3824';
-import { cheminSon } from './donnees.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
-import { melanger, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=f6ed3824';
+import { el, icone, muet } from './outils.js?v=73c56d26';
+import { creerLecteur } from './audio.js?v=73c56d26';
+import { cheminSon } from './donnees.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
+import { melanger, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=73c56d26';
 
 // ---------- Logique (testée dans tests/horloge.test.js) ----------
 
@@ -184,17 +184,17 @@ function questionChoix(q, h, rang, total, fin) {
     return b;
   });
   let essais = 0;
-  const terminer = () => {
+  const terminer = (juste) => {
     for (const b of boutons) b.disabled = true;
     ecrit.hidden = false;
     if (!ecoute && lecteur) c.message.after(lecteur);
-    c.finir(lecteur);
+    c.finir(juste ? null : lecteur); // bonne réponse : rien n'est redit (demande du 2026-11-26)
   };
   for (const b of boutons) {
     b.addEventListener('click', () => {
       marquer(b, b.juste);
       b.disabled = true;
-      if (b.juste) { c.dire('sourire', bravo(), 'content'); return terminer(); }
+      if (b.juste) { c.dire('sourire', bravo(), 'content'); return terminer(true); }
       essais += 1;
       c.etat.premierCoup = false;
       if (essais < 2) { boutons.find((x) => !x.disabled)?.focus(); return c.dire('tourner', 'Essaie encore !', 'reflechit'); }

@@ -5,7 +5,7 @@
 
 // Introduction jouée une fois, puis boucle [début, fin] en secondes, trouvée par tests/boucler-musiques.py.
 // Les musiques « un-coeur » arrivent en plein combat : elles commencent directement à leur boucle.
-import { muet } from './outils.js?v=f6ed3824';
+import { muet } from './outils.js?v=73c56d26';
 
 const BOUCLES = {
   'combat': [8.85, 54.379583],
@@ -21,6 +21,9 @@ const BOUCLES = {
   'combat-expert-un-coeur': [0.5, 46.56075],
   'fin-annee-expert': [14.95, 62.971896],
   'fin-annee-expert-un-coeur': [0.5, 59.331417],
+  // Boss secret (2026-11-26), musiques de l'enseignant (Flow music) : les trois coups de cloche ne sont joués qu'au début.
+  'combat-secret': [3, 46.174646],
+  'combat-secret-un-coeur': [0.5, 40.5795],
 };
 // Musique prête (repères connus) : le combat expert garde la musique difficile tant que la sienne manque.
 export const existe = (nom) => nom in BOUCLES;
@@ -123,13 +126,14 @@ function preparer() {
 
 // À appeler pendant le toucher qui ouvre le combat : la musique peut alors partir dès son début.
 export function amorcer() {
+  if (!globalThis.AudioContext) return; // navigateur sans Web Audio : combat sans musique plutôt que « Oups »
   preparer();
   debloquer();
 }
 
 // Joue la musique `nom` ; `direct` : à sa boucle, en fondu enchaîné avec la précédente (plus qu'un cœur).
 export function jouer(nom, direct = false) {
-  if (muet) return; // version muette : pas de musique
+  if (muet || !globalThis.AudioContext) return; // version muette, ou navigateur sans Web Audio : pas de musique
   preparer();
   charger(nom).catch(() => {}); // déjà prête au premier toucher, pour qu'elle parte sans attendre
   enCours = nom;

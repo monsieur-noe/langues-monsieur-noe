@@ -1,11 +1,11 @@
 // Page de contrôle de l'enseignant : relit le catalogue et chaque chapitre avec le même code que le site,
 // puis dit, chapitre par chapitre, ce qui va (✔), ce qui est à vérifier (⚠) et ce qui est à corriger (✖). Cahier 7.6.
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser, lireFetes } from './donnees.js?v=f6ed3824';
-import { chercherFichiers, cheminImage } from './cartes.js?v=f6ed3824';
-import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=f6ed3824';
-import { creerLecteur } from './audio.js?v=f6ed3824';import { themeDuJour, THEMES, SAISONS } from './saisons.js?v=f6ed3824';
-import { el } from './outils.js?v=f6ed3824';
-import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=f6ed3824';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser, lireFetes, lireMotsDecembre } from './donnees.js?v=73c56d26';
+import { chercherFichiers, cheminImage } from './cartes.js?v=73c56d26';
+import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=73c56d26';
+import { creerLecteur } from './audio.js?v=73c56d26';import { themeDuJour, THEMES, SAISONS } from './saisons.js?v=73c56d26';
+import { el } from './outils.js?v=73c56d26';
+import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=73c56d26';
 
 const RACINE = '../'; // la page est dans controle/, le contenu à côté
 
@@ -54,7 +54,7 @@ const PASTILLES = { ok: ['✔', 'Tout va bien'], attention: ['⚠', 'À vérifie
 
 const nombre = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
-function pastille(etat) {
+export function pastille(etat) {
   const [signe, nom] = PASTILLES[etat];
   return el('span', { class: `etat ${etat}`, role: 'img', 'aria-label': nom, title: nom }, signe);
 }
@@ -154,7 +154,9 @@ function ecouteSons(donnees, dossier, presents) {
   return bloc;
 }
 
-async function controlerChapitre(c) {
+// Résultat en morceaux (état, titre, constats, compteurs…) : la page de contrôle en fait une carte,
+// l'espace enseignant (7.16) les range autrement.
+export async function controlerChapitre(c) {
   const relatif = cheminChapitre(c.langue, c.annee, c.chapitre);
   const dossier = RACINE + relatif;
   const fichier = `${relatif}chapitre.txt`;
@@ -165,9 +167,9 @@ async function controlerChapitre(c) {
     donnees = lireChapitre(await chargerTexte(RACINE + fichier), fichier);
     await puiser(donnees, c.langue, c.annee, RACINE); // chapitre de révision : ses sons et images restent dans les autres chapitres
   } catch {
-    return carte('erreur', titre, [constat('erreur', `Le fichier ${fichier} est introuvable.`, [
+    return { etat: 'erreur', titre, constats: [constat('erreur', `Le fichier ${fichier} est introuvable.`, [
       `Vérifie que le dossier du chapitre s'appelle exactement « ${c.chapitre} », comme dans catalogue.txt, et qu'il contient chapitre.txt.`,
-    ])]);
+    ])] };
   }
 
   const constats = [];
@@ -219,18 +221,18 @@ async function controlerChapitre(c) {
   // Ouvre le chapitre tel que les élèves le voient, dans un nouvel onglet (la page de contrôle reste ouverte).
   const voir = el('p', {}, el('a', { class: 'action secondaire', target: '_blank',
     href: `${RACINE}chapitre.html?langue=${c.langue}&annee=${c.annee}&chapitre=${c.chapitre}` }, 'Voir comme un élève'));
-  return carte(pire, titre, constats, compteurs, motsSecrets(donnees.mots, c.langue), voir, ecouteSons({ ...donnees, langue: c.langue }, dossier, presents));
+  return { etat: pire, titre, constats, compteurs, secrets: motsSecrets(donnees.mots, c.langue), voir, ecoute: ecouteSons({ ...donnees, langue: c.langue }, dossier, presents) };
 }
 
-function carte(etat, titre, constats, compteurs = '', secrets = '', voir = '', ecoute = '') {
+function carte({ etat, titre, constats, compteurs = '', secrets = '', voir = '', ecoute = '' }) {
   titre.prepend(pastille(etat), ' ');
   return el('section', { class: 'fiche controle-chapitre' }, titre, compteurs, voir,
     el('ul', { class: 'constats' }, ...constats.map((k) => k.li)), secrets, ecoute);
 }
 
 // Saisons et fêtes (7.14) : erreurs de contenu/fetes.txt, ce que le site montre aujourd'hui, et aperçu de chaque décor.
-const NOMS = { hiver: 'Hiver', printemps: 'Printemps', ete: 'Été', automne: 'Automne', halloween: 'Halloween', 'saint-nicolas': 'Saint-Nicolas', noel: 'Noël', 'nouvel-an': 'Nouvel An', carnaval: 'Carnaval', paques: 'Pâques', 'fin-annee': 'Fin d\'année' };
-async function sectionFetes() {
+export const NOMS = { hiver: 'Hiver', printemps: 'Printemps', ete: 'Été', automne: 'Automne', halloween: 'Halloween', 'saint-nicolas': 'Saint-Nicolas', noel: 'Noël', 'nouvel-an': 'Nouvel An', carnaval: 'Carnaval', paques: 'Pâques', 'fin-annee': 'Fin d\'année', rentree: 'Rentrée' };
+export async function sectionFetes() {
   let lu = null;
   try {
     lu = lireFetes(await chargerTexte(`${RACINE}contenu/fetes.txt`));
@@ -244,12 +246,28 @@ async function sectionFetes() {
   else if (lu) constats.push(constat('ok', `${nombre(fetes.length, 'fête')} prévue${fetes.length > 1 ? 's' : ''}, jusqu'au ${fin.toLocaleDateString('fr-BE')}.`));
   const jour = themeDuJour(fetes);
   constats.push(constat('ok', `Aujourd'hui, le site montre : ${NOMS[jour.fete || jour.saison]}${jour.message ? ', avec le message de fête' : ''}.`));
+  // Mot du jour de décembre : erreurs, fichiers absents, jours remplis, et un lien pour voir chaque mot à l'avance.
+  let decembre = null;
+  try {
+    decembre = lireMotsDecembre(await chargerTexte(`${RACINE}contenu/decembre/mots.txt`));
+  } catch { /* fichier absent : pas de mot du jour */ }
+  const motsDec = decembre ? decembre.mots : [];
+  if (decembre?.erreurs.length) constats.push(constat('erreur', 'Erreurs dans contenu/decembre/mots.txt (ces lignes sont ignorées) :', decembre.erreurs.map((e) => `ligne ${e.ligne} : ${e.message}`)));
+  const fichiersDec = [...new Set(motsDec.flatMap((m) => [m.image, m.son]).filter(Boolean))];
+  const presentsDec = await fichiersPresents(fichiersDec.map((f) => `${RACINE}contenu/decembre/${f}`));
+  const absentsDec = fichiersDec.filter((f) => !presentsDec.has(`${RACINE}contenu/decembre/${f}`));
+  if (absentsDec.length) constats.push(constat('attention', 'Mot du jour de décembre : fichiers introuvables dans contenu/decembre/ (le mot s\'affiche sans eux) :', absentsDec));
+  for (const langue of ['nl', 'en']) {
+    const jours = motsDec.filter((m) => m.langue === langue).map((m) => m.jour).sort((a, b) => a - b);
+    constats.push(constat('ok', `Mot du jour de décembre (${langue === 'nl' ? 'néerlandais' : 'anglais'}) : ${jours.length ? `${nombre(jours.length, 'jour')} sur 24.` : 'aucun mot pour l\'instant (fichier contenu/decembre/mots.txt).'}`,
+      jours.length ? [el('span', {}, 'Voir : ', ...jours.flatMap((j) => [' ', el('a', { href: `${RACINE}index.html?langue=${langue}&decembre=${j}`, target: '_blank', rel: 'noopener noreferrer' }, String(j))]))] : []));
+  }
   const liens = Object.keys(THEMES).flatMap((nom) => [', ', el('a', { href: `${RACINE}index.html?${SAISONS.includes(nom) ? 'saison' : 'fete'}=${nom}`, target: '_blank', rel: 'noopener noreferrer' }, NOMS[nom])]).slice(1);
   const etat = constats.reduce((e, k) => (RANG[k.etat] > RANG[e] ? k.etat : e), 'ok');
-  return carte(etat, el('h2', {}, 'Saisons et fêtes'), constats, '', '', el('p', { class: 'aide' }, 'Voir l\'accueil en : ', ...liens, '.'));
+  return { etat, titre: el('h2', {}, 'Saisons et fêtes'), constats, voir: el('p', { class: 'aide' }, 'Voir l\'accueil en : ', ...liens, '.') };
 }
 
-async function demarrer() {
+export async function demarrer() {
   const zone = document.getElementById('resultats');
   let catalogue;
   try {
@@ -266,8 +284,8 @@ async function demarrer() {
       el('ul', { class: 'constats' }, constat('erreur', 'Erreurs dans contenu/catalogue.txt (ces chapitres n\'apparaissent pas sur le site) :',
         catalogue.erreurs.map((e) => `ligne ${e.ligne} : ${e.message}`)).li)));
   }
-  parties.push(...await Promise.all(catalogue.chapitres.map(controlerChapitre)), await sectionFetes());
+  parties.push(...(await Promise.all(catalogue.chapitres.map(controlerChapitre))).map(carte), carte(await sectionFetes()));
   zone.replaceChildren(...parties);
 }
 
-demarrer();
+if (document.getElementById('resultats')) demarrer(); // seulement sur la page de contrôle (l'espace enseignant importe ce fichier)

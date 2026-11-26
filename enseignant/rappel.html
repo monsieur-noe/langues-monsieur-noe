@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <!-- Les modules du site (questions, images, sons) cherchent css/, js/ et contenu/ à partir de la page : la base les fait partir de la racine du site. -->
+  <base href="../">
+  <title>Rappel au tableau · Les langues avec Monsieur Noé</title>
+  <link rel="stylesheet" href="css/style.css?v=73c56d26">
+  <link rel="stylesheet" href="css/rappel.css?v=73c56d26">
+  <script type="module" src="js/page-rappel.js?v=73c56d26"></script>
+  <script type="module" src="js/logo.js?v=73c56d26"></script>
+</head>
+<body>
+  <!-- Rappel au tableau (cahier 7.17) : projeté en début de cours. Ouvert depuis l'espace enseignant ; aucun lien du site n'y mène. -->
+  <header class="marque">
+    <a href="enseignant/"><span class="logo"><svg class="ic" aria-hidden="true"><use href="#bulle"/></svg></span>Espace enseignant</a>
+  </header>
+  <main class="corps rappel">
+    <h1>Rappel au tableau</h1>
+    <div id="scene" aria-live="polite"><p class="aide">Chargement…</p></div>
+    <noscript><p class="message">Cette page a besoin de JavaScript. Active-le dans ton navigateur.</p></noscript>
+  </main>
+</body>
+</html>

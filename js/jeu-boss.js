@@ -3,15 +3,16 @@
 // Le héros de l'élève (cahier §7.12, v1.92) combat le monstre : l'élève combat lui-même (textes à sa première personne).
 // Bonne réponse : le monstre perd un cœur. Erreur : je perds un cœur (la bonne réponse est montrée et dite).
 // Avant chaque question, le monstre annonce son intention : deux en P3-P4, trois en P5-P6 (cahier 7.9).
-import { el, icone, muet } from './outils.js?v=f6ed3824';
-import { arreter } from './audio.js?v=f6ed3824';
-import { jouer, arreterMusique, couper, coupee, existe } from './musique.js?v=f6ed3824';
-import { herosCombat } from './heros.js?v=f6ed3824';
-import { disponibles, question, fete } from './exercices.js?v=f6ed3824'; // fete : pluie d'étoiles de la victoire
-import { fichiersPresents } from './donnees.js?v=f6ed3824';
-import { allumerFlamme } from './flammes.js?v=f6ed3824';
-import oie, { planOie } from './jeu-oie.js?v=f6ed3824';
-import { saisonDu } from './saisons.js?v=f6ed3824';
+import { el, icone, muet, parametre } from './outils.js?v=73c56d26';
+import { entrerAlbum, dejaBattu, cleBoss } from './album.js?v=73c56d26';
+import { arreter } from './audio.js?v=73c56d26';
+import { jouer, arreterMusique, couper, coupee, existe } from './musique.js?v=73c56d26';
+import { herosCombat } from './heros.js?v=73c56d26';
+import { disponibles, question, fete } from './exercices.js?v=73c56d26'; // fete : pluie d'étoiles de la victoire
+import { fichiersPresents } from './donnees.js?v=73c56d26';
+import { allumerFlamme } from './flammes.js?v=73c56d26';
+import oie, { planOie } from './jeu-oie.js?v=73c56d26';
+import { saisonDu, objetDeFete } from './saisons.js?v=73c56d26';
 
 export const VIES = { boss: 5, noe: 3 };
 const GRANDS = ['p5', 'p6', 'grammaire']; // la grammaire suit les règles de P5-P6 (v1.65)
@@ -22,6 +23,12 @@ export const LIMITE = 12; // P5-P6 : au-delà, le monstre s'enfuit (une erreur n
 // Combat Expert (demande du 2026-11-09) : 10 cœurs pour le monstre, 1 pour moi, 4 réponses, plus de questions « Écoute »,
 // et un minuteur de 10 s (exception voulue par l'enseignant au « aucun chronomètre » du cahier §8, Expert seulement).
 export const EXPERT = { boss: 10, limite: 20, minuteur: 10000 };
+// Boss secret (easter egg, demande du 2026-11-26) : Monsieur Noé remplace le boss d'un combat expert, une fois sur 50,
+// ou une fois sur 30 si l'élève a déjà battu le boss Expert de ce chapitre (album).
+// 20 cœurs ; 30 questions avant la fuite (P5-P6). Son avatar ; décor et musique à lui, sinon ceux du combat expert.
+// `?secret=1` dans l'adresse le fait venir à coup sûr (aperçu pour l'enseignant, tests).
+export const SECRET = { chance: 1 / 50, chanceApresExpert: 1 / 30, boss: 20, limite: 30, nom: 'Monsieur Noé' };
+export const chanceSecret = (expertBattu) => (expertBattu ? SECRET.chanceApresExpert : SECRET.chance);
 // Deuxième phase (Expert, v1.64) : à la moitié de sa vie (5 cœurs sur 10), le monstre se met en colère ; ses annonces deviennent plus menaçantes.
 const INTENTIONS_RAGE = {
   attaque: ['epee', 'Il déchaîne sa colère !', 'Si je me trompe, j\'ai perdu.'],
@@ -67,7 +74,7 @@ export function coup({ boss, noe }, juste, but = 'attaque', bouclier = 0, max = 
 
 // Rangée de cœurs, pleins ou vides : la forme change, pas seulement la couleur.
 export function coeurs(qui, nom, total) {
-  const p = el('p', { class: `coeurs ${qui}${total > 5 ? ' dix' : ''}`, role: 'img' }); // 10 cœurs : 2 lignes de 5 (CSS)
+  const p = el('p', { class: `coeurs ${qui}${total > 10 ? ' vingt' : total > 5 ? ' dix' : ''}`, role: 'img' }); // 10 cœurs : 2 lignes de 5 ; 20 : 2 lignes de 10 (CSS)
   p.mettre = (reste) => {
     p.setAttribute('aria-label', `${nom} : ${reste} cœur${reste > 1 ? 's' : ''} sur ${total}`);
     p.replaceChildren(...Array.from({ length: total }, (_, k) => el('span', { class: k < reste ? 'plein' : '' }, icone('coeur'))));
@@ -195,14 +202,17 @@ export function decorer(arene, contenu, difficile, expert) {
 }
 
 function lancer(zone, contenu, difficile, expert = false) {
+  // Tiré à chaque combat expert (« Recommencer » compris).
+  const secret = expert && (parametre('secret') === '1'
+    || Math.random() < chanceSecret(dejaBattu(cleBoss(parametre('langue'), parametre('annee'), parametre('chapitre'), 'expert'))));
   // `sansAvatar` : l'avatar est dans l'arène, pas à côté de « Bravo ! » (un seul avatar à l'écran, cahier 7.8).
   // Nom du monstre : la ligne « boss: » du chapitre, sinon « le monstre » (avec une majuscule en début de phrase).
-  const nom = contenu.boss || 'le monstre';
+  const nom = secret ? SECRET.nom : contenu.boss || 'le monstre';
   const Nom = nom[0].toUpperCase() + nom.slice(1);
   const n = expert ? 4 : contenu.n; // Expert : 4 réponses, même en P3
   const ctx = { ...contenu, n, dispo: disponibles(contenu.mots, contenu.phrases, n, contenu.annee === 'grammaire'), sansAvatar: true, sansDefilement: true, sansSon: true, enchainer: ENCHAINER };
-  const max = { boss: expert ? EXPERT.boss : VIES.boss, noe: difficile ? VIE_DIFFICILE : VIES.noe };
-  const limite = expert ? EXPERT.limite : LIMITE;
+  const max = { boss: secret ? SECRET.boss : expert ? EXPERT.boss : VIES.boss, noe: difficile ? VIE_DIFFICILE : VIES.noe };
+  const limite = secret ? SECRET.limite : expert ? EXPERT.limite : LIMITE;
   // Minuteur (Expert) : une barre qui se vide en 10 s en rougissant ; elle part à l'affichage de la question,
   // ou à la fin du mot à écouter ; arrêtée dès la réponse. Pas coupée par « moins d'animations » : elle fait partie du jeu.
   const barre = el('span', {});
@@ -213,6 +223,7 @@ function lancer(zone, contenu, difficile, expert = false) {
   let plan = [];
   zone.classList.toggle('boss-difficile', difficile); // monstre plus inquiétant (CSS)
   zone.classList.toggle('boss-expert', expert); // violet et or (CSS)
+  zone.classList.toggle('boss-secret', secret);
   let rage = false; // deuxième phase du combat expert
   zone.classList.add('combat-boss'); // écran compact sur téléphone (CSS)
   zone.classList.remove('suite');
@@ -228,7 +239,8 @@ function lancer(zone, contenu, difficile, expert = false) {
   // à mi-combat, sa version stressante. Elle part au premier toucher (exigence des navigateurs).
   // Expert : sa propre musique si elle existe (repères dans musique.js), sinon celle du combat difficile.
   const base = contenu.revision ? 'fin-annee' : 'combat';
-  const musique = expert && existe(`${base}-expert`) ? `${base}-expert` : `${base}${difficile ? '-difficile' : ''}`;
+  const musique = secret && existe('combat-secret') ? 'combat-secret'
+    : expert && existe(`${base}-expert`) ? `${base}-expert` : `${base}${difficile ? '-difficile' : ''}`;
   let stressante = false;
   jouer(musique);
 
@@ -238,7 +250,11 @@ function lancer(zone, contenu, difficile, expert = false) {
   // Étoile du coup qui touche et cœur perdu qui s'envole : invisibles eux aussi.
   const pafBoss = el('span', { class: 'paf-boss', 'aria-hidden': 'true' }, icone('etoile'));
   const perteBoss = el('span', { class: 'soin-boss perte-boss', 'aria-hidden': 'true' }, icone('coeur'));
-  const monstre = creerMonstre(contenu, difficile, expert, bouclierBoss, soinBoss, pafBoss, perteBoss);
+  // Boss secret : l'avatar de l'enseignant (pose « attaque », son choix), entouré du halo violet.
+  const monstre = secret ? el('div', { class: 'monstre' }, el('img', { class: 'dessin-boss halo-expert', src: 'contenu/avatar/attaque.png', alt: '' }),
+    bouclierBoss, soinBoss, pafBoss, perteBoss)
+    : creerMonstre(contenu, difficile, expert, bouclierBoss, soinBoss, pafBoss, perteBoss);
+  objetDeFete(monstre); // pendant une fête, un objet de fête à ses pieds (cahier 7.14 ; pas en mode classe, qui n'appelle pas ceci)
   const prof = herosCombat(); // mon héros, fabriqué à l'accueil (au hasard s'il n'y en a pas encore)
   const bouclierProf = el('span', { class: 'parade', 'aria-hidden': 'true' }, icone('bouclier')); // invisible hors parade
   const coeursBoss = coeurs('boss', Nom, max.boss);
@@ -249,7 +265,12 @@ function lancer(zone, contenu, difficile, expert = false) {
   const boutonMusique = boutonMusiqueCombat();
   // Arène face à face : en haut, le cadre du monstre et le monstre ; en bas, l'avatar et le cadre de l'enseignant.
   const arene = el('div', { class: 'arene' }, cadreBoss, monstre, placeProf, cadreNoe);
-  decorer(arene, contenu, difficile, expert);
+  decorer(arene, contenu, difficile, expert && !secret);
+  // Boss secret : son décor `contenu/arene/secret.jpg`, sinon celui du combat expert (déjà le difficile en attendant).
+  if (secret) fichiersPresents(['contenu/arene/secret.jpg', `contenu/arene/${contenu.arene}-expert.jpg`]).then((p) => {
+    const d = [...p][0];
+    if (d) { arene.classList.add('avec-decor'); arene.style.backgroundImage = `url("${d}")`; }
+  });
   const annonce = el('div', { class: 'intention', 'aria-live': 'polite' });
   const questionZone = el('div', { class: 'zone-exercice' });
   // Nouveau combat : il repart du haut de l'écran, comme au premier (sur téléphone, les réponses restent visibles).
@@ -469,7 +490,7 @@ function lancer(zone, contenu, difficile, expert = false) {
     if (expert && !calme()) {
       // Boss final : l'arène s'assombrit, « Le boss ultime arrive ! », le monstre tombe du ciel et l'arène tremble.
       const ombre = el('span', { class: 'ombre-boss', 'aria-hidden': 'true' });
-      const alerte = el('span', { class: 'alerte-boss', 'aria-hidden': 'true' }, 'Le boss ultime arrive !');
+      const alerte = el('span', { class: 'alerte-boss', 'aria-hidden': 'true' }, secret ? 'Boss secret !' : 'Le boss ultime arrive !');
       arene.append(ombre, alerte);
       ombre.animate([{ opacity: 0 }, { opacity: 0.6, offset: 0.3 }, { opacity: 0.6, offset: 0.6 }, { opacity: 0 }], { duration: 1600 }).onfinish = () => ombre.remove();
       alerte.animate([{ opacity: 0, transform: 'translate(-50%, -50%) scale(.6)' }, { opacity: 1, transform: 'translate(-50%, -50%) scale(1)', offset: 0.2 },
@@ -494,7 +515,7 @@ function lancer(zone, contenu, difficile, expert = false) {
 
 
   // Fin du combat : l'avatar de l'arène prend la pose, l'écran de fin n'en ajoute pas un second.
-  function fin(pose, ic, titreTexte, phrase, bouton) {
+  function fin(pose, ic, titreTexte, phrase, bouton, album = '') {
     annonce.replaceChildren();
     if (minuteur) minuteur.hidden = true;
     arreterMusique();
@@ -502,7 +523,7 @@ function lancer(zone, contenu, difficile, expert = false) {
     const titre = el('h2', { tabindex: '-1' }, icone(ic), titreTexte);
     const b = el('button', { type: 'button', class: 'action' }, icone('tourner'), bouton);
     b.addEventListener('click', relancer);
-    questionZone.replaceChildren(el('div', { class: 'bilan' }, titre, el('p', {}, phrase), allumerFlamme(), b)); // gagné ou perdu : le combat est fini
+    questionZone.replaceChildren(el('div', { class: 'bilan' }, titre, el('p', {}, phrase), allumerFlamme(), album, b)); // gagné ou perdu : le combat est fini
     titre.focus({ preventScroll: true });
   }
 
@@ -538,8 +559,10 @@ function lancer(zone, contenu, difficile, expert = false) {
     }
     if (!vies.boss) {
       const plus = expert ? vaincreExpert(parade) : (vaincre(parade), 0); // expert : la fête attend l'éclat du monstre
-      fin('bravo', 'sourire', expert ? 'J\'ai vaincu le boss ultime !' : difficile ? 'Incroyable, j\'ai gagné !' : 'J\'ai gagné !',
-        `J'ai ${difficile ? 'vaincu' : 'battu'} ${nom} !`, 'Recommencer');
+      fin('bravo', 'sourire', secret ? 'J\'ai vaincu le boss secret !' : expert ? 'J\'ai vaincu le boss ultime !' : difficile ? 'Incroyable, j\'ai gagné !' : 'J\'ai gagné !',
+        `J'ai ${difficile ? 'vaincu' : 'battu'} ${nom} !`, 'Recommencer',
+        // Album des boss (§7.15) : ce boss y entre s'il n'y était pas.
+        entrerAlbum(parametre('langue'), parametre('annee'), parametre('chapitre'), secret ? 'secret' : expert ? 'expert' : difficile ? 'difficile' : 'normal', contenu.dossier, fete));
       bouger(prof, prof.danse || DANSE, { duration: prof.danse ? 1200 : 900, delay: parade + plus + 450 }); // danse de victoire : récompense (§7.12)
       // Récompenses (§7.12) : je brandis mon objet, qui lance des étoiles ; mon compagnon saute de joie.
       bouger(prof.querySelector('.objet'), BRANDIT, { duration: 900, delay: parade + plus + 450 });
@@ -600,7 +623,8 @@ function lancer(zone, contenu, difficile, expert = false) {
 
   zone.replaceChildren(
     el('p', { class: 'consigne-oie' }, icone('epee'),
-      expert ? `Le boss ultime arrive ! Je dois vaincre ${nom} !`
+      secret ? `Boss secret ! Je dois vaincre ${nom} !`
+        : expert ? `Le boss ultime arrive ! Je dois vaincre ${nom} !`
         : difficile ? `${Nom} est furieux ! Je dois le vaincre !` : `Je dois battre ${nom} !`),
     arene,
     annonce,

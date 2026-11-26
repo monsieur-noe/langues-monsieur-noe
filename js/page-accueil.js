@@ -1,12 +1,14 @@
 // Accueil en trois écrans successifs : langue, puis année, puis chapitres.
 // L'écran affiché dépend de l'adresse (index.html, ?langue=nl, ?langue=nl&annee=p3) :
 // le bouton « retour » du navigateur fonctionne et un lien se partage.
-import { lireCatalogue, lireAccueil, chargerTexte, cheminChapitre } from './donnees.js?v=f6ed3824';
-import { LANGUES, parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=f6ed3824';
-import { avatar, chargerAvatar } from './avatar.js?v=f6ed3824';
-import { encadreFlammes } from './flammes.js?v=f6ed3824';
-import { encadreHeros } from './heros-createur.js?v=f6ed3824';
-import { habiller } from './saisons.js?v=f6ed3824';
+import { lireCatalogue, lireAccueil, chargerTexte, cheminChapitre, lireMotsDecembre, fichiersPresents } from './donnees.js?v=73c56d26';
+import { creerLecteur } from './audio.js?v=73c56d26';
+import { LANGUES, parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=73c56d26';
+import { avatar, chargerAvatar } from './avatar.js?v=73c56d26';
+import { encadreFlammes } from './flammes.js?v=73c56d26';
+import { encadreHeros } from './heros-createur.js?v=73c56d26';
+import { habiller, leJour } from './saisons.js?v=73c56d26';
+import { encadreAlbum } from './album.js?v=73c56d26';
 
 const langue = parametre('langue');
 const annee = parametre('annee');
@@ -108,6 +110,30 @@ function afficherChapitres(chapitres) {
   )));
 }
 
+// Mot du jour du 1er au 24 décembre (cahier 7.14), sous les cartes des écrans 2 et 3 : rien n'est gardé, seule la date compte.
+// Aperçu de l'enseignant (page de contrôle) : ?decembre=5. Pas de fichier ou pas de mot ce jour-là : rien ne s'affiche.
+async function afficherMotDuJour() {
+  const aujourdhui = new Date();
+  const jour = Number(parametre('decembre')) || (aujourdhui.getMonth() === 11 && aujourdhui.getDate());
+  let mots;
+  try {
+    mots = lireMotsDecembre(await chargerTexte('contenu/decembre/mots.txt')).mots;
+  } catch {
+    return;
+  }
+  const m = mots.find((x) => x.jour === jour && x.langue === langue);
+  if (!m) return;
+  const image = m.image && `contenu/decembre/${m.image}`;
+  const son = m.son && `contenu/decembre/${m.son}`;
+  const presents = await fichiersPresents([image, son].filter(Boolean)); // fichier absent (ou version sans son) : le mot suffit
+  document.getElementById('message').after(el('section', { class: 'mot-du-jour', 'aria-label': 'Le mot du jour' },
+    el('p', { class: 'mot-titre' }, `Le mot du ${jour === 1 ? '1er' : jour} décembre`),
+    presents.has(image) ? el('img', { class: 'mot-image', src: image, alt: '' }) : '',
+    el('p', { class: 'mot-mot', lang: langue }, m.mot),
+    el('p', { class: 'mot-fr' }, m.francais),
+    presents.has(son) ? creerLecteur(son, { nom: m.mot, avecBarre: false }) : ''));
+}
+
 async function demarrer() {
   const message = document.getElementById('message');
   let catalogue;
@@ -121,14 +147,19 @@ async function demarrer() {
     afficherBienvenue();
     afficherLangues(catalogue.chapitres);
     document.getElementById('raccourci').hidden = false;
+    await leJour(); // la fête du jour, pour l'accessoire du héros
     const flammes = encadreFlammes(); // v1.88 ; rien si le navigateur refuse de les garder
     if (flammes) document.getElementById('langues').after(flammes);
-    (flammes || document.getElementById('langues')).after(encadreHeros()); // v1.92, sous les flammes
+    const heros = encadreHeros();
+    (flammes || document.getElementById('langues')).after(heros); // v1.92, sous les flammes
+    const album = encadreAlbum(catalogue.chapitres); // §7.15, sous le héros ; rien si le navigateur refuse de le garder
+    if (album) heros.after(album);
     // L'avatar dit bonjour sous le choix des langues et le lien « téléphone », seulement si contenu/avatar/bonjour.svg (ou .png) existe.
     chargerAvatar().then(() => document.getElementById('raccourci').after(avatar('bonjour', true)));
   }
   else if (!annee) afficherAnnees(catalogue.chapitres);
   else afficherChapitres(catalogue.chapitres);
+  if (langue) afficherMotDuJour();
   if (catalogue.erreurs.length) {
     message.append(encadreErreurs(catalogue.erreurs, 'Certaines lignes du catalogue sont ignorées :'));
   }

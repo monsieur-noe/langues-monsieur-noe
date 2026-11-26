@@ -1,7 +1,7 @@
 // Lecture des fichiers texte de l'enseignant (catalogue.txt et chapitre.txt).
 // Chaque erreur dit le fichier, la ligne et comment corriger : l'enseignant
 // n'a que ces messages pour comprendre ce qui ne va pas.
-import { LANGUES, muet } from './outils.js?v=f6ed3824';
+import { LANGUES, muet } from './outils.js?v=73c56d26';
 
 const ID_VALIDE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -357,7 +357,7 @@ export function lireAccueil(texte) {
 }
 
 // contenu/fetes.txt (cahier 7.14) : nom | premier jour | dernier jour | jour de la fête, dates jj/mm/aaaa.
-export const FETES = ['halloween', 'saint-nicolas', 'noel', 'nouvel-an', 'carnaval', 'paques', 'fin-annee'];
+export const FETES = ['halloween', 'saint-nicolas', 'noel', 'nouvel-an', 'carnaval', 'paques', 'fin-annee', 'rentree'];
 function lireDate(t) {
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t);
   const d = m && new Date(+m[3], m[2] - 1, +m[1]);
@@ -377,4 +377,21 @@ export function lireFetes(texte, fichier = 'contenu/fetes.txt') {
     else fetes.push({ nom, du: dates[0], au: dates[1], jour: dates[2] });
   }
   return { fetes, erreurs };
+}
+
+// contenu/decembre/mots.txt (cahier 7.14, mot du jour du 1er au 24 décembre) : jour | langue | mot | français | image | son.
+// Image et son facultatifs (fichiers du dossier contenu/decembre/).
+export function lireMotsDecembre(texte, fichier = 'contenu/decembre/mots.txt') {
+  const mots = [];
+  const erreurs = [];
+  for (const { num, texte: ligne } of lignesUtiles(texte)) {
+    const c = colonnes(ligne);
+    const [jour, langue, mot, francais, image = '', son = ''] = c;
+    if (c.length < 4 || c.length > 6) erreurs.push(erreur(fichier, num, `il faut de 4 à 6 colonnes séparées par « | » (jour | langue | mot | français | image | son), il y en a ${c.length}.`));
+    else if (!/^\d{1,2}$/.test(jour) || jour < 1 || jour > 24) erreurs.push(erreur(fichier, num, `le jour « ${jour} » doit être un nombre de 1 à 24.`));
+    else if (!['nl', 'en'].includes(langue)) erreurs.push(erreur(fichier, num, `la langue « ${langue} » n'est pas reconnue. Écris « nl » ou « en ».`));
+    else if (!mot || !francais) erreurs.push(erreur(fichier, num, 'le mot et sa traduction en français sont obligatoires.'));
+    else mots.push({ jour: +jour, langue, mot, francais, image, son });
+  }
+  return { mots, erreurs };
 }

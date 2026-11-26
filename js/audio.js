@@ -1,8 +1,8 @@
 // Le lecteur audio unique du site (cahier 9) : tous les sons passent par creerLecteur().
 // Bouton lecture/pause, barre de progression que l'on touche ou fait glisser, temps écoulé / durée.
 // Un seul son à la fois ; rien ne démarre seul (sur iPhone, un son ne part qu'après un toucher).
-import { el, icone } from './outils.js?v=f6ed3824';
-import { baisser } from './musique.js?v=f6ed3824';
+import { el, icone } from './outils.js?v=73c56d26';
+import { baisser } from './musique.js?v=73c56d26';
 
 let actif = null; // le son en cours, pour l'arrêter quand un autre démarre
 
@@ -75,7 +75,7 @@ export function creerLecteur(chemin, { nom, large = false, avecBarre = true, len
     actif = audio;
   });
   // La musique du combat baisse tant qu'un son joue (l'arrêt de l'ancien son ne la remonte pas).
-  for (const evt of ['play', 'pause', 'ended']) audio.addEventListener(evt, () => baisser(!actif.paused));
+  for (const evt of ['play', 'pause', 'ended']) audio.addEventListener(evt, () => baisser(!!actif && !actif.paused)); // « pause » peut venir avant tout « play » (Safari)
 
   const lire = () => audio.play().catch(() => {}); // un son qui ne part pas n'affiche jamais d'erreur à l'enfant
   bouton.addEventListener('click', () => {
@@ -99,7 +99,7 @@ export function creerLecteur(chemin, { nom, large = false, avecBarre = true, len
     enfants.push(tortue);
   }
   if (large) {
-    const recul = el('button', { type: 'button', class: 'recul', 'aria-label': 'Réécouter les 5 dernières secondes' }, icone('recul'), '5 s');
+    const recul = el('button', { type: 'button', class: 'recul', 'aria-label': 'Reculer de 5 s' } /* le nom lu contient le texte vu, « 5 s » (WCAG 2.5.3) */, icone('recul'), '5 s');
     recul.addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 5); });
     enfants.push(horloge, recul);
   }

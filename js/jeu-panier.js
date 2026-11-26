@@ -2,13 +2,13 @@
 // un étal de 9 dessins ; l'enfant touche les dessins de la liste pour remplir son panier, dans n'importe quel ordre.
 // Avec son : la liste part au toucher du bouton « Écoute » (jamais seule, cahier 9), mots joués à la suite par un seul lecteur.
 // Sans son (cahier 7.10) : la liste est écrite en gras et reste visible ; « Cacher la liste » rend le jeu plus difficile.
-import { el, icone, muet } from './outils.js?v=f6ed3824';
-import { cheminSon } from './donnees.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { visuel } from './cartes.js?v=f6ed3824';
-import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=f6ed3824';
-import { avatar } from './avatar.js?v=f6ed3824';
-import { motsDuLoto } from './jeu-loto.js?v=f6ed3824';
+import { el, icone, muet } from './outils.js?v=73c56d26';
+import { cheminSon } from './donnees.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { visuel } from './cartes.js?v=73c56d26';
+import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=73c56d26';
+import { avatar } from './avatar.js?v=73c56d26';
+import { motsDuLoto } from './jeu-loto.js?v=73c56d26';
 
 export const MANCHES = [2, 2, 3, 3, 4, 4];
 const ETAL = 9;
@@ -81,7 +81,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-panier.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-panier.css?v=f6ed3824' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-panier.css?v=73c56d26' }));
   }
 }
 
@@ -186,13 +186,10 @@ function lancer(zone, contenu) {
       const fini = trouves.size === liste.length;
       if (!fini) {
         dire('sourire', bravo(), 'content');
-        // Le mot dit après la bonne réponse (après un toucher : permis sur iPhone ; lecteur unique, un son à la fois).
-        if (!muet) creerLecteur(cheminSon(m, dossier), { nom: m.mot }).jouer();
         return;
       }
       ouvrir(false);
       dire('etoile', 'Ton panier est plein !', 'content');
-      if (!muet) lecteur.jouer(); // la liste redite en entier
       ecrite.hidden = false;
       suite.hidden = false;
       suite.focus({ preventScroll: true });

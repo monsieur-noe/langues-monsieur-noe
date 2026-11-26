@@ -1,15 +1,15 @@
 // Rubriques « Je m'entraîne » et « Je vérifie » : un seul moteur d'exercices à choix, cinq variantes (cahier 7.4),
 // puis les dictées en bas de « Je m'entraîne » (cahier 7.4 bis). Rien n'est enregistré.
-import { el, icone, muet, parametre } from './outils.js?v=f6ed3824';
-import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
-import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=f6ed3824';
-import { positionReponse, cheminSon } from './donnees.js?v=f6ed3824';
-import { avatar, chargerAvatar } from './avatar.js?v=f6ed3824';
-import { serieOrdre } from './ordre.js?v=f6ed3824';
-import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=f6ed3824';
-import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=f6ed3824';
-import { preparerVoitures, lancerVoitures } from './voitures.js?v=f6ed3824';
-import { allumerFlamme } from './flammes.js?v=f6ed3824';
+import { el, icone, muet, parametre } from './outils.js?v=73c56d26';
+import { creerLecteur, arreter } from './audio.js?v=73c56d26';
+import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=73c56d26';
+import { positionReponse, cheminSon } from './donnees.js?v=73c56d26';
+import { avatar, chargerAvatar } from './avatar.js?v=73c56d26';
+import { serieOrdre } from './ordre.js?v=73c56d26';
+import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=73c56d26';
+import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=73c56d26';
+import { preparerVoitures, lancerVoitures } from './voitures.js?v=73c56d26';
+import { allumerFlamme } from './flammes.js?v=73c56d26';
 
 // Consigne de chaque variante : pictogramme + phrase de 8 mots au plus.
 // Le nom sert aussi au fichier de consigne sonore facultatif : contenu/<langue>/consignes/<nom>.m4a
@@ -345,10 +345,10 @@ export function question(q, ctx, verifie, rang, total, fin) {
     }
     dire(ic2, texte, pose);
     apres();
-    if (lecteur) {
-      if (!lecteurDansEnonce) retour.after(lecteur);
-      lecteur.jouer(); // après un toucher : permis aussi sur iPhone
-    }
+    if (lecteur && !lecteurDansEnonce) retour.after(lecteur);
+    // Bonne réponse : rien n'est redit (demande du 2026-11-26) ; le bouton lecture reste.
+    const parle = lecteur && !juste;
+    if (parle) lecteur.jouer(); // après un toucher : permis aussi sur iPhone
     // Une question ratée repassera dans un autre tour : « Terminer » serait trompeur.
     if (rang === total && !(juste && essais === 0)) suite.firstChild.textContent = 'Suivant';
     // Avec l'enchaînement automatique (combat de boss), pas de « Suivant » : il rendrait les élèves confus.
@@ -363,7 +363,7 @@ export function question(q, ctx, verifie, rang, total, fin) {
     if (ctx.enchainer) {
       let attend = false;
       const attendre = () => { if (!attend) { attend = true; setTimeout(partir, ctx.enchainer[juste ? 0 : 1]); } };
-      if (lecteur) {
+      if (parle) {
         lecteur.addEventListener('fin', attendre, { once: true });
         setTimeout(attendre, 8000); // un son qui ne part pas (fichier absent, iPhone muet) ne bloque pas le combat
       } else attendre();
