@@ -2,11 +2,11 @@
 // d'un autre chapitre (ligne « couleurs: kleuren » de chapitre.txt), et la phrase « De ____ is ____. »
 // (« The ____ is ____. » en anglais) à compléter : l'objet parmi 5 mots, la couleur parmi 5 mots. Seconde chance pour chaque trou.
 // Seuls les dessins SVG dont une partie est marquée class="teinte" peuvent être repeints.
-import { el, icone } from './outils.js?v=0b1d5cd9';
-import { creerLecteur } from './audio.js?v=0b1d5cd9';
-import { lireChapitre, chargerTexte, cheminChapitre, couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=0b1d5cd9';
-import { melanger, tirer, propositions, article, sansArticle, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=0b1d5cd9';
-import { avatar } from './avatar.js?v=0b1d5cd9';
+import { el, icone } from './outils.js?v=f6ed3824';
+import { creerLecteur } from './audio.js?v=f6ed3824';
+import { lireChapitre, chargerTexte, cheminChapitre, couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=f6ed3824';
+import { melanger, tirer, propositions, article, sansArticle, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=f6ed3824';
+import { avatar } from './avatar.js?v=f6ed3824';
 
 const NOMBRE = 10;
 const CHOIX = 5;
@@ -65,8 +65,8 @@ export async function preparerCouleurs(donnees, mots, langue, annee) {
   return vehicules.length >= 3 && couleurs.length >= 3 ? { vehicules, couleurs } : null;
 }
 
-// Le dessin, repeint dans la couleur de la question (dessin intégré à la page, pour pouvoir le colorier).
-function dessin(vehicule, fond) {
+// Le dessin, repeint dans la couleur de la question (dessin intégré à la page, pour pouvoir le colorier). Sert aussi à « Les voitures ».
+export function dessin(vehicule, fond) {
   const svg = new DOMParser().parseFromString(vehicule.svg, 'image/svg+xml').documentElement;
   for (const p of svg.querySelectorAll('.teinte')) {
     // Le cadre du vélo est un trait (stroke), les carrosseries sont des surfaces (fill).

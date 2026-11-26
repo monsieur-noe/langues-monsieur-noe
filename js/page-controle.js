@@ -1,11 +1,11 @@
 // Page de contrôle de l'enseignant : relit le catalogue et chaque chapitre avec le même code que le site,
 // puis dit, chapitre par chapitre, ce qui va (✔), ce qui est à vérifier (⚠) et ce qui est à corriger (✖). Cahier 7.6.
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser } from './donnees.js?v=0b1d5cd9';
-import { chercherFichiers, cheminImage } from './cartes.js?v=0b1d5cd9';
-import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=0b1d5cd9';
-import { creerLecteur } from './audio.js?v=0b1d5cd9';
-import { el } from './outils.js?v=0b1d5cd9';
-import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=0b1d5cd9';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser, lireFetes } from './donnees.js?v=f6ed3824';
+import { chercherFichiers, cheminImage } from './cartes.js?v=f6ed3824';
+import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=f6ed3824';
+import { creerLecteur } from './audio.js?v=f6ed3824';import { themeDuJour, THEMES, SAISONS } from './saisons.js?v=f6ed3824';
+import { el } from './outils.js?v=f6ed3824';
+import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=f6ed3824';
 
 const RACINE = '../'; // la page est dans controle/, le contenu à côté
 
@@ -75,10 +75,12 @@ function constat(etat, titre, details = []) {
 function attendus(donnees, vignette, dossier) {
   const { mots, phrases, pistes, dictees, descriptions } = donnees;
   return [
-    ...[...mots, ...phrases, ...pistes, ...dictees.filter((d) => !d.dates), ...descriptions, ...donnees.heures].map((x) => ({ chemin: `audio/${x.id}.m4a`, id: x.id, obligatoire: true, dossier: x.dossier || dossier })),
+    ...[...mots, ...phrases, ...pistes, ...dictees.filter((d) => !d.dates), ...descriptions, ...donnees.heures, ...donnees.voitures].map((x) => ({ chemin: `audio/${x.id}.m4a`, id: x.id, obligatoire: true, dossier: x.dossier || dossier })),
     ...mots.filter((m) => !/^(texte|couleur):/.test(m.image)).map((m) => ({ chemin: cheminImage(m, ''), id: m.id, obligatoire: !!m.image, dossier: m.dossier || dossier })),
     // « Qui est-ce ? » : le dessin de chaque personne décrite.
     ...descriptions.map((d) => ({ chemin: `images/${d.id}.png`, id: d.id, obligatoire: true, dossier: d.dossier || dossier })),
+    // « Les voitures » : le dessin repeint (v1.98).
+    ...(donnees.voitures.length ? [{ chemin: 'images/auto.svg', id: 'auto.svg', obligatoire: true, dossier }] : []),
     ...(vignette ? [{ chemin: `images/${vignette}`, id: `vignette ${vignette}`, obligatoire: true, dossier }] : []),
     // Décor du combat de boss (ligne « arene: »), dans le dossier commun contenu/arene/.
     ...(donnees.arene ? ['', '-difficile'].map((v) => ({ chemin: `arene/${donnees.arene}${v}.jpg`, id: `arène ${donnees.arene}${v}.jpg`, obligatoire: true, dossier: `${RACINE}contenu/` })) : []),
@@ -127,7 +129,7 @@ function motsSecrets(mots, langue) {
 // avec leur texte et le nom du fichier ; « Tout écouter à la suite » les enchaîne (une pause arrête la suite).
 // Dictées et pistes, longues, n'y sont pas. Les lecteurs ne sont créés qu'à l'ouverture (pas de téléchargement avant).
 function ecouteSons(donnees, dossier, presents) {
-  const sons = [...donnees.mots, ...donnees.phrases, ...donnees.descriptions, ...donnees.heures]
+  const sons = [...donnees.mots, ...donnees.phrases, ...donnees.descriptions, ...donnees.heures, ...donnees.voitures]
     .filter((x) => presents.has(cheminSon(x, dossier)));
   if (!sons.length) return '';
   const bloc = el('details', { class: 'ecoute-sons' }, el('summary', {}, `Écouter les sons (${sons.length})`));
@@ -226,6 +228,27 @@ function carte(etat, titre, constats, compteurs = '', secrets = '', voir = '', e
     el('ul', { class: 'constats' }, ...constats.map((k) => k.li)), secrets, ecoute);
 }
 
+// Saisons et fêtes (7.14) : erreurs de contenu/fetes.txt, ce que le site montre aujourd'hui, et aperçu de chaque décor.
+const NOMS = { hiver: 'Hiver', printemps: 'Printemps', ete: 'Été', automne: 'Automne', halloween: 'Halloween', 'saint-nicolas': 'Saint-Nicolas', noel: 'Noël', 'nouvel-an': 'Nouvel An', carnaval: 'Carnaval', paques: 'Pâques', 'fin-annee': 'Fin d\'année' };
+async function sectionFetes() {
+  let lu = null;
+  try {
+    lu = lireFetes(await chargerTexte(`${RACINE}contenu/fetes.txt`));
+  } catch { /* fichier absent : signalé plus bas */ }
+  const constats = [];
+  if (!lu) constats.push(constat('attention', 'Le fichier contenu/fetes.txt est introuvable : le site suit seulement les saisons.'));
+  else if (lu.erreurs.length) constats.push(constat('erreur', 'Erreurs dans contenu/fetes.txt (ces lignes sont ignorées) :', lu.erreurs.map((e) => `ligne ${e.ligne} : ${e.message}`)));
+  const fetes = lu ? lu.fetes : [];
+  const fin = fetes.reduce((d, f) => (f.au > d ? f.au : d), new Date(0));
+  if (lu && fin - Date.now() < 120 * 864e5) constats.push(constat('attention', `Les fêtes sont prévues jusqu'au ${fin.toLocaleDateString('fr-BE')} seulement : demande à Claude d'ajouter les dates de l'année suivante.`));
+  else if (lu) constats.push(constat('ok', `${nombre(fetes.length, 'fête')} prévue${fetes.length > 1 ? 's' : ''}, jusqu'au ${fin.toLocaleDateString('fr-BE')}.`));
+  const jour = themeDuJour(fetes);
+  constats.push(constat('ok', `Aujourd'hui, le site montre : ${NOMS[jour.fete || jour.saison]}${jour.message ? ', avec le message de fête' : ''}.`));
+  const liens = Object.keys(THEMES).flatMap((nom) => [', ', el('a', { href: `${RACINE}index.html?${SAISONS.includes(nom) ? 'saison' : 'fete'}=${nom}`, target: '_blank', rel: 'noopener noreferrer' }, NOMS[nom])]).slice(1);
+  const etat = constats.reduce((e, k) => (RANG[k.etat] > RANG[e] ? k.etat : e), 'ok');
+  return carte(etat, el('h2', {}, 'Saisons et fêtes'), constats, '', '', el('p', { class: 'aide' }, 'Voir l\'accueil en : ', ...liens, '.'));
+}
+
 async function demarrer() {
   const zone = document.getElementById('resultats');
   let catalogue;
@@ -243,7 +266,7 @@ async function demarrer() {
       el('ul', { class: 'constats' }, constat('erreur', 'Erreurs dans contenu/catalogue.txt (ces chapitres n\'apparaissent pas sur le site) :',
         catalogue.erreurs.map((e) => `ligne ${e.ligne} : ${e.message}`)).li)));
   }
-  parties.push(...await Promise.all(catalogue.chapitres.map(controlerChapitre)));
+  parties.push(...await Promise.all(catalogue.chapitres.map(controlerChapitre)), await sectionFetes());
   zone.replaceChildren(...parties);
 }
 

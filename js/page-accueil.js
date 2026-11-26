@@ -1,11 +1,12 @@
 // Accueil en trois écrans successifs : langue, puis année, puis chapitres.
 // L'écran affiché dépend de l'adresse (index.html, ?langue=nl, ?langue=nl&annee=p3) :
 // le bouton « retour » du navigateur fonctionne et un lien se partage.
-import { lireCatalogue, lireAccueil, chargerTexte, cheminChapitre } from './donnees.js?v=0b1d5cd9';
-import { LANGUES, parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=0b1d5cd9';
-import { avatar, chargerAvatar } from './avatar.js?v=0b1d5cd9';
-import { encadreFlammes } from './flammes.js?v=0b1d5cd9';
-import { encadreHeros } from './heros-createur.js?v=0b1d5cd9';
+import { lireCatalogue, lireAccueil, chargerTexte, cheminChapitre } from './donnees.js?v=f6ed3824';
+import { LANGUES, parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=f6ed3824';
+import { avatar, chargerAvatar } from './avatar.js?v=f6ed3824';
+import { encadreFlammes } from './flammes.js?v=f6ed3824';
+import { encadreHeros } from './heros-createur.js?v=f6ed3824';
+import { habiller } from './saisons.js?v=f6ed3824';
 
 const langue = parametre('langue');
 const annee = parametre('annee');
@@ -133,4 +134,5 @@ async function demarrer() {
   }
 }
 
+habiller({ langue, arrivee: !langue }); // saisons et fêtes (7.14) ; la pluie seulement à l'arrivée sur le site
 demarrer();

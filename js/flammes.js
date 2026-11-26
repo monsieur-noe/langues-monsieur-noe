@@ -2,8 +2,9 @@
 // la flamme du jour. Samedi et dimanche peuvent en allumer une, mais ne cassent jamais la série. Un jour de semaine
 // manqué se rattrape jusqu'au jour de semaine suivant compris, en finissant deux chapitres différents le même jour.
 // Seule mémoire du site (cahier §2 et §10) : gardée sur l'appareil, jamais envoyée. Navigateur qui refuse : rien ne s'affiche.
-import { el, icone, parametre } from './outils.js?v=0b1d5cd9';
-import { fete } from './exercices.js?v=0b1d5cd9'; // pluie d'étoiles des paliers
+import { el, icone, parametre } from './outils.js?v=f6ed3824';
+import { fete } from './exercices.js?v=f6ed3824'; // pluie d'étoiles des paliers
+import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=f6ed3824'; // récompenses du héros (§7.12)
 
 const CLE = 'flammes';
 const JOURS = ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'];
@@ -89,6 +90,12 @@ function ecrire(e) {
   try { localStorage.setItem(CLE, JSON.stringify(e)); return true; } catch { return false; }
 }
 
+// Pour les récompenses du héros (§7.12) : record et série du moment ; null si le navigateur refuse la mémoire.
+export function lireProgres(auj = jour()) {
+  const e = lire();
+  return e && { record: e.record, n: serie(e.jours, auj).n };
+}
+
 const jours = (n) => (n > 1 ? `${n} jours de suite` : `${n} jour`);
 
 function flamme(classe = '') {
@@ -145,7 +152,59 @@ export function encadreFlammes(auj = jour()) {
     etat.record > n ? el('p', { class: 'record-flammes' }, icone('etoile'), `Ton record : ${etat.record} jours`) : '');
 }
 
-// Fin de « Je vérifie » ou d'un jeu : la flamme du jour s'allume (animation) ; encadré à placer dans le bilan.
+// Récompense du héros (§7.12) gagnée quand le record passe un palier : le héros la porte aussitôt (l'élève peut
+// l'enlever dans « Mon héros ») et le bilan la montre sur lui. Rien de plus n'est gardé : tout vient du record.
+function recompense(avant, apres) {
+  const gagnees = RECOMPENSES.filter((r) => avant < r.n && r.n <= apres);
+  if (!gagnees.length) return '';
+  const h = lireHeros();
+  for (const r of gagnees) h[r.cle] = choixDe(r);
+  if (h.grandi && !h.compagnon) h.compagnon = 1; // pour voir le compagnon qui a grandi, il en faut un
+  garderHeros(h);
+  const dessin = el('span', { class: 'heros-recompense', 'aria-hidden': 'true' });
+  dessin.innerHTML = dessinerDecor(h) + dessinerHeros(h); // dessins du site, aucune donnée venue de l'extérieur
+  // Coffre ouvert : un décor est nommé (« la forêt »), les autres gardent leur nom.
+  const nom = (r) => (r.cle === 'decor' ? `le décor « ${PIECES.find((p) => p.cle === 'decor').choix[choixDe(r)].nom} »` : r.nom);
+  const texte = el('div', {}, el('p', { class: 'titre-flammes' }, `Récompense : ${gagnees.map(nom).join(' et ')} !`),
+    el('p', {}, 'Va voir « Mon héros » à l\'accueil.'));
+  // Coffre surprise (idée acceptée le 2026-11-26) : la récompense reste cachée jusqu'à ce que l'élève touche le coffre.
+  // Il tremble, le couvercle s'ouvre, une lumière jaillit, puis le héros paraît avec sa récompense et des étoiles.
+  const coffre = el('button', { type: 'button', class: 'coffre' }, 'Touche le coffre !');
+  coffre.insertAdjacentHTML('afterbegin', COFFRE); // dessin du site
+  const lumiere = el('span', { class: 'lumiere-coffre', 'aria-hidden': 'true' });
+  const boite = el('div', { class: 'recompense-bilan ferme' }, el('span', { class: 'place-coffre' }, lumiere, coffre),
+    el('p', { class: 'titre-flammes' }, 'Une récompense t\'attend !'));
+  coffre.addEventListener('click', () => {
+    const montrer = () => {
+      boite.classList.remove('ferme');
+      boite.replaceChildren(dessin, texte);
+      if (calme()) return;
+      dessin.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.15)', opacity: 1, offset: 0.6 }, { transform: 'none' }], { duration: 550, easing: 'ease-out' });
+      texte.animate([{ opacity: 0, transform: 'translateY(.5rem)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 250, fill: 'backwards' });
+      dessin.querySelector('.compagnon')?.animate([{ transform: 'none' }, { transform: 'translateY(-18px)' }, { transform: 'none' }], { duration: 450, delay: 550 });
+      fete(boite.closest('.bilan') || boite);
+    };
+    if (calme()) return montrer();
+    coffre.disabled = true;
+    coffre.querySelector('svg').animate([{ transform: 'none' }, { transform: 'rotate(-7deg)' }, { transform: 'rotate(7deg)' }, { transform: 'rotate(-5deg)' },
+      { transform: 'rotate(5deg)' }, { transform: 'none' }], { duration: 500 });
+    coffre.querySelector('.couvercle').animate([{ transform: 'none' }, { transform: 'translateY(-10px) rotate(-30deg)' }],
+      { duration: 300, delay: 500, easing: 'ease-out', fill: 'forwards' });
+    lumiere.animate([{ opacity: 0, transform: 'translate(-50%, -50%) scale(.3)' }, { opacity: 1, transform: 'translate(-50%, -50%) scale(1.3)', offset: 0.5 },
+      { opacity: 0, transform: 'translate(-50%, -50%) scale(2)' }], { duration: 600, delay: 600 });
+    setTimeout(montrer, 950);
+  });
+  return boite;
+}
+const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Coffre au trésor : bois, bandes dorées, serrure ; le couvercle (`couvercle`) s'ouvre.
+const COFFRE = '<svg viewBox="0 0 100 90" aria-hidden="true" focusable="false"><g stroke="#1b1b1f" stroke-width="3" stroke-linejoin="round">'
+  + '<rect x="10" y="40" width="80" height="44" rx="6" fill="#a0612b"/><path d="M14 78 H86" stroke="#7a4a20" stroke-width="2"/>'
+  + '<rect x="10" y="56" width="80" height="8" fill="#F2B12E"/><rect x="44" y="50" width="12" height="18" rx="3" fill="#F2B12E"/><circle cx="50" cy="58" r="2" fill="#1b1b1f"/>'
+  + '<g class="couvercle"><path d="M10 42 V30 Q10 12 50 12 Q90 12 90 30 V42Z" fill="#b8733a"/><rect x="10" y="34" width="80" height="8" fill="#F2B12E"/>'
+  + '<path d="M22 22 Q36 16 50 16" fill="none" stroke="#e0a066" stroke-width="3"/></g></g></svg>';
+
+// Fin de « Je vérifie » ou d'un jeu : la flamme du jour s'allume (animation) ; encadré à placer dans le bilan.
 export function allumerFlamme(auj = jour()) {
   const etat = lire();
   const chapitre = [parametre('langue'), parametre('annee'), parametre('chapitre')].join('/');
@@ -163,7 +222,8 @@ export function allumerFlamme(auj = jour()) {
   const record = n > (etat.record || 0) && (etat.record || 0) > avant && !atteint ? el('p', { class: 'progres' }, 'Nouveau record !') : '';
   const encadre = el('div', { class: `flamme-bilan p${palier(n).n}${allumee || sauvee ? ' fete-flamme' : ''}`, role: 'status' },
     el('span', { class: 'foyer', 'aria-hidden': 'true' }, flamme(), ...[1, 2, 3, 4, 5].map(() => el('i', { class: 'etincelle' }))),
-    el('div', {}, el('p', { class: 'titre-flammes' }, titre), el('p', {}, jours(n)), record, encore), aSauver ? autre : '');
+    el('div', {}, el('p', { class: 'titre-flammes' }, titre), el('p', {}, jours(n)), record, encore), aSauver ? autre : '',
+    recompense(etat.record || 0, neuf.record));
   if (atteint) {
     // La pluie tombe dans le bilan (encadré pas encore à l'écran : on attend qu'il y soit). Un an : deux pluies.
     setTimeout(() => {

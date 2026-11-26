@@ -79,6 +79,20 @@ a { color: inherit; text-underline-offset: 3px; }
   border-bottom: 1px solid var(--trait);
   padding: .9rem max(1.25rem, calc((100% - var(--largeur)) / 2));
 }
+/* ---------- Saisons et fêtes (cahier 7.14, js/saisons.js) ---------- */
+html[data-saison="hiver"] { --fond: #edf3fb; }
+html[data-saison="printemps"] { --fond: #eff7ee; }
+html[data-saison="ete"] { --fond: #fbf6e6; }
+html[data-saison="automne"] { --fond: #f9f1e8; }
+.marque { position: relative; }
+.frise { position: absolute; left: 0; bottom: 3px; width: 100%; height: 18px; pointer-events: none; }
+.pluie-saison { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 50; }
+.goutte { position: absolute; top: 0; left: 0; width: 28px; height: 28px; }
+.fete-message { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.1rem; padding: .6rem 1rem; border: 2px solid var(--trait); border-radius: 1rem; background: var(--surface); font-size: 1.375rem; font-weight: 700; }
+.fete-dessin { width: 2.25rem; height: 2.25rem; flex: none; }
+.fete-message [lang] { display: block; }
+.fete-message .fr { display: block; font-size: 1.25rem; font-weight: 400; color: var(--gris); }
+
 .marque > a { display: inline-flex; align-items: center; gap: .65rem; min-height: 3.5rem; font-weight: 700; text-decoration: none; }
 .logo { width: 2.5rem; height: 2.5rem; border-radius: .75rem; display: grid; place-items: center; background: var(--encre); color: var(--surface); }
 /* Logo de l'enseignant (js/logo.js) : remplace la bulle, sans le fond foncé. */
@@ -546,6 +560,50 @@ a.action { text-decoration: none; }
 .piece-heros { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .nom-piece { color: var(--gris); }
 .valeur-heros { font-weight: 700; }
+/* Récompenses du héros (§7.12) : celles gagnées avec les flammes, et la prochaine. Objet, éclat et compagnon
+   bougent autour de leur propre centre (combat). */
+.heros-combat .objet, .heros-combat .eclat, .heros-combat .compagnon, .heros-grand .compagnon, .recompense-bilan .compagnon { transform-box: fill-box; transform-origin: 50% 100%; }
+/* Décor gagné (§7.12) derrière le grand héros et celui du bilan. */
+.heros-grand, .heros-recompense { position: relative; border-radius: 1rem; overflow: hidden; }
+.heros-grand > svg, .heros-recompense > svg { position: relative; }
+.heros-grand > .decor-heros, .heros-recompense > .decor-heros { position: absolute; inset: 0; width: 100%; height: 100%; }
+.heros-combat .eclat { transform-origin: 50% 50%; }
+.heros-combat .cape { transform-box: fill-box; transform-origin: 50% 0; }
+/* Attaques selon l'objet (§7.12) : éclair de l'épée, étoiles roses de la baguette. */
+.eclair-epee { position: absolute; width: 2.5rem; opacity: 0; pointer-events: none; z-index: 2; }
+.eclair-epee svg { display: block; width: 100%; height: auto; }
+.etoile-magie .ic { color: #be185d; fill: #f9a8d4; }
+/* Saisons dans l'arène (§7.12) : neige, pétales, feuilles, qui tombent une fois. */
+.saison { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; z-index: 1; }
+.flocon { position: absolute; top: 0; opacity: 0; }
+.flocon.neige { width: .6rem; height: .6rem; border-radius: 50%; background: #fff; box-shadow: 0 0 .25rem rgb(30 58 138 / .5); }
+.flocon.fleur { width: .7rem; height: .55rem; border-radius: 60% 60% 60% 60% / 80% 80% 40% 40%; background: #f9a8d4; border: 1px solid #db2777; }
+.flocon.feuille { width: .8rem; height: .5rem; border-radius: 0 100% 0 100%; background: #f59e0b; border: 1px solid #b45309; }
+.flocon.feuille:nth-child(3n) { background: #dc2626; border-color: #991b1b; }
+.recompenses-heros { max-width: 28rem; margin: 1rem auto 0; padding-top: .75rem; border-top: 2px dashed #c4b8f0; }
+.titre-recompenses { display: flex; align-items: center; justify-content: center; gap: .4rem; margin: 0 0 .5rem; font-weight: 700; color: #4c3a9e; }
+.titre-recompenses .ic { color: #b45309; fill: #fbbf24; }
+.objectif-heros { display: flex; align-items: center; justify-content: center; gap: .4rem; margin: .5rem 0 0; font-weight: 700; color: #92400e; text-align: center; }
+.objectif-heros .flamme { flex: none; width: 1.75rem; height: 1.75rem; }
+.recompense-bilan { flex-basis: 100%; display: flex; align-items: center; gap: .75rem; padding-top: .6rem; border-top: 2px dashed #f59e0b; }
+.heros-recompense { flex: none; width: 6rem; }
+/* Coffre surprise (§7.12) : la récompense se découvre en touchant le coffre ; il sautille une fois pour inviter. */
+.recompense-bilan.ferme { justify-content: center; flex-wrap: wrap; text-align: center; }
+.place-coffre { position: relative; display: grid; place-items: center; }
+.coffre {
+  display: flex; flex-direction: column; align-items: center; gap: .25rem; min-width: 3.5rem; min-height: 3.5rem; padding: .4rem .75rem;
+  font: inherit; font-weight: 700; color: #92400e; background: #fff; border: 2px solid #f59e0b; border-radius: 1rem; cursor: pointer;
+  animation: pousse .5s var(--ease) 1.4s backwards;
+}
+.coffre svg { width: 5rem; height: auto; overflow: visible; }
+.coffre .couvercle { transform-box: fill-box; transform-origin: 0 100%; }
+@media (hover: hover) { .coffre:hover { background: #fff7e6; } }
+.lumiere-coffre {
+  position: absolute; left: 50%; top: 40%; width: 8rem; height: 8rem; border-radius: 50%; opacity: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, #fff 0 20%, #fde68a 45%, transparent 70%);
+}
+.heros-recompense svg { display: block; width: 100%; height: auto; }
+.fete-flamme .heros-recompense { animation: pousse .5s var(--ease) 1s backwards; }
 .boutons-heros { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 1rem 0 .25rem; }
 .cache-oeil { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .semaine-flammes { list-style: none; padding: 0; margin: .6rem 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; }
@@ -801,7 +859,17 @@ a.action { text-decoration: none; }
 .enonce .dessin-couleur { width: 7rem; height: 7rem; }
 .choix-couleurs .mot-phrase { font-size: 1.25rem; padding: .3rem .8rem; }
 .ex-couleurs { gap: .45rem; }
-.groupe-couleurs { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+/* « Les voitures » (v1.98) : les 10 voitures numérotées de la feuille d'évaluation, puis les pastilles de couleur. */
+/* Autant de colonnes que possible sans descendre sous 56 px (5 dès qu'il y a la place, 4 sur un petit téléphone). */
+.grille-autos, .teintes { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); gap: .4rem; width: 100%; max-width: 36rem; }
+.grille-autos { grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); max-width: 25rem; } /* 4 colonnes sur téléphone, 5 ailleurs (2 rangées) */
+.reponse.auto { flex-direction: column; gap: 0; padding: .3rem .2rem; min-height: 3.5rem; }
+.reponse.auto:disabled:not(.juste):not(.faux) { opacity: 1; } /* la feuille reste lisible */
+.reponse.auto.choisie { border-color: var(--acc); border-width: 3px; }
+.numero-auto { font-size: 1.375rem; font-weight: 700; line-height: 1.1; }
+.dessin-voiture { width: 100%; height: auto; }
+.reponse.teinte-choix { padding: .3rem; min-height: 3.5rem; }
+.teinte-choix .carre { border-radius: .75rem; }.groupe-couleurs { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .4rem; }
 .question-couleurs { color: var(--gris); font-weight: 700; }
 .choix-couleurs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .ecoute-couleurs { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }

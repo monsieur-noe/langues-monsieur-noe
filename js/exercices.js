@@ -1,14 +1,15 @@
 // Rubriques « Je m'entraîne » et « Je vérifie » : un seul moteur d'exercices à choix, cinq variantes (cahier 7.4),
 // puis les dictées en bas de « Je m'entraîne » (cahier 7.4 bis). Rien n'est enregistré.
-import { el, icone, muet, parametre } from './outils.js?v=0b1d5cd9';
-import { creerLecteur, arreter } from './audio.js?v=0b1d5cd9';
-import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=0b1d5cd9';
-import { positionReponse, cheminSon } from './donnees.js?v=0b1d5cd9';
-import { avatar, chargerAvatar } from './avatar.js?v=0b1d5cd9';
-import { serieOrdre } from './ordre.js?v=0b1d5cd9';
-import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=0b1d5cd9';
-import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=0b1d5cd9';
-import { allumerFlamme } from './flammes.js?v=0b1d5cd9';
+import { el, icone, muet, parametre } from './outils.js?v=f6ed3824';
+import { creerLecteur, arreter } from './audio.js?v=f6ed3824';
+import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=f6ed3824';
+import { positionReponse, cheminSon } from './donnees.js?v=f6ed3824';
+import { avatar, chargerAvatar } from './avatar.js?v=f6ed3824';
+import { serieOrdre } from './ordre.js?v=f6ed3824';
+import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=f6ed3824';
+import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=f6ed3824';
+import { preparerVoitures, lancerVoitures } from './voitures.js?v=f6ed3824';
+import { allumerFlamme } from './flammes.js?v=f6ed3824';
 
 // Consigne de chaque variante : pictogramme + phrase de 8 mots au plus.
 // Le nom sert aussi au fichier de consigne sonore facultatif : contenu/<langue>/consignes/<nom>.m4a
@@ -468,7 +469,7 @@ export function lienSuite(rubrique) {
 const rubriqueOuverte = () => new URLSearchParams(location.search).get('rubrique');
 
 // Je vérifie : étoiles, nombre de bonnes réponses, mots ratés avec image et son.
-function bilanVerifie(zone, total, rates, ctx, relancer) {
+export function bilanVerifie(zone, total, rates, ctx, relancer) {
   const nb = etoiles(total - rates.length, total);
   const suite = lienSuite('joue');
   const titre = el('h2', { tabindex: '-1' }, ['', 'Continue, tu progresses !', 'Bien joué !', 'Bravo !'][nb]);
@@ -582,9 +583,9 @@ function dicteeDates(d, ctx) {
   return bloc;
 }
 
-// Entrées de « Je m'entraîne », gardées dans l'adresse (?exercice=de-het, ordre, couleurs ou dictees).
+// Entrées de « Je m'entraîne » (et de « Je vérifie » pour « Les voitures »), gardées dans l'adresse (?exercice=de-het, ordre, couleurs…).
 // shortcut: le nom « Het is… » est fixe, à rendre variable si un chapitre commence ses phrases autrement.
-const ENTREES = { '': ['Exercices', 'crayon'], 'de-het': ['De ou het ?', 'bulle'], 'fin-phrase': ['Het is…', 'image'], ordre: ['Mots en ordre', 'ordre'], couleurs: ['Couleurs', 'image'], dictees: ['Dictées', 'haut-parleur'],
+const ENTREES = { '': ['Exercices', 'crayon'], 'de-het': ['De ou het ?', 'bulle'], 'fin-phrase': ['Het is…', 'image'], ordre: ['Mots en ordre', 'ordre'], couleurs: ['Couleurs', 'image'], voitures: ['Les voitures', 'voiture'], dictees: ['Dictées', 'haut-parleur'],
   heures: ['Hoe laat is het?', 'horloge'], tri: ['Je trie', 'grille'], pronoms: ['Le bon petit mot', 'bulle'], 'ecoute-clic': [muet ? 'Je lis et je clique' : 'J\'écoute et je clique', muet ? 'oeil' : 'haut-parleur'] };
 const LISTES = ['tri', 'pronoms', 'ecoute-clic']; // exercices de grammaire : chaque ligne une fois (planListe)
 function choixExercice(choix, actif) {
@@ -633,7 +634,7 @@ export async function afficherExercices(conteneur, donnees, dossier, langue, ann
 
   // Dessins des boîtes et des réponses de « Je trie » et « J'écoute et je clique » (smileys) : images/<valeur>.svg.
   const dessinsOptions = [...donnees.tri.map((t) => t.boite), ...donnees.ecoute.map((e) => e.reponse)].map((o) => cheminOption(o, dossier));
-  const sonsHeures = donnees.heures.map((x) => cheminSon(x, dossier)); // « Hoe laat is het? » (v1.77)
+  const sonsHeures = [...donnees.heures, ...donnees.voitures].map((x) => cheminSon(x, dossier)); // « Hoe laat is het? » (v1.77), « Les voitures » (v1.98)
   const [{ presents, indices }] = await Promise.all([chercherFichiers(donnees, dossier, [...consignes, ...sonsOrdre, ...dessinsOptions, ...sonsHeures]), chargerAvatar()]);
   const aSon = (x) => presents.has(cheminSon(x, dossier));
   const n = annee === 'p3' ? 3 : 4; // 3 choix en P3, 4 en P4
@@ -647,6 +648,7 @@ export async function afficherExercices(conteneur, donnees, dossier, langue, ann
   const avecDeHet = dispo['de-het'].length > 0;
   const avecOrdre = !verifie && donnees.ordre.length > 0; // « Mots en ordre » : seulement dans « Je m'entraîne »
   const couleurs = verifie ? null : await preparerCouleurs(donnees, mots, langue, annee); // exercice « Couleurs » (ligne couleurs:)
+  const voitures = await preparerVoitures(donnees, mots, presents, dossier); // « Les voitures » (section [voitures]), aussi dans « Je vérifie »
   const fins = verifie ? [] : donnees.finsDePhrase.map((f) => ({ ...f, ref: mots.find((m) => m.id === f.mot) })).filter((f) => f.ref); // « Het is… » : seulement dans « Je m'entraîne »
   const dictees = verifie ? [] : donnees.dictees.filter((d) => (d.dates ? datesPossibles(piecesDates(mots)) : aSon(d))); // dictées : leur propre entrée (demande du 2026-10-20)
   // Les entrées possibles ; sans précision dans l'adresse, la première (les exercices mélangés s'il y en a).
@@ -663,16 +665,18 @@ export async function afficherExercices(conteneur, donnees, dossier, langue, ann
   };
   const heures = verifie ? null : { ...preparerHeures(donnees.heures, presents, dossier), dossier }; // seulement dans « Je m'entraîne »
   const choix = [avecMelange && '', avecDeHet && 'de-het', fins.length > 0 && 'fin-phrase', avecOrdre && 'ordre', heures?.modes.length > 0 && 'heures',
-    ...LISTES.map((v) => listes[v]?.length > 0 && v), couleurs && 'couleurs', dictees.length > 0 && 'dictees'].filter((x) => typeof x === 'string');
+    ...LISTES.map((v) => listes[v]?.length > 0 && v), couleurs && 'couleurs', voitures && 'voitures', dictees.length > 0 && 'dictees']
+    .filter((x) => typeof x === 'string' && (!verifie || x === '' || x === 'voitures')); // « Je vérifie » : le mélange, et « Les voitures » à part
   const actif = choix.includes(exercice) ? exercice : choix[0];
   const deHet = actif === 'de-het';
-  if (!verifie && choix.length > 1) parties.push(choixExercice(choix, actif));
+  if (choix.length > 1) parties.push(choixExercice(choix, actif)); // dans « Je vérifie », seulement avec « Les voitures »
 
   const zone = el('div', { class: 'zone-exercice' });
   const plan = () => (verifie ? planVerifie(dispo) : actif === 'fin-phrase' ? planFins(fins) : LISTES.includes(actif) ? planListe(actif, listes[actif]) : planEntraine(dispo, deHet));
   const lancer = () => {
     if (!verifie && actif === 'ordre') return lancerOrdre(zone, donnees, ctx);
     if (!verifie && actif === 'couleurs') return lancerCouleurs(zone, { ...couleurs, langue, dossier });
+    if (actif === 'voitures') return lancerVoitures(zone, { ...ctx, ...voitures }, verifie);
     if (!verifie && actif === 'heures') {
       // Trois jeux de l'horloge, choisis par des boutons (heure=lire, ecoute ou aiguilles dans l'adresse).
       const mode = heures.modes.includes(parametre('heure')) ? parametre('heure') : heures.modes[0];

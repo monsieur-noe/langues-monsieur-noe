@@ -24,3 +24,21 @@ bruin | bruin | brun | couleur:brown
 # id | phrase | français | réponse à masquer (facultatif) | autres propositions (facultatif)
 lievelingskleur-vraag | Wat is je lievelingskleur? | Quelle est ta couleur préférée ?
 lievelingskleur-antwoord | Mijn lievelingskleur is ... | Ma couleur préférée est ...
+
+[voitures]
+# « Les voitures » (Je m'entraîne et Je vérifie), comme l'évaluation : le site dit « Auto nummer 3 is rood. »
+# en collant les sons audio/<id>.m4a, puis l'élève touche la voiture 3 et la couleur. Identifiants fixes.
+# Sons 1 à 10 : ceux de Verjaardag (un.m4a… dix.m4a), copiés ici. Dessin : images/auto.svg (de Vervoermiddelen).
+# auto-nummer.m4a et is.m4a : à enregistrer par l'enseignant (sans eux, le site dit seulement « drie… rood »).
+auto-nummer | Auto nummer
+is | is
+1 | één
+2 | twee
+3 | drie
+4 | vier
+5 | vijf
+6 | zes
+7 | zeven
+8 | acht
+9 | negen
+10 | tien

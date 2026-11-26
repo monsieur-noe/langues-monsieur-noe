@@ -173,3 +173,14 @@ titre: Titre du chapitre
 # Exemple :
 # het-is | Het is
 # 8 | acht
+
+[voitures]
+# id | texte
+# Exercice « Les voitures » (Je m'entraîne et Je vérifie), comme l'évaluation des couleurs : le site dit
+# « Auto nummer 3 is rood. » en collant les sons audio/<id>.m4a (auto-nummer + nombre + is + couleur de [mots]),
+# l'élève touche la voiture 3, puis la couleur. Identifiants fixes : auto-nummer, is, puis 1 à 10.
+# Il faut aussi le dessin images/auto.svg (celui de Vervoermiddelen) et au moins 3 couleurs (couleur:) dans [mots].
+# Modèle complet : contenu/nl/p3/kleuren/chapitre.txt
+# Exemple :
+# auto-nummer | Auto nummer
+# 3 | drie

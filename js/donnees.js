@@ -1,7 +1,7 @@
 // Lecture des fichiers texte de l'enseignant (catalogue.txt et chapitre.txt).
 // Chaque erreur dit le fichier, la ligne et comment corriger : l'enseignant
 // n'a que ces messages pour comprendre ce qui ne va pas.
-import { LANGUES, muet } from './outils.js?v=0b1d5cd9';
+import { LANGUES, muet } from './outils.js?v=f6ed3824';
 
 const ID_VALIDE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -33,6 +33,8 @@ const SECTIONS = {
   ecoute: [2, 2, 'id du son | bonne réponse'],
   // « Hoe laat is het? » (v1.77) : morceaux de l'heure (het-is, half, kwart-over…) et heures 1 à 12, chacun avec son son.
   heures: [2, 2, 'id | texte'],
+  // « Les voitures » (v1.98) : auto-nummer, is et les nombres 1 à 10, chacun avec son son.
+  voitures: [2, 2, 'id | texte'],
 };
 // [explication] (« Je comprends », v1.65) : chaque ligne commence par son type ; colonnes [minimum, maximum].
 // « image | horloge-parts.svg | description » (v1.77) : un dessin du dossier images/ du chapitre.
@@ -111,7 +113,7 @@ export function positionReponse(phrase, reponse) {
 }
 
 export function lireChapitre(texte, fichier = 'chapitre.txt') {
-  const resultat = { titre: '', note_parents: '', couleurs: '', boss: '', arene: '', cartes_francais: '', en_couleur: [], reprend: [], listes: [], mots: [], phrases: [], pistes: [], dictees: [], ordre: [], descriptions: [], finsDePhrase: [], explication: [], tri: [], pronoms: [], paires: [], ecoute: [], heures: [], erreurs: [] };
+  const resultat = { titre: '', note_parents: '', couleurs: '', boss: '', arene: '', cartes_francais: '', en_couleur: [], reprend: [], listes: [], mots: [], phrases: [], pistes: [], dictees: [], ordre: [], descriptions: [], finsDePhrase: [], explication: [], tri: [], pronoms: [], paires: [], ecoute: [], heures: [], voitures: [], erreurs: [] };
   const err = (num, message) => resultat.erreurs.push(erreur(fichier, num, message));
   const ids = new Map(); // id -> ligne, pour repérer les doublons dans tout le chapitre
   let section = null;
@@ -124,7 +126,7 @@ export function lireChapitre(texte, fichier = 'chapitre.txt') {
       section = titreSection[1].trim().toLowerCase();
       liste = '';
       if (!SECTIONS[section] && section !== 'explication') {
-        err(num, `la section « [${titreSection[1]}] » est inconnue. Les sections possibles sont [explication], [mots], [phrases], [pistes], [dictees], [ordre], [descriptions], [fin-de-phrase], [tri], [pronoms], [paires], [ecoute] et [heures].`);
+        err(num, `la section « [${titreSection[1]}] » est inconnue. Les sections possibles sont [explication], [mots], [phrases], [pistes], [dictees], [ordre], [descriptions], [fin-de-phrase], [tri], [pronoms], [paires], [ecoute], [heures] et [voitures].`);
         section = 'inconnue';
       }
       continue;
@@ -262,8 +264,8 @@ export function lireChapitre(texte, fichier = 'chapitre.txt') {
       else resultat.pronoms.push({ id, phrase: c[1], sujet: c[2], bon: c[3], autres: c[4].split(',').map((x) => x.trim()).filter(Boolean), ligne: num });
     } else if (section === 'paires') {
       resultat.paires.push({ id, a: c[1], b: c[2], ligne: num });
-    } else if (section === 'heures') {
-      resultat.heures.push({ id, texte: c[1], ligne: num });
+    } else if (section === 'heures' || section === 'voitures') {
+      resultat[section].push({ id, texte: c[1], ligne: num });
     } else {
       const [, titre, texteD, francais = ''] = c;
       // « dates: » en 3e colonne : dictée de dates tirées au hasard, sans son à elle (demande du 2026-10-26).
@@ -352,4 +354,27 @@ export async function puiser(donnees, langue, annee, racine = '') {
 export function lireAccueil(texte) {
   const ligne = lignesUtiles(texte)[0];
   return ligne ? colonnes(ligne.texte).filter(Boolean) : [];
+}
+
+// contenu/fetes.txt (cahier 7.14) : nom | premier jour | dernier jour | jour de la fête, dates jj/mm/aaaa.
+export const FETES = ['halloween', 'saint-nicolas', 'noel', 'nouvel-an', 'carnaval', 'paques', 'fin-annee'];
+function lireDate(t) {
+  const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t);
+  const d = m && new Date(+m[3], m[2] - 1, +m[1]);
+  return d && d.getDate() === +m[1] && d.getMonth() === m[2] - 1 ? d : null; // refuse le 31/2
+}
+export function lireFetes(texte, fichier = 'contenu/fetes.txt') {
+  const fetes = [];
+  const erreurs = [];
+  for (const { num, texte: ligne } of lignesUtiles(texte)) {
+    const c = colonnes(ligne);
+    const [nom, ...jours] = c;
+    const dates = jours.map(lireDate);
+    if (c.length !== 4) erreurs.push(erreur(fichier, num, `il faut 4 colonnes séparées par « | » (fête | premier jour | dernier jour | jour de la fête), il y en a ${c.length}.`));
+    else if (!FETES.includes(nom)) erreurs.push(erreur(fichier, num, `la fête « ${nom} » n'est pas reconnue. Écris ${FETES.map((f) => `« ${f} »`).join(', ')}.`));
+    else if (dates.includes(null)) erreurs.push(erreur(fichier, num, `une date est mal écrite : écris-la comme 6/12/2026 (jour/mois/année).`));
+    else if (dates[0] > dates[1]) erreurs.push(erreur(fichier, num, 'le premier jour vient après le dernier jour.'));
+    else fetes.push({ nom, du: dates[0], au: dates[1], jour: dates[2] });
+  }
+  return { fetes, erreurs };
 }

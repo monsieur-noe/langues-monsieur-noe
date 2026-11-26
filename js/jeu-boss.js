@@ -3,14 +3,15 @@
 // Le héros de l'élève (cahier §7.12, v1.92) combat le monstre : l'élève combat lui-même (textes à sa première personne).
 // Bonne réponse : le monstre perd un cœur. Erreur : je perds un cœur (la bonne réponse est montrée et dite).
 // Avant chaque question, le monstre annonce son intention : deux en P3-P4, trois en P5-P6 (cahier 7.9).
-import { el, icone, muet } from './outils.js?v=0b1d5cd9';
-import { arreter } from './audio.js?v=0b1d5cd9';
-import { jouer, arreterMusique, couper, coupee, existe } from './musique.js?v=0b1d5cd9';
-import { herosCombat } from './heros.js?v=0b1d5cd9';
-import { disponibles, question, fete } from './exercices.js?v=0b1d5cd9'; // fete : pluie d'étoiles de la victoire
-import { fichiersPresents } from './donnees.js?v=0b1d5cd9';
-import { allumerFlamme } from './flammes.js?v=0b1d5cd9';
-import oie, { planOie } from './jeu-oie.js?v=0b1d5cd9';
+import { el, icone, muet } from './outils.js?v=f6ed3824';
+import { arreter } from './audio.js?v=f6ed3824';
+import { jouer, arreterMusique, couper, coupee, existe } from './musique.js?v=f6ed3824';
+import { herosCombat } from './heros.js?v=f6ed3824';
+import { disponibles, question, fete } from './exercices.js?v=f6ed3824'; // fete : pluie d'étoiles de la victoire
+import { fichiersPresents } from './donnees.js?v=f6ed3824';
+import { allumerFlamme } from './flammes.js?v=f6ed3824';
+import oie, { planOie } from './jeu-oie.js?v=f6ed3824';
+import { saisonDu } from './saisons.js?v=f6ed3824';
 
 export const VIES = { boss: 5, noe: 3 };
 const GRANDS = ['p5', 'p6', 'grammaire']; // la grammaire suit les règles de P5-P6 (v1.65)
@@ -120,6 +121,21 @@ const GESTE = {
   soin: [{ transform: 'none' }, { transform: 'scale(1.3)' }, { transform: 'none' }],
 };
 GESTE.renforce = GESTE.soin;
+// Récompenses du héros (§7.12) : objet brandi, éclat d'étoiles, compagnon qui saute (unités du dessin du héros).
+const BRANDIT = [{ transform: 'none' }, { transform: 'translateY(-14px) scale(1.15)' }, { transform: 'translateY(-14px) scale(1.15)' }, { transform: 'none' }];
+const ECLAT = [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.1)' }, { opacity: 0, transform: 'scale(1.4)' }];
+const SAUT_COMPAGNON = [{ transform: 'none' }, { transform: 'translateY(-18px)' }, { transform: 'none' }];
+const DANSE_COMPAGNON = [...SAUT_COMPAGNON, { transform: 'translateY(-18px)' }, { transform: 'none' }];
+const BRILLE_BOUCLIER = [{ transform: 'none' }, { transform: 'scale(1.25)' }, { transform: 'none' }]; // le bouclier pare
+// Entrée en scène (§7.12) : avec des ailes, j'arrive en volant ; mon compagnon arrive en courant derrière moi
+// (dessin retourné : un nombre positif le fait venir de la gauche) ; ma cape flotte.
+const VOLE = [{ transform: 'translate(-50vw, -7rem) rotate(-10deg)', opacity: 0 }, { transform: 'translate(-15vw, -3.5rem) rotate(-6deg)', opacity: 1, offset: 0.5 },
+  { transform: 'translateY(-.8rem)', offset: 0.85 }, { transform: 'none' }];
+const COURT = [{ transform: 'translateX(220px)' }, { transform: 'translate(140px, -14px)', offset: 0.3 }, { transform: 'translateX(80px)', offset: 0.55 },
+  { transform: 'translate(30px, -12px)', offset: 0.8 }, { transform: 'none' }];
+const FLOTTE = [{ transform: 'none' }, { transform: 'skewX(-7deg) scaleX(1.06)' }, { transform: 'skewX(5deg)' }, { transform: 'skewX(-3deg)' }, { transform: 'none' }];
+// Saisons (§7.12) : selon le mois, de la neige, des fleurs ou des feuilles tombent dans l'arène, au début et à la victoire.
+export { saisonDu }; // définie dans saisons.js (cahier 7.14), commune à tout le site
 const SAUTE = [{ transform: 'none' }, { transform: 'translateY(-.5rem) scale(1.2)' }, { transform: 'none' }]; // victoire : mes cœurs sauvés
 // Combat expert : le monstre tombe du ciel, l'arène tremble à son arrivée.
 const TOMBE = [{ transform: 'translateY(-70vh)', opacity: 0 }, { transform: 'translateY(.4rem)', opacity: 1, offset: 0.85 }, { transform: 'none' }];
@@ -274,6 +290,8 @@ function lancer(zone, contenu, difficile, expert = false) {
     }
     if (vies.noe < avant.noe) {
       poser('aie', true, t);
+      // Le monstre m'attaque : mon bouclier brille quand même (après le nouveau dessin de la pose « aïe »).
+      if (prof.objet === 'bouclier') setTimeout(() => bouger(prof.querySelector('.objet'), BRILLE_BOUCLIER, { duration: 450 }), t + 20);
       bouger(monstre, ATTAQUE, { duration: 350, delay: t });
       bouger(prof, RECUL, { duration: 350, delay: t + 150 });
       bouger(coeursNoe, SECOUE, { duration: 300, delay: t + 150 });
@@ -287,9 +305,16 @@ function lancer(zone, contenu, difficile, expert = false) {
         bouger(bouclierProf, PARADE, { duration: 650, delay: 100 });
       }
       poser('attaque', true);
+      // Mon objet (récompense, §7.12) : le bouclier brille quand il pare ; l'épée appelle un éclair ; la baguette lance des étoiles.
+      if (parade && prof.objet === 'bouclier') {
+        bouger(prof.querySelector('.objet'), BRILLE_BOUCLIER, { duration: 500, delay: 100 });
+        bouger(prof.querySelector('.eclat'), ECLAT, { duration: 600, delay: 150 });
+      }
       bouger(prof, ELAN, { duration: 350, delay: parade });
       coupEpee(parade + 100);
-      if (serie % SUPER === 0) trainee(parade);
+      if (prof.objet === 'epee') eclair(parade + 150);
+      if (prof.objet === 'baguette') trainee(parade, 5, 'etoile-magie');
+      else if (serie % SUPER === 0) trainee(parade);
       if (vies.boss) bouger(monstre, TOUCHE, { duration: 350, delay: parade + 150 }); // au dernier cœur, il disparaît (fin du combat)
       bouger(pafBoss, PAF, { duration: 350, delay: parade + 150 });
       bouger(perteBoss, MONTE, { duration: 800, delay: parade + 200 });
@@ -324,15 +349,52 @@ function lancer(zone, contenu, difficile, expert = false) {
     { duration: 350, delay: delai, easing: 'ease-out', fill: 'backwards' }).onfinish = () => c.remove();
   }
 
+  // Épée (récompense, §7.12) : un éclair tombe sur le monstre quand je le touche.
+  function eclair(delai) {
+    if (calme()) return;
+    const r = monstre.getBoundingClientRect();
+    const a = arene.getBoundingClientRect();
+    const e = el('span', { class: 'eclair-epee', 'aria-hidden': 'true' });
+    e.innerHTML = '<svg viewBox="0 0 40 80"><path d="M24 0 L4 44 H18 L12 80 L36 30 H22 L30 0Z" fill="#fde047" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/></svg>';
+    e.style.left = `${r.left - a.left + r.width / 2}px`;
+    e.style.top = `${r.top - a.top + r.height / 2}px`;
+    arene.append(e);
+    e.animate([{ transform: 'translate(-50%, -150%) scale(.6)', opacity: 0 }, { transform: 'translate(-50%, -60%) scale(1.1)', opacity: 1, offset: 0.3 },
+      { transform: 'translate(-50%, -55%) scale(1)', opacity: 1, offset: 0.6 }, { transform: 'translate(-50%, -55%) scale(1.3)', opacity: 0 }],
+    { duration: 500, delay: delai, easing: 'ease-out', fill: 'backwards' }).onfinish = () => e.remove();
+  }
+
+  // Saisons : une douzaine de flocons, pétales ou feuilles traversent l'arène une fois (environ 4 s), puis s'en vont.
+  function saison(delai) {
+    const type = saisonDu(new Date().getMonth());
+    if (!type || calme()) return;
+    const couche = el('span', { class: 'saison', 'aria-hidden': 'true' });
+    arene.append(couche);
+    const h = arene.offsetHeight;
+    let reste = 14;
+    for (let k = 0; k < 14; k++) {
+      const p = el('span', { class: `flocon ${type}` });
+      p.style.left = `${4 + Math.random() * 92}%`;
+      couche.append(p);
+      const dx = (Math.random() - 0.5) * 60;
+      p.animate([{ transform: 'translateY(-2rem) rotate(0)', opacity: 0 }, { opacity: 0.95, offset: 0.15 },
+        { transform: `translate(${dx}px, ${h * 0.55}px) rotate(${Math.round(Math.random() * 200)}deg)`, opacity: 0.95, offset: 0.7 },
+        { transform: `translate(${-dx / 2}px, ${h + 20}px) rotate(${Math.round(Math.random() * 360)}deg)`, opacity: 0 }],
+      { duration: 2600 + Math.random() * 1400, delay: delai + Math.random() * 1200, easing: 'linear', fill: 'backwards' })
+        .onfinish = () => { p.remove(); if (!--reste) couche.remove(); };
+    }
+  }
+
   // Super-attaque (après SUPER bonnes réponses d'affilée) : trois étoiles filent de l'avatar vers le monstre.
-  function trainee(delai) {
+  // La baguette magique (récompense) en lance cinq, roses, à chaque coup.
+  function trainee(delai, n = 3, classe = '') {
     if (calme()) return;
     const centre = (n) => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
     const { left: ax, top: ay } = arene.getBoundingClientRect(); // les étoiles sont placées dans l'arène
     const [px, py] = centre(placeProf); // la place de l'avatar existe même sans dessin
     const [mx, my] = centre(monstre);
-    for (let k = 0; k < 3; k++) {
-      const s = el('span', { class: 'etoile-super', 'aria-hidden': 'true' }, icone('etoile'));
+    for (let k = 0; k < n; k++) {
+      const s = el('span', { class: `etoile-super ${classe}`, 'aria-hidden': 'true' }, icone('etoile'));
       s.style.left = `${px - ax}px`;
       s.style.top = `${py - ay}px`;
       arene.append(s);
@@ -415,7 +477,10 @@ function lancer(zone, contenu, difficile, expert = false) {
       bouger(monstre, TOMBE, { duration: 500, delay: 700, easing: 'ease-in', fill: 'backwards' });
       bouger(arene, SECOUSSE, { duration: 350, delay: 1200 });
     } else bouger(monstre, DE_DROITE, { duration: 600 });
-    bouger(prof, DE_GAUCHE, { duration: 600 });
+    bouger(prof, prof.ailes ? VOLE : DE_GAUCHE, { duration: prof.ailes ? 1000 : 600 });
+    bouger(prof.querySelector('.compagnon'), COURT, { duration: 800, delay: 250 });
+    bouger(prof.querySelector('.cape'), FLOTTE, { duration: 1000, delay: 350 });
+    saison(400);
     [cadreBoss, cadreNoe].forEach((c) => bouger(c, [{ opacity: 0 }, { opacity: 1 }], { duration: 250, delay: 400, fill: 'backwards' }));
     [...coeursBoss.children, ...coeursNoe.children].forEach((c, k) => bouger(c, NAIT, { duration: 250, delay: 500 + k * 90, fill: 'backwards' }));
   }
@@ -457,6 +522,7 @@ function lancer(zone, contenu, difficile, expert = false) {
       // L'arène revient à l'écran seulement si elle en est sortie par le haut (téléphone) : sinon la page ne bouge pas.
       if (arene.getBoundingClientRect().top < 0) arene.scrollIntoView({ block: 'start' });
       parade = animer(avant, juste);
+      if (juste) bouger(prof.querySelector('.compagnon'), SAUT_COMPAGNON, { duration: 500, delay: parade + 150 }); // mon compagnon saute de joie
       // Combat expert, à la moitié de sa vie (demande du 2026-11-11) : le monstre se met en colère (fumée, il grandit et brille en violet).
       if (expert && !rage && vies.boss && vies.boss <= max.boss / 2) {
         rage = true;
@@ -474,7 +540,13 @@ function lancer(zone, contenu, difficile, expert = false) {
       const plus = expert ? vaincreExpert(parade) : (vaincre(parade), 0); // expert : la fête attend l'éclat du monstre
       fin('bravo', 'sourire', expert ? 'J\'ai vaincu le boss ultime !' : difficile ? 'Incroyable, j\'ai gagné !' : 'J\'ai gagné !',
         `J'ai ${difficile ? 'vaincu' : 'battu'} ${nom} !`, 'Recommencer');
-      bouger(prof, DANSE, { duration: 900, delay: parade + plus + 450 });
+      bouger(prof, prof.danse || DANSE, { duration: prof.danse ? 1200 : 900, delay: parade + plus + 450 }); // danse de victoire : récompense (§7.12)
+      // Récompenses (§7.12) : je brandis mon objet, qui lance des étoiles ; mon compagnon saute de joie.
+      bouger(prof.querySelector('.objet'), BRANDIT, { duration: 900, delay: parade + plus + 450 });
+      bouger(prof.querySelector('.eclat'), ECLAT, { duration: 900, delay: parade + plus + 650 });
+      bouger(prof.querySelector('.compagnon'), DANSE_COMPAGNON, { duration: 900, delay: parade + plus + 550 });
+      bouger(prof.querySelector('.cape'), FLOTTE, { duration: 1000, delay: parade + plus + 450 });
+      saison(parade + plus + 600);
       if (expert) {
         // Victoire expert : une couronne descend sur moi (dessin de l'enseignant, contenu/avatar/couronne.png).
         const couronne = el('img', { class: 'couronne', src: 'contenu/avatar/couronne.png', alt: '' });
