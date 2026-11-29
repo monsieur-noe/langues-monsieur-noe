@@ -3,9 +3,9 @@
 // Pendant une fête de contenu/fetes.txt : frise de la fête et, autour du jour même, un message dans la langue du site.
 // À l'arrivée sur le site (accueil, écran 1) : une seule pluie de motifs, environ 4 s, coupée si l'appareil demande moins d'animations.
 // Aperçu pour l'enseignant (page de contrôle) : ?fete=noel ou ?saison=hiver dans l'adresse.
-import { chargerTexte, lireFetes } from './donnees.js?v=73c56d26';
-import { parametre } from './outils.js?v=73c56d26';
-import { porterFete } from './heros.js?v=73c56d26';
+import { chargerTexte, lireFetes } from './donnees.js?v=a3b2d2f5';
+import { parametre } from './outils.js?v=a3b2d2f5';
+import { porterFete } from './heros.js?v=a3b2d2f5';
 
 export const SAISONS = ['hiver', 'printemps', 'ete', 'automne'];
 export const saisonDe = (mois) => SAISONS[Math.floor(((mois + 1) % 12) / 3)]; // déc.-fév. hiver, mars-mai printemps…

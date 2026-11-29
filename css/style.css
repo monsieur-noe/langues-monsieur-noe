@@ -956,6 +956,14 @@ a.action { text-decoration: none; }
   border: 2px solid var(--trait); border-radius: 1rem; background: var(--surface); box-shadow: var(--ombre);
 }
 .nom-vies { font-weight: 700; }
+/* Combat avec choix (v2.12) : bouclier ou force en réserve à côté du nom ; « Choisis ton action. » et ses 4 boutons. */
+.nom-vies .reserve-duo { display: inline-flex; vertical-align: middle; margin-left: .3rem; }
+.nom-vies .reserve-duo .ic { width: 1.4rem; height: 1.4rem; }
+.choix-boss { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.choix-boss .consigne { margin: 0; }
+.resultat-choix { margin: 0; }
+.resultat-choix:empty { display: none; }
+@media (max-width: 479px) { .combat-boss .actions-duo { grid-template-columns: repeat(2, 1fr); } }
 .coeurs { display: flex; flex-wrap: wrap; gap: .15rem; margin: 0; }
 .coeurs .ic { width: 1.6rem; height: 1.6rem; color: #be123c; }
 .coeurs .plein .ic { fill: #fb7185; }

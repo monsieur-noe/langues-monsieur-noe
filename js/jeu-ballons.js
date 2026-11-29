@@ -4,12 +4,12 @@
 // pris dans le chapitre, puis dans les autres chapitres de la même année et de la même langue.
 // Le son ne part jamais seul : au toucher de « Écoute » (1re manche), puis de « Suivant » (décision de l'enseignant du 2026-11-08).
 // Version difficile : 9 ballons, mots encore plus proches. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=73c56d26';
-import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=73c56d26';
-import { creerLecteur, arreter } from './audio.js?v=73c56d26';
-import { visuel } from './cartes.js?v=73c56d26';
-import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=73c56d26';
-import { avatar } from './avatar.js?v=73c56d26';
+import { el, icone, muet } from './outils.js?v=a3b2d2f5';
+import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=a3b2d2f5';
+import { creerLecteur, arreter } from './audio.js?v=a3b2d2f5';
+import { visuel } from './cartes.js?v=a3b2d2f5';
+import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=a3b2d2f5';
+import { avatar } from './avatar.js?v=a3b2d2f5';
 
 const MANCHES = 8;
 
@@ -108,7 +108,7 @@ if (typeof document !== 'undefined') {
     sprite.append(s);
   }
   if (!document.querySelector('link[href*="jeu-ballons.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-ballons.css?v=73c56d26' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-ballons.css?v=a3b2d2f5' }));
   }
 }
 

@@ -3,16 +3,51 @@
 // Le héros de l'élève (cahier §7.12, v1.92) combat le monstre : l'élève combat lui-même (textes à sa première personne).
 // Bonne réponse : le monstre perd un cœur. Erreur : je perds un cœur (la bonne réponse est montrée et dite).
 // Avant chaque question, le monstre annonce son intention : deux en P3-P4, trois en P5-P6 (cahier 7.9).
-import { el, icone, muet, parametre } from './outils.js?v=73c56d26';
-import { entrerAlbum, dejaBattu, cleBoss } from './album.js?v=73c56d26';
-import { arreter } from './audio.js?v=73c56d26';
-import { jouer, arreterMusique, couper, coupee, existe } from './musique.js?v=73c56d26';
-import { herosCombat } from './heros.js?v=73c56d26';
-import { disponibles, question, fete } from './exercices.js?v=73c56d26'; // fete : pluie d'étoiles de la victoire
-import { fichiersPresents } from './donnees.js?v=73c56d26';
-import { allumerFlamme } from './flammes.js?v=73c56d26';
-import oie, { planOie } from './jeu-oie.js?v=73c56d26';
-import { saisonDu, objetDeFete } from './saisons.js?v=73c56d26';
+import { el, icone, muet, parametre } from './outils.js?v=a3b2d2f5';
+import { entrerAlbum, dejaBattu, cleBoss } from './album.js?v=a3b2d2f5';
+import { arreter } from './audio.js?v=a3b2d2f5';
+import { jouer, arreterMusique, couper, coupee, existe } from './musique.js?v=a3b2d2f5';
+import { herosCombat } from './heros.js?v=a3b2d2f5';
+import { disponibles, question, fete } from './exercices.js?v=a3b2d2f5'; // fete : pluie d'étoiles de la victoire
+import { fichiersPresents } from './donnees.js?v=a3b2d2f5';
+import { allumerFlamme } from './flammes.js?v=a3b2d2f5';
+import oie, { planOie } from './jeu-oie.js?v=a3b2d2f5';
+import { saisonDu, objetDeFete } from './saisons.js?v=a3b2d2f5';
+// Utilisés seulement dans les fonctions : l'import croisé avec jeu-duo.js est sans risque.
+import { ACTIONS, permises, agir } from './jeu-duo.js?v=a3b2d2f5';
+
+// Combat avec choix (v2.12, demande de l'enseignant du 2026-11-29 ; tous les combats sauf « Expert+ », l'ancien expert) :
+// avant la question, le monstre montre son action et je choisis la mienne (celles du duel). Bonne réponse : mon action se fait ;
+// celle du monstre se fait toujours. Boucliers, soins et forces d'abord, puis les attaques (la mienne en premier) :
+// un bouclier choisi pare l'attaque de la même manche. Indices : 0 = moi, 1 = le monstre ; `plafond` : cœurs pleins de chacun.
+export const VIES_CHOIX = { noe: 3, difficile: 2, expert: 1 };
+export const LIMITE_CHOIX = 20; // toutes les années : il peut se soigner souvent, le combat doit finir
+export function manche(e, moi, lui, juste, plafond) {
+  const tours = [...(juste ? [[0, moi]] : []), [1, lui]].sort(([, a], [, b]) => (a === 'attaque') - (b === 'attaque'));
+  const effets = [null, null];
+  for (const [k, action] of tours) {
+    if (!e.coeurs[0] || !e.coeurs[1]) break; // le combat est fini : l'autre n'agit plus
+    ({ etat: e, effet: effets[k] } = agir(e, k, action, plafond[k]));
+  }
+  // Riposte (choix de l'enseignant du 2026-11-29) : bonne réponse et mon bouclier pare son attaque, il perd 1 cœur.
+  if (juste && effets[1] === 'pare') {
+    e = { ...e, coeurs: [e.coeurs[0], e.coeurs[1] - 1] };
+    effets[1] = 'riposte';
+  }
+  return { etat: e, effets };
+}
+// Le monstre choisit parmi les mêmes actions, avec les mêmes limites, et ne se soigne qu'une fois par combat
+// (choix de l'enseignant du 2026-11-29) ; il attaque deux fois plus souvent.
+export function actionMonstre(e, plafond, aSoigne = false) {
+  const choix = [...permises(e, 1, plafond[1]).filter((a) => !(aSoigne && a === 'soin')), 'attaque'];
+  return choix[Math.floor(Math.random() * choix.length)];
+}
+const ANNONCES = {
+  normal: { attaque: 'Il attaque !', bouclier: 'Il se protège !', soin: 'Il veut se soigner !', force: 'Il se renforce !' },
+  difficile: { attaque: 'Il prépare un coup terrible !', bouclier: 'Il se cache sous sa carapace !', soin: 'Il reprend des forces !', force: 'Il devient encore plus fort !' },
+  rage: { attaque: 'Il déchaîne sa colère !', bouclier: 'Il dresse un mur magique !', soin: 'Il puise dans sa magie !', force: 'Il absorbe la foudre !' },
+};
+const EXPLICATIONS = { bouclier: 'Il pare ma prochaine attaque.', soin: 'Il reprend 1 cœur.', force: 'Sa prochaine attaque compte double.' };
 
 export const VIES = { boss: 5, noe: 3 };
 const GRANDS = ['p5', 'p6', 'grammaire']; // la grammaire suit les règles de P5-P6 (v1.65)
@@ -128,6 +163,11 @@ const GESTE = {
   soin: [{ transform: 'none' }, { transform: 'scale(1.3)' }, { transform: 'none' }],
 };
 GESTE.renforce = GESTE.soin;
+// Actions du combat avec choix : mêmes gestes.
+PREPARE.bouclier = PREPARE.protege;
+PREPARE.force = GONFLE;
+GESTE.bouclier = GESTE.protege;
+GESTE.force = GESTE.soin;
 // Récompenses du héros (§7.12) : objet brandi, éclat d'étoiles, compagnon qui saute (unités du dessin du héros).
 const BRANDIT = [{ transform: 'none' }, { transform: 'translateY(-14px) scale(1.15)' }, { transform: 'translateY(-14px) scale(1.15)' }, { transform: 'none' }];
 const ECLAT = [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1.1)' }, { opacity: 0, transform: 'scale(1.4)' }];
@@ -201,7 +241,8 @@ export function decorer(arene, contenu, difficile, expert) {
   if (expert) fichiersPresents([decor('-expert')]).then((p) => { if (p.size) arene.style.backgroundImage = `url("${decor('-expert')}")`; });
 }
 
-function lancer(zone, contenu, difficile, expert = false) {
+// `choix` : combat avec choix d'action (v2.12) ; sans lui, l'ancien combat (« Expert+ »).
+function lancer(zone, contenu, difficile, expert = false, choix = true) {
   // Tiré à chaque combat expert (« Recommencer » compris).
   const secret = expert && (parametre('secret') === '1'
     || Math.random() < chanceSecret(dejaBattu(cleBoss(parametre('langue'), parametre('annee'), parametre('chapitre'), 'expert'))));
@@ -211,8 +252,13 @@ function lancer(zone, contenu, difficile, expert = false) {
   const Nom = nom[0].toUpperCase() + nom.slice(1);
   const n = expert ? 4 : contenu.n; // Expert : 4 réponses, même en P3
   const ctx = { ...contenu, n, dispo: disponibles(contenu.mots, contenu.phrases, n, contenu.annee === 'grammaire'), sansAvatar: true, sansDefilement: true, sansSon: true, enchainer: ENCHAINER };
-  const max = { boss: secret ? SECRET.boss : expert ? EXPERT.boss : VIES.boss, noe: difficile ? VIE_DIFFICILE : VIES.noe };
-  const limite = secret ? SECRET.limite : expert ? EXPERT.limite : LIMITE;
+  const max = { boss: secret ? SECRET.boss : expert ? EXPERT.boss : VIES.boss,
+    noe: !choix ? (difficile ? VIE_DIFFICILE : VIES.noe) : expert ? VIES_CHOIX.expert : difficile ? VIES_CHOIX.difficile : VIES_CHOIX.noe };
+  const limite = secret ? SECRET.limite : expert ? EXPERT.limite : choix ? LIMITE_CHOIX : LIMITE;
+  const plafond = [max.noe, max.boss];
+  let reserves = { bouclier: [false, false], force: [false, false] }; // combat avec choix : bouclier ou force en réserve
+  const etat = () => ({ coeurs: [vies.noe, vies.boss], ...reserves });
+  let monChoix = null;
   // Minuteur (Expert) : une barre qui se vide en 10 s en rougissant ; elle part à l'affichage de la question,
   // ou à la fin du mot à écouter ; arrêtée dès la réponse. Pas coupée par « moins d'animations » : elle fait partie du jeu.
   const barre = el('span', {});
@@ -259,8 +305,12 @@ function lancer(zone, contenu, difficile, expert = false) {
   const bouclierProf = el('span', { class: 'parade', 'aria-hidden': 'true' }, icone('bouclier')); // invisible hors parade
   const coeursBoss = coeurs('boss', Nom, max.boss);
   const coeursNoe = coeurs('noe', prof.nom, max.noe); // le prénom de l'élève, sinon « Moi » (cahier §7.12)
-  const cadreBoss = el('div', { class: 'cadre-vies' }, el('span', { class: 'nom-vies' }, Nom), coeursBoss);
-  const cadreNoe = el('div', { class: 'cadre-vies' }, el('span', { class: 'nom-vies' }, prof.nom), coeursNoe);
+  // Combat avec choix : le bouclier ou la force en réserve de chacun, à côté de son nom (pictogrammes, comme au duel).
+  const reserveBoss = el('span', { class: 'reserve-duo' });
+  const reserveNoe = el('span', { class: 'reserve-duo' });
+  const cadreBoss = el('div', { class: 'cadre-vies' }, el('span', { class: 'nom-vies' }, Nom, reserveBoss), coeursBoss);
+  const cadreNoe = el('div', { class: 'cadre-vies' }, el('span', { class: 'nom-vies' }, prof.nom, reserveNoe), coeursNoe);
+  const resultat = el('p', { class: 'retour-ex resultat-choix' }); // ce que la manche a fait d'étonnant (bouclier qui pare, coup double)
   const placeProf = el('div', { class: 'place-prof' }, prof, bouclierProf);
   const boutonMusique = boutonMusiqueCombat();
   // Arène face à face : en haut, le cadre du monstre et le monstre ; en bas, l'avatar et le cadre de l'enseignant.
@@ -274,11 +324,13 @@ function lancer(zone, contenu, difficile, expert = false) {
   const annonce = el('div', { class: 'intention', 'aria-live': 'polite' });
   const questionZone = el('div', { class: 'zone-exercice' });
   // Nouveau combat : il repart du haut de l'écran, comme au premier (sur téléphone, les réponses restent visibles).
-  const relancer = () => { lancer(zone, contenu, difficile, expert); zone.parentElement.scrollIntoView({ block: 'start' }); };
+  const relancer = () => { lancer(zone, contenu, difficile, expert, choix);zone.parentElement.scrollIntoView({ block: 'start' }); };
 
   function afficherVies() {
     coeursBoss.mettre(vies.boss);
     coeursNoe.mettre(vies.noe);
+    [reserveNoe, reserveBoss].forEach((r, k) => r.replaceChildren(...[reserves.bouclier[k] && ['bouclier', 'bouclier prêt'],
+      reserves.force[k] && ['tempete', 'force prête']].filter(Boolean).map(([ic, texte]) => el('span', { role: 'img', 'aria-label': texte }, icone(ic)))));
   }
 
   // Pose de l'avatar, après `apres` ms ; `puisNeutre` : il revient en attente une seconde plus tard.
@@ -301,54 +353,92 @@ function lancer(zone, contenu, difficile, expert = false) {
     const bloque = juste && vies.boss === avant.boss;
     const t = (!juste || bloque) && !calme() ? 550 : 0;
     if (t) {
-      poser('attaque');
-      bouger(prof, ELAN, { duration: 350 });
-      if (bloque) {
-        bouger(bouclierBoss, PARADE, { duration: 650, delay: 100 });
-        bouger(prof, RECUL, { duration: 300, delay: 350 });
-      } else bouger(monstre, ESQUIVE, { duration: 400, delay: 100 });
+      elan(bloque);
       if (vies.noe === avant.noe) poser('neutre', false, t + 400);
     }
-    if (vies.noe < avant.noe) {
-      poser('aie', true, t);
-      // Le monstre m'attaque : mon bouclier brille quand même (après le nouveau dessin de la pose « aïe »).
-      if (prof.objet === 'bouclier') setTimeout(() => bouger(prof.querySelector('.objet'), BRILLE_BOUCLIER, { duration: 450 }), t + 20);
-      bouger(monstre, ATTAQUE, { duration: 350, delay: t });
-      bouger(prof, RECUL, { duration: 350, delay: t + 150 });
-      bouger(coeursNoe, SECOUE, { duration: 300, delay: t + 150 });
-      bouger(coeursNoe.children[vies.noe], POP, { duration: 350, delay: t + 150 });
-    }
+    if (vies.noe < avant.noe) subir(t, avant);
     if (vies.boss < avant.boss) {
       // « Il attaque ! » et bonne réponse : le monstre fonce, je pare avec mon bouclier, puis je contre-attaque.
       if (but === 'attaque' && !calme()) {
         parade = 450;
-        bouger(monstre, ATTAQUE, { duration: 350 });
-        bouger(bouclierProf, PARADE, { duration: 650, delay: 100 });
+        parer(0);
       }
-      poser('attaque', true);
-      // Mon objet (récompense, §7.12) : le bouclier brille quand il pare ; l'épée appelle un éclair ; la baguette lance des étoiles.
-      if (parade && prof.objet === 'bouclier') {
-        bouger(prof.querySelector('.objet'), BRILLE_BOUCLIER, { duration: 500, delay: 100 });
-        bouger(prof.querySelector('.eclat'), ECLAT, { duration: 600, delay: 150 });
-      }
-      bouger(prof, ELAN, { duration: 350, delay: parade });
-      coupEpee(parade + 100);
-      if (prof.objet === 'epee') eclair(parade + 150);
-      if (prof.objet === 'baguette') trainee(parade, 5, 'etoile-magie');
-      else if (serie % SUPER === 0) trainee(parade);
-      if (vies.boss) bouger(monstre, TOUCHE, { duration: 350, delay: parade + 150 }); // au dernier cœur, il disparaît (fin du combat)
-      bouger(pafBoss, PAF, { duration: 350, delay: parade + 150 });
-      bouger(perteBoss, MONTE, { duration: 800, delay: parade + 200 });
-      bouger(coeursBoss.children[vies.boss], POP, { duration: 350, delay: parade + 150 });
+      frapper(parade, avant);
     }
-    if (vies.boss > avant.boss) {
-      // Le monstre récupère un cœur : il sautille, un cœur « + » monte au-dessus de lui, son cœur revient.
-      const s = t + (vies.noe < avant.noe ? 400 : 0);
-      bouger(monstre, SOIN, { duration: 400, delay: s });
-      bouger(soinBoss, MONTE, { duration: 800, delay: s });
-      bouger(coeursBoss.children[vies.boss - 1], NAIT, { duration: 400, delay: s + 350, fill: 'backwards' });
-    }
+    if (vies.boss > avant.boss) soigner(t + (vies.noe < avant.noe ? 400 : 0)); // il récupère un cœur
     return parade;
+  }
+
+  // Combat avec choix : ce qui bouge après la manche, mon action d'abord, puis celle du monstre (`effets` de `manche`).
+  function animerChoix(avant, [mien, sien], juste) {
+    const rate = !juste && monChoix === 'attaque';
+    if (mien === 'touche' || mien === 'double') frapper(0, avant);
+    else if (mien === 'pare' || rate) { if (!calme()) elan(mien === 'pare'); }
+    else if (mien === 'soin') {
+      bouger(prof, SOIN, { duration: 400 });
+      if (vies.noe > avant.noe) bouger(coeursNoe.children[vies.noe - 1], NAIT, { duration: 400, delay: 350, fill: 'backwards' });
+    } else if (mien) bouger(reserveNoe, POP, { duration: 350 });
+    const t = (mien || rate) && !calme() ? 550 : 0;
+    if (sien === 'touche' || sien === 'double') subir(t, avant);
+    else if (sien === 'pare') parer(t);
+    else if (sien === 'riposte') { parer(t); frapper(t + (calme() ? 0 : 450), avant); }
+    else if (sien === 'soin') soigner(t);
+    else if (sien) { bouger(monstre, GONFLE, { duration: 400, delay: t }); bouger(reserveBoss, POP, { duration: 350, delay: t }); }
+    if (!sien || sien === 'pare') poser('neutre', false, t + 900);
+    // Ce qui n'est pas évident à voir est dit en une phrase, sous « Choisis ton action. ».
+    resultat.replaceChildren(...{ pare: [icone('bouclier'), 'Son bouclier pare mon attaque.'], double: [icone('tempete'), 'Attaque double !'] }[mien] || []);
+    if (sien === 'pare') resultat.replaceChildren(icone('bouclier'), 'Mon bouclier pare son attaque !');
+    if (sien === 'riposte') resultat.replaceChildren(icone('bouclier'), 'Je pare et je riposte !');
+    if (sien === 'double') resultat.replaceChildren(icone('tempete'), 'Il frappe fort : 2 cœurs.');
+  }
+
+  // Morceaux des animations, communs aux deux combats.
+  // Je m'élance ; le monstre esquive, ou (`bloque`) son bouclier surgit et je rebondis dessus.
+  function elan(bloque) {
+    poser('attaque');
+    bouger(prof, ELAN, { duration: 350 });
+    if (bloque) {
+      bouger(bouclierBoss, PARADE, { duration: 650, delay: 100 });
+      bouger(prof, RECUL, { duration: 300, delay: 350 });
+    } else bouger(monstre, ESQUIVE, { duration: 400, delay: 100 });
+  }
+  // Le monstre m'attaque à `t` ms : je recule, mes cœurs tremblent, ceux que je perds se vident.
+  function subir(t, avant) {
+    poser('aie', true, t);
+    // Mon bouclier brille quand même (après le nouveau dessin de la pose « aïe »).
+    if (prof.objet === 'bouclier') setTimeout(() => bouger(prof.querySelector('.objet'), BRILLE_BOUCLIER, { duration: 450 }), t + 20);
+    bouger(monstre, ATTAQUE, { duration: 350, delay: t });
+    bouger(prof, RECUL, { duration: 350, delay: t + 150 });
+    bouger(coeursNoe, SECOUE, { duration: 300, delay: t + 150 });
+    for (let k = vies.noe; k < avant.noe; k++) bouger(coeursNoe.children[k], POP, { duration: 350, delay: t + 150 });
+  }
+  // Le monstre fonce à `t` ms et mon bouclier surgit devant moi (mon bouclier de récompense brille, §7.12).
+  function parer(t) {
+    bouger(monstre, ATTAQUE, { duration: 350, delay: t });
+    bouger(bouclierProf, PARADE, { duration: 650, delay: t + 100 });
+    if (prof.objet === 'bouclier' && !calme()) {
+      bouger(prof.querySelector('.objet'), BRILLE_BOUCLIER, { duration: 500, delay: t + 100 });
+      bouger(prof.querySelector('.eclat'), ECLAT, { duration: 600, delay: t + 150 });
+    }
+  }
+  // Je touche le monstre à `d` ms. Mon objet (§7.12) : l'épée appelle un éclair ; la baguette lance des étoiles.
+  function frapper(d, avant) {
+    poser('attaque', true);
+    bouger(prof, ELAN, { duration: 350, delay: d });
+    coupEpee(d + 100);
+    if (prof.objet === 'epee') eclair(d + 150);
+    if (prof.objet === 'baguette') trainee(d, 5, 'etoile-magie');
+    else if (serie % SUPER === 0) trainee(d);
+    if (vies.boss) bouger(monstre, TOUCHE, { duration: 350, delay: d + 150 }); // au dernier cœur, il disparaît (fin du combat)
+    bouger(pafBoss, PAF, { duration: 350, delay: d + 150 });
+    bouger(perteBoss, MONTE, { duration: 800, delay: d + 200 });
+    for (let k = vies.boss; k < avant.boss; k++) bouger(coeursBoss.children[k], POP, { duration: 350, delay: d + 150 });
+  }
+  // Le monstre récupère un cœur à `s` ms : il sautille, un cœur « + » monte au-dessus de lui, son cœur revient.
+  function soigner(s) {
+    bouger(monstre, SOIN, { duration: 400, delay: s });
+    bouger(soinBoss, MONTE, { duration: 800, delay: s });
+    bouger(coeursBoss.children[vies.boss - 1], NAIT, { duration: 400, delay: s + 350, fill: 'backwards' });
   }
 
   // Trait courbe et léger, comme un coup d'épée, qui passe un instant de l'avatar au monstre.
@@ -507,7 +597,10 @@ function lancer(zone, contenu, difficile, expert = false) {
   }
 
   function annoncer() {
-    const [ic, titre, explication] = (rage ? INTENTIONS_RAGE : difficile ? INTENTIONS_DIFFICILE : INTENTIONS)[but];
+    const [ic, titre, explication] = choix
+      ? [ACTIONS[but][0], ANNONCES[rage ? 'rage' : difficile ? 'difficile' : 'normal'][but],
+        EXPLICATIONS[but] || `Je perds ${reserves.force[1] ? 2 : 1} cœur${reserves.force[1] ? 's' : ''}, sauf avec un bouclier.`]
+      : (rage ? INTENTIONS_RAGE : difficile ? INTENTIONS_DIFFICILE : INTENTIONS)[but];
     // Sur téléphone, l'explication n'est montrée qu'à la première question (classe `suite`, CSS), sauf le bouclier.
     annonce.replaceChildren(icone(ic), el('p', {}, el('strong', {}, titre), el('span', { class: but === 'protege' ? '' : 'explication' }, el('br'),
       but === 'protege' && bouclier ? 'Encore une bonne réponse pour le toucher !' : explication)), boutonMusique);
@@ -534,15 +627,25 @@ function lancer(zone, contenu, difficile, expert = false) {
     let parade = 0;
     if (juste !== undefined) {
       serie = juste ? serie + 1 : 0;
-      bouclier = but === 'protege' && juste ? bouclier + 1 : 0;
       const avant = vies;
-      vies = coup(vies, juste, but, bouclier, max.boss);
-      aSoigne ||= vies.boss > avant.boss;
-      if (bouclier === 2) bouclier = 0; // bouclier cassé
-      afficherVies();
-      // L'arène revient à l'écran seulement si elle en est sortie par le haut (téléphone) : sinon la page ne bouge pas.
-      if (arene.getBoundingClientRect().top < 0) arene.scrollIntoView({ block: 'start' });
-      parade = animer(avant, juste);
+      if (choix) {
+        const { etat: e, effets } = manche(etat(), monChoix, but, juste, plafond);
+        vies = { noe: e.coeurs[0], boss: e.coeurs[1] };
+        reserves = { bouclier: e.bouclier, force: e.force };
+        aSoigne ||= effets[1] === 'soin';
+        afficherVies();
+        if (arene.getBoundingClientRect().top < 0) arene.scrollIntoView({ block: 'start' });
+        animerChoix(avant, effets, juste);
+      } else {
+        bouclier = but === 'protege' && juste ? bouclier + 1 : 0;
+        vies = coup(vies, juste, but, bouclier, max.boss);
+        aSoigne ||= vies.boss > avant.boss;
+        if (bouclier === 2) bouclier = 0; // bouclier cassé
+        afficherVies();
+        // L'arène revient à l'écran seulement si elle en est sortie par le haut (téléphone) : sinon la page ne bouge pas.
+        if (arene.getBoundingClientRect().top < 0) arene.scrollIntoView({ block: 'start' });
+        parade = animer(avant, juste);
+      }
       if (juste) bouger(prof.querySelector('.compagnon'), SAUT_COMPAGNON, { duration: 500, delay: parade + 150 }); // mon compagnon saute de joie
       // Combat expert, à la moitié de sa vie (demande du 2026-11-11) : le monstre se met en colère (fumée, il grandit et brille en violet).
       if (expert && !rage && vies.boss && vies.boss <= max.boss / 2) {
@@ -594,7 +697,8 @@ function lancer(zone, contenu, difficile, expert = false) {
       return bouger(prof, RELEVE, { duration: 600, delay: 1300 }); // je me relève, prêt pour la revanche
     }
     // Le bouclier reste annoncé tant qu'il n'est pas cassé (deux bonnes réponses d'affilée).
-    if (!bouclier) but = intention(contenu.annee, vies, aSoigne, max.boss);
+    if (choix) but = actionMonstre(etat(), plafond, aSoigne);
+    else if (!bouclier) but = intention(contenu.annee, vies, aSoigne, max.boss);
     if (juste !== undefined) zone.classList.add('suite');
     annoncer();
     // Une fois les animations de la réponse finies (ou l'entrée du combat), le monstre montre ce qu'il prépare.
@@ -602,6 +706,24 @@ function lancer(zone, contenu, difficile, expert = false) {
     preparation = bouger(monstre, PREPARE[but], { duration: 600, delay: d });
     geste = bouger(annonce.firstChild, GESTE[but], { duration: 600, delay: d });
     questions += 1;
+    if (choix) choisir(juste !== undefined); else poserQuestion(juste !== undefined);
+  }
+
+  // Combat avec choix : je choisis mon action (boutons du duel ; grisés : Soin à cœurs pleins, Bouclier ou Force déjà prêts).
+  function choisir(focus) {
+    const ok = permises(etat(), 0, max.noe);
+    const titre = el('h2', { class: 'consigne', tabindex: '-1' }, icone('cle'), 'Choisis ton action.');
+    const boutons = Object.entries(ACTIONS).map(([id, [ic, nomAction, effet]]) => {
+      const b = el('button', { type: 'button', class: 'action-duo', disabled: !ok.includes(id) },
+        icone(ic), el('span', { class: 'nom-action' }, nomAction), el('span', { class: 'effet-action' }, id === 'attaque' ? 'Il perd 1 cœur.' : effet));
+      b.addEventListener('click', () => { monChoix = id; poserQuestion(true); });
+      return b;
+    });
+    questionZone.replaceChildren(el('div', { class: 'choix-boss' }, titre, resultat, el('div', { class: 'actions-duo' }, ...boutons)));
+    if (focus) titre.focus({ preventScroll: true });
+  }
+
+  function poserQuestion(focus) {
     if (!plan.length) plan = expert ? planExpert(planOie(ctx.dispo, 20), ctx.dispo) : planOie(ctx.dispo, 20);
     const q = question(plan.shift(), ctx, true, 1, 0, tour); // un seul essai ; total 0 : ni compteur ni « Terminer »
     questionZone.replaceChildren(q);
@@ -615,10 +737,10 @@ function lancer(zone, contenu, difficile, expert = false) {
         course.onfinish = () => { if (q.isConnected) q.tempsEcoule(); };
       };
       if (q.ecoute) q.ecoute.addEventListener('fin', partir, { once: true });
-      else if (questions === 1) setTimeout(partir, 1600); // première question : après l'entrée du boss
+      else if (questions === 1 && !choix) setTimeout(partir, 1600); // première question : après l'entrée du boss (avec choix : il est déjà là)
       else partir();
     }
-    if (juste !== undefined) q.titre.focus({ preventScroll: true });
+    if (focus) q.titre.focus({ preventScroll: true });
   }
 
   zone.replaceChildren(
@@ -660,4 +782,12 @@ export const bossExpert = {
   possible: (contenu) => oie.possible({ ...contenu, n: 4 }), // 4 réponses : assez de mots pour cela
   pleinEcran: true,
   lancer: (zone, contenu) => lancer(zone, contenu, true, true),
+};
+
+// « Expert+ » (v2.12, demande de l'enseignant du 2026-11-29) : l'ancien combat expert, 1 cœur, sans choix d'action.
+export const bossExpertPlus = {
+  ...bossExpert,
+  id: 'boss-expert-plus',
+  nom: 'Le combat de boss expert+',
+  lancer: (zone, contenu) => lancer(zone, contenu, true, true, false),
 };

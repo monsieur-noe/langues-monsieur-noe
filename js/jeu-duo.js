@@ -3,13 +3,13 @@
 // À chaque manche, chacun choisit d'abord en secret son action (attaque, bouclier, soin, force : l'idée des intentions
 // du combat de boss, inspirées de Fluyo) ; puis la même question des deux côtés : le premier qui touche la bonne réponse
 // fait son action. Celui qui fait tomber l'autre à 0 cœur gagne. Décor, musique et questions : ceux du combat de boss.
-import { el, icone } from './outils.js?v=73c56d26';
-import { arreter, creerLecteur } from './audio.js?v=73c56d26';
-import { cheminSon } from './donnees.js?v=73c56d26';
-import { jouer, arreterMusique } from './musique.js?v=73c56d26';
-import { disponibles, question, fete } from './exercices.js?v=73c56d26';
-import oie, { planOie } from './jeu-oie.js?v=73c56d26';
-import { boutonMusiqueCombat, decorer, coeurs, bouger, POP, SECOUE } from './jeu-boss.js?v=73c56d26';
+import { el, icone } from './outils.js?v=a3b2d2f5';
+import { arreter, creerLecteur } from './audio.js?v=a3b2d2f5';
+import { cheminSon } from './donnees.js?v=a3b2d2f5';
+import { jouer, arreterMusique } from './musique.js?v=a3b2d2f5';
+import { disponibles, question, fete } from './exercices.js?v=a3b2d2f5';
+import oie, { planOie } from './jeu-oie.js?v=a3b2d2f5';
+import { boutonMusiqueCombat, decorer, coeurs, bouger, POP, SECOUE } from './jeu-boss.js?v=a3b2d2f5';
 
 // 5 cœurs chacun ; au bout de 20 questions, celui qui a le plus de cœurs gagne (sinon, égalité).
 export const DUEL = { coeurs: 5, limite: 20 };
@@ -25,14 +25,15 @@ export const ACTIONS = {
 export const depart = () => ({ coeurs: [DUEL.coeurs, DUEL.coeurs], bouclier: [false, false], force: [false, false] });
 
 // Ce que le joueur k peut choisir : pas de soin à cœurs pleins, pas de second bouclier ni de seconde force en réserve.
-export function permises(e, k) {
-  return Object.keys(ACTIONS).filter((a) => !(a === 'soin' && e.coeurs[k] === DUEL.coeurs)
+// `plafond` : ses cœurs pleins (le combat de boss avec choix, v2.12, en a d'autres).
+export function permises(e, k, plafond = DUEL.coeurs) {
+  return Object.keys(ACTIONS).filter((a) => !(a === 'soin' && e.coeurs[k] >= plafond)
     && !(a === 'bouclier' && e.bouclier[k]) && !(a === 'force' && e.force[k]));
 }
 
 // Le gagnant g de la manche fait son action. Rend le nouvel état et ce qui s'est passé (`effet`).
 // Une attaque contre un bouclier est parée (bouclier et force sont alors dépensés).
-export function agir(e, g, action) {
+export function agir(e, g, action, plafond = DUEL.coeurs) {
   const a = 1 - g;
   const n = { coeurs: [...e.coeurs], bouclier: [...e.bouclier], force: [...e.force] };
   if (action === 'attaque') {
@@ -42,7 +43,7 @@ export function agir(e, g, action) {
     n.coeurs[a] = Math.max(0, e.coeurs[a] - degats);
     return { etat: n, effet: degats === 2 ? 'double' : 'touche' };
   }
-  if (action === 'soin') n.coeurs[g] = Math.min(DUEL.coeurs, e.coeurs[g] + 1);
+  if (action === 'soin') n.coeurs[g] = Math.min(plafond, e.coeurs[g] + 1);
   if (action === 'bouclier') n.bouclier[g] = true;
   if (action === 'force') n.force[g] = true;
   return { etat: n, effet: action };

@@ -1,11 +1,11 @@
 // Jeu « Juist of fout ? » (cahier 7.9) : une image, un mot entendu ; l'enfant dit s'ils vont ensemble.
 // Un seul essai par question (deux boutons), puis le bon mot est montré et joué. 8 questions.
-import { el, icone, muet } from './outils.js?v=73c56d26';
-import { cheminSon } from './donnees.js?v=73c56d26';
-import { creerLecteur, arreter } from './audio.js?v=73c56d26';
-import { visuel } from './cartes.js?v=73c56d26';
-import { melanger, tirer, bilanEntraine, compteur, bravo } from './exercices.js?v=73c56d26';
-import { avatar } from './avatar.js?v=73c56d26';
+import { el, icone, muet } from './outils.js?v=a3b2d2f5';
+import { cheminSon } from './donnees.js?v=a3b2d2f5';
+import { creerLecteur, arreter } from './audio.js?v=a3b2d2f5';
+import { visuel } from './cartes.js?v=a3b2d2f5';
+import { melanger, tirer, bilanEntraine, compteur, bravo } from './exercices.js?v=a3b2d2f5';
+import { avatar } from './avatar.js?v=a3b2d2f5';
 
 const NOMBRE = 8;
 const avecImageEtSon = (contenu) => contenu.mots.filter((m) => m.ind.type !== 'francais' && (m.son || muet)); // version muette : le mot est écrit

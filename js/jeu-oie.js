@@ -5,9 +5,9 @@
 // une erreur fait reculer le pion d'une case (jamais avant le départ).
 // Version expert (demandée le 2026-11-09) : un seul essai, une erreur renvoie à la première case ;
 // cases spéciales : question surprise (3 et 9), pont (5 : on saute à la 7), tempête (8 : 2 bonnes réponses de suite).
-import { el, icone } from './outils.js?v=73c56d26';
-import { arreter } from './audio.js?v=73c56d26';
-import { disponibles, planMelange, planDeHet, question, bilanEntraine } from './exercices.js?v=73c56d26';
+import { el, icone } from './outils.js?v=a3b2d2f5';
+import { arreter } from './audio.js?v=a3b2d2f5';
+import { disponibles, planMelange, planDeHet, question, bilanEntraine } from './exercices.js?v=a3b2d2f5';
 
 const CASES = 12;
 const COLONNES = 4;
