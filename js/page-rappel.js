@@ -6,14 +6,14 @@
 //   dis        : « Dis-le ! » : un dessin, la classe dit le mot (se souvenir sans aide, le plus utile) ;
 //   cache      : « Image cachée » : le dessin se découvre case par case (comme les jeux de devinette) ;
 //   vraifaux   : « Oui ou non ? » : un dessin et un mot, pouce en haut ou en bas.
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser, cheminSon, fichiersPresents } from './donnees.js?v=a3b2d2f5';
-import { el, icone } from './outils.js?v=a3b2d2f5';
-import { contenuJeux } from './jeux.js?v=a3b2d2f5';
-import { question, disponibles, melanger, tirer, fete } from './exercices.js?v=a3b2d2f5';
-import { planOie } from './jeu-oie.js?v=a3b2d2f5';
-import { creerLecteur, arreter } from './audio.js?v=a3b2d2f5';
-import { visuel } from './cartes.js?v=a3b2d2f5';
-import { avatar, chargerAvatar } from './avatar.js?v=a3b2d2f5';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser, cheminSon, fichiersPresents } from './donnees.js?v=b27329f9';
+import { el, icone } from './outils.js?v=b27329f9';
+import { contenuJeux } from './jeux.js?v=b27329f9';
+import { question, disponibles, melanger, tirer, fete } from './exercices.js?v=b27329f9';
+import { planOie } from './jeu-oie.js?v=b27329f9';
+import { creerLecteur, arreter } from './audio.js?v=b27329f9';
+import { visuel } from './cartes.js?v=b27329f9';
+import { avatar, chargerAvatar } from './avatar.js?v=b27329f9';
 
 const ANNEES = { p3: 'P3', p4: 'P4', p5: 'P5', p6: 'P6', grammaire: 'Grammaire' };
 const DANS = { nl: 'en néerlandais', en: 'en anglais' };

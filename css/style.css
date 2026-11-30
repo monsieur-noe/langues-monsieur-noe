@@ -571,7 +571,8 @@ a.action { text-decoration: none; }
    bougent autour de leur propre centre (combat). */
 .heros-combat .objet, .heros-combat .eclat, .heros-combat .compagnon, .heros-grand .compagnon, .recompense-bilan .compagnon { transform-box: fill-box; transform-origin: 50% 100%; }
 /* Décor gagné (§7.12) derrière le grand héros et celui du bilan. */
-.heros-grand, .heros-recompense { position: relative; border-radius: 1rem; overflow: hidden; }
+.heros-grand, .heros-recompense { border-radius: 1rem; overflow: hidden; }
+.heros-recompense { position: relative; } /* pas .heros-grand : il doit rester « sticky » (il suit les choix) */
 .heros-grand > svg, .heros-recompense > svg { position: relative; }
 .heros-grand > .decor-heros, .heros-recompense > .decor-heros { position: absolute; inset: 0; width: 100%; height: 100%; }
 .heros-combat .eclat { transform-origin: 50% 50%; }

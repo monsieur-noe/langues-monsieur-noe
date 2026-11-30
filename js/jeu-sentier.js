@@ -7,12 +7,12 @@
 // Phrases : celles du chapitre (traduites, sans « ... », avec leur son) ; s'il en a moins de 4, on complète avec
 // celles des chapitres déjà vus (même langue, même année, plus haut dans la liste : décision de l'enseignant).
 // Images : contenu/sentier/<vue>.jpg (Gemini, enseignant) si elles existent, sinon formes simples dessinées ici.
-import { el, icone, muet, parametre } from './outils.js?v=a3b2d2f5';
-import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents } from './donnees.js?v=a3b2d2f5';
-import { creerLecteur, arreter } from './audio.js?v=a3b2d2f5';
-import { melanger, compteur, bravo } from './exercices.js?v=a3b2d2f5';
-import { avatar } from './avatar.js?v=a3b2d2f5';
-import { allumerFlamme } from './flammes.js?v=a3b2d2f5';
+import { el, icone, muet, parametre } from './outils.js?v=b27329f9';
+import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents } from './donnees.js?v=b27329f9';
+import { creerLecteur, arreter } from './audio.js?v=b27329f9';
+import { melanger, compteur, bravo } from './exercices.js?v=b27329f9';
+import { avatar } from './avatar.js?v=b27329f9';
+import { allumerFlamme } from './flammes.js?v=b27329f9';
 
 const MAX_FOURCHES = 4;
 const MIN_FOURCHES = 3;
@@ -297,7 +297,7 @@ function fourche(f, ctx, rang, total, vue, fin) {
 let styleCharge = false;
 async function lancer(zone, contenu) {
   if (!styleCharge) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-sentier.css?v=a3b2d2f5' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-sentier.css?v=b27329f9' }));
     styleCharge = true;
   }
   const plan = planSentier(contenu.phrases, emprunts, enMots(contenu.mots));
