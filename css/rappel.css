@@ -6,6 +6,8 @@
 
 /* ---------- Réglages ---------- */
 .intro-rappel { display: flex; align-items: center; gap: .75rem; margin: .5rem 0 1.25rem; padding: .75rem 1rem; border: 2px solid var(--trait); border-radius: 1.25rem; background: var(--surface); }
+.langue-rappel { margin: 0 0 1.5rem; }
+.langue-rappel h2 { margin: 0 0 .6rem; padding-bottom: .3rem; border-bottom: 3px solid var(--trait); }
 .choix-rappel { margin: 0 0 1rem; padding: 0; border: 0; }
 .choix-rappel legend { margin-bottom: .5rem; font-weight: 700; }
 .tuiles-rappel { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .6rem; }
@@ -16,6 +18,7 @@
   box-shadow: var(--ombre); cursor: pointer; transition: transform var(--duree) var(--ease), border-color var(--duree);
 }
 .tuile-rappel span { min-width: 0; overflow-wrap: anywhere; }
+.tuile-rappel span.titre-long { font-size: .9em; } /* un mot de 14 lettres ou plus (« Vervoermiddelen ») tient sans être coupé */
 .tuile-rappel input { width: 1.6rem; height: 1.6rem; flex: none; accent-color: var(--acc); }
 .tuile-rappel:has(input:checked) { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 9%, var(--surface)); font-weight: 700; }
 @media (hover: hover) { .tuile-rappel:hover { transform: translateY(-2px); } }

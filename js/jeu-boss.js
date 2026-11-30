@@ -3,18 +3,18 @@
 // Le héros de l'élève (cahier §7.12, v1.92) combat le monstre : l'élève combat lui-même (textes à sa première personne).
 // Bonne réponse : le monstre perd un cœur. Erreur : je perds un cœur (la bonne réponse est montrée et dite).
 // Avant chaque question, le monstre annonce son intention : deux en P3-P4, trois en P5-P6 (cahier 7.9).
-import { el, icone, muet, parametre } from './outils.js?v=b27329f9';
-import { entrerAlbum, dejaBattu, cleBoss } from './album.js?v=b27329f9';
-import { arreter } from './audio.js?v=b27329f9';
-import { jouer, arreterMusique, couper, coupee, existe } from './musique.js?v=b27329f9';
-import { herosCombat } from './heros.js?v=b27329f9';
-import { disponibles, question, fete } from './exercices.js?v=b27329f9'; // fete : pluie d'étoiles de la victoire
-import { fichiersPresents } from './donnees.js?v=b27329f9';
-import { allumerFlamme } from './flammes.js?v=b27329f9';
-import oie, { planOie } from './jeu-oie.js?v=b27329f9';
-import { saisonDu, objetDeFete } from './saisons.js?v=b27329f9';
+import { el, icone, muet, parametre } from './outils.js?v=7a968cf9';
+import { entrerAlbum, dejaBattu, cleBoss } from './album.js?v=7a968cf9';
+import { arreter } from './audio.js?v=7a968cf9';
+import { jouer, arreterMusique, couper, coupee, existe } from './musique.js?v=7a968cf9';
+import { herosCombat } from './heros.js?v=7a968cf9';
+import { disponibles, question, fete } from './exercices.js?v=7a968cf9'; // fete : pluie d'étoiles de la victoire
+import { fichiersPresents } from './donnees.js?v=7a968cf9';
+import { allumerFlamme } from './flammes.js?v=7a968cf9';
+import oie, { planOie } from './jeu-oie.js?v=7a968cf9';
+import { saisonDu, objetDeFete } from './saisons.js?v=7a968cf9';
 // Utilisés seulement dans les fonctions : l'import croisé avec jeu-duo.js est sans risque.
-import { ACTIONS, permises, agir } from './jeu-duo.js?v=b27329f9';
+import { ACTIONS, permises, agir } from './jeu-duo.js?v=7a968cf9';
 
 // Combat avec choix (v2.12, demande de l'enseignant du 2026-11-29 ; tous les combats sauf « Expert+ », l'ancien expert) :
 // avant la question, le monstre montre son action et je choisis la mienne (celles du duel). Bonne réponse : mon action se fait ;

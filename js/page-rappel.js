@@ -6,14 +6,14 @@
 //   dis        : « Dis-le ! » : un dessin, la classe dit le mot (se souvenir sans aide, le plus utile) ;
 //   cache      : « Image cachée » : le dessin se découvre case par case (comme les jeux de devinette) ;
 //   vraifaux   : « Oui ou non ? » : un dessin et un mot, pouce en haut ou en bas.
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser, cheminSon, fichiersPresents } from './donnees.js?v=b27329f9';
-import { el, icone } from './outils.js?v=b27329f9';
-import { contenuJeux } from './jeux.js?v=b27329f9';
-import { question, disponibles, melanger, tirer, fete } from './exercices.js?v=b27329f9';
-import { planOie } from './jeu-oie.js?v=b27329f9';
-import { creerLecteur, arreter } from './audio.js?v=b27329f9';
-import { visuel } from './cartes.js?v=b27329f9';
-import { avatar, chargerAvatar } from './avatar.js?v=b27329f9';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser, cheminSon, fichiersPresents } from './donnees.js?v=7a968cf9';
+import { el, icone } from './outils.js?v=7a968cf9';
+import { contenuJeux } from './jeux.js?v=7a968cf9';
+import { question, disponibles, melanger, tirer, fete } from './exercices.js?v=7a968cf9';
+import { planOie } from './jeu-oie.js?v=7a968cf9';
+import { creerLecteur, arreter } from './audio.js?v=7a968cf9';
+import { visuel } from './cartes.js?v=7a968cf9';
+import { avatar, chargerAvatar } from './avatar.js?v=7a968cf9';
 
 const ANNEES = { p3: 'P3', p4: 'P4', p5: 'P5', p6: 'P6', grammaire: 'Grammaire' };
 const DANS = { nl: 'en néerlandais', en: 'en anglais' };
@@ -217,15 +217,17 @@ function fin() {
 
 function reglagesScene() {
   corps.classList.remove('en-question');
-  const groupes = {};
-  chapitres.forEach((c, k) => (groupes[`${c.langue === 'nl' ? 'Néerlandais' : 'Anglais'} · ${ANNEES[c.annee] || c.annee}`] ||= []).push([c, k]));
-  const cases = Object.entries(groupes).map(([groupe, liste]) => el('fieldset', { class: 'choix-rappel' }, el('legend', {}, groupe),
-    el('div', { class: 'tuiles-rappel' }, ...liste.map(([c, k]) => {
-      const val = `${c.langue}/${c.annee}/${c.chapitre}`;
-      const cb = el('input', { type: 'checkbox', value: val, checked: coches.has(val) ? '' : null });
-      cb.addEventListener('change', () => { if (cb.checked) coches.add(val); else coches.delete(val); garder(); });
-      return el('label', { class: `tuile-rappel couleur-${k % 5}` }, cb, el('span', {}, c.titre));
-    }))));
+  const groupes = {}; // langue → année → chapitres (cahier 7.17, v2.13)
+  chapitres.forEach((c, k) => ((groupes[c.langue] ||= {})[c.annee] ||= []).push([c, k]));
+  const cases = Object.entries(groupes).map(([langue, annees]) => el('section', { class: 'langue-rappel' },
+    el('h2', {}, langue === 'nl' ? 'Néerlandais' : 'Anglais'),
+    ...Object.entries(annees).sort(([a], [b]) => Object.keys(ANNEES).indexOf(a) - Object.keys(ANNEES).indexOf(b)).map(([annee, liste]) => el('fieldset', { class: 'choix-rappel' }, el('legend', {}, ANNEES[annee] || annee),
+      el('div', { class: 'tuiles-rappel' }, ...liste.map(([c, k]) => {
+        const val = `${c.langue}/${c.annee}/${c.chapitre}`;
+        const cb = el('input', { type: 'checkbox', value: val, checked: coches.has(val) ? '' : null });
+        cb.addEventListener('change', () => { if (cb.checked) coches.add(val); else coches.delete(val); garder(); });
+        return el('label', { class: `tuile-rappel couleur-${k % 5}` }, cb, el('span', { class: /\S{14}/.test(c.titre) ? 'titre-long' : null }, c.titre));
+      }))))));
   const nombre = el('fieldset', { class: 'choix-rappel' }, el('legend', {}, 'Nombre de questions'), el('div', { class: 'tuiles-rappel nombres' }, ...[5, 10, 15].map((n) => {
     const r = el('input', { type: 'radio', name: 'total', value: String(n), checked: n === total ? '' : null });
     r.addEventListener('change', () => { total = n; garder(); });
