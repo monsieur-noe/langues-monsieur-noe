@@ -1,11 +1,11 @@
 // Jeu « Le loto des sons » (cahier 7.9) : une grille d'images ; on écoute un mot, on touche son image,
 // elle reçoit un jeton. La première ligne complète donne « Bingo ! » ; on peut continuer jusqu'à la grille pleine.
-import { el, icone, muet } from './outils.js?v=db6e514a';
-import { cheminSon } from './donnees.js?v=db6e514a';
-import { creerLecteur, arreter } from './audio.js?v=db6e514a';
-import { visuel } from './cartes.js?v=db6e514a';
-import { melanger, bilanEntraine, bravo } from './exercices.js?v=db6e514a';
-import { avatar } from './avatar.js?v=db6e514a';
+import { el, icone, muet } from './outils.js?v=146af98d';
+import { cheminSon } from './donnees.js?v=146af98d';
+import { creerLecteur, arreter } from './audio.js?v=146af98d';
+import { visuel } from './cartes.js?v=146af98d';
+import { melanger, bilanEntraine, bravo } from './exercices.js?v=146af98d';
+import { avatar } from './avatar.js?v=146af98d';
 
 // Mots utilisables dans la grille : avec un indice visuel et un son, et jamais deux fois le même indice
 // (deux « texte:10 » ou deux fois la même couleur rendraient deux cases identiques : on n'en garde qu'une).

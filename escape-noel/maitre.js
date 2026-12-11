@@ -1,7 +1,7 @@
 // Page enseignant de l'escape game : solutions, codes, remise à zéro, mode d'emploi. Protégée par un simple code PIN.
-import { el } from '../js/outils.js?v=db6e514a';
-import { DONNEES as D } from './donnees.js?v=db6e514a';
-import { saisieCode, effacer, lire, codeFinal, etoile } from './commun.js?v=db6e514a';
+import { el } from '../js/outils.js?v=146af98d';
+import { DONNEES as D } from './donnees.js?v=146af98d';
+import { saisieCode, effacer, lire, codeFinal, etoile } from './commun.js?v=146af98d';
 
 const main = document.querySelector('main');
 
@@ -63,7 +63,7 @@ function page() {
       'Donnez à chaque groupe son dossier ; chaque groupe scanne sa carte QR.',
       'Pendant le jeu : circulez ; 🔑 + code de secours si un groupe est vraiment bloqué.',
       'À la fin : vérifiez le diplôme et le mot secret, puis donnez la surprise.',
-      'Entre deux classes : RESET sur chaque tablette, dossiers neufs (les élèves écrivent sur les feuilles).',
+      `Entre deux classes : sur chaque tablette, 🔑 puis le code ${D.pin} (ou la carte RESET), « Oui, tout effacer » ; dossiers neufs (les élèves écrivent sur les feuilles).`,
     ].map((t) => el('li', {}, t))),
     el('p', {}, el('a', { href: 'reset.html' }, 'Page RESET'), ' · ', el('a', { href: './?groupe=1&v=A' }, 'Jouer comme le groupe 1')));
   main.querySelector('h1').focus();

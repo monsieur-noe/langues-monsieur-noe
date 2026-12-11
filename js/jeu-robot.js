@@ -2,12 +2,12 @@
 // groupe de lettres difficile (ij, ui, sh, th…) ; l'enfant choisit la pièce qui manque parmi 3 boutons
 // (4 en version difficile, avec deux trous). Chaque mot réussi répare un morceau de l'objet (robot et objet : choix du 2026-11-09). 6 mots par partie.
 // Sans son (?muet=1) : l'indice et le mot à trous suffisent ; le mot entier n'est jamais montré avant la réponse.
-import { el, icone, muet } from './outils.js?v=db6e514a';
-import { cheminSon, fichiersPresents, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=db6e514a';
-import { creerLecteur, arreter } from './audio.js?v=db6e514a';
-import { visuel, chercherFichiers } from './cartes.js?v=db6e514a';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=db6e514a';
-import { avatar } from './avatar.js?v=db6e514a';
+import { el, icone, muet } from './outils.js?v=146af98d';
+import { cheminSon, fichiersPresents, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=146af98d';
+import { creerLecteur, arreter } from './audio.js?v=146af98d';
+import { visuel, chercherFichiers } from './cartes.js?v=146af98d';
+import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=146af98d';
+import { avatar } from './avatar.js?v=146af98d';
 
 export const MANCHES = 6;
 
@@ -205,7 +205,7 @@ function objet({ src, haut }, n, nouveau = false) {
 }
 
 if (typeof document !== 'undefined' && !document.querySelector('link[href*="jeu-robot.css"]')) {
-  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-robot.css?v=db6e514a' }));
+  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-robot.css?v=146af98d' }));
 }
 
 // L'indice : le texte de remplacement donne le français, jamais le mot à trouver.

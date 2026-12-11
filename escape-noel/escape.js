@@ -1,9 +1,9 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe). La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=db6e514a';
-import { DONNEES as D } from './donnees.js?v=db6e514a';
-import { svg, lire, ecrire, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode } from './commun.js?v=db6e514a';
-import { enfant } from './dessins.js?v=db6e514a';
+import { el } from '../js/outils.js?v=146af98d';
+import { DONNEES as D } from './donnees.js?v=146af98d';
+import { svg, lire, ecrire, effacer, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode } from './commun.js?v=146af98d';
+import { enfant } from './dessins.js?v=146af98d';
 
 const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
 const main = document.querySelector('main');
@@ -23,7 +23,7 @@ function demarrer() {
   if (sauve?.groupe && sauve.groupe !== groupe) {
     return ecran(el('div', { class: 'accueil-vide' }, el('p', { class: 'grand-emoji', 'aria-hidden': 'true' }, '✋'),
       el('h1', { tabindex: '-1' }, `Cette tablette joue déjà pour le groupe ${sauve.groupe} (${D.groupes[sauve.groupe - 1]?.naam || ''}).`),
-      el('p', {}, 'Demande à Meester Noé.')));
+      el('p', {}, 'Demande à Meester Noé.')), boutonCle());
   }
   const v = /^[ABC]$/.test(p.get('v') || '') ? p.get('v') : D.groupes[groupe - 1].variante;
   etat = sauve?.groupe === groupe ? sauve : { groupe, v, etape: 0, phase: 'jeu', sous: 0, vus: [], choix: {} };
@@ -76,11 +76,18 @@ function consigne(texte) {
   return el('p', { class: 'consigne-noel' }, texte);
 }
 // Bouton 🔑 de l'enseignant : un code de secours valide l'étape en cours.
+// Le code de la page enseignant (pin) propose d'effacer la partie (nouvelle classe), après confirmation.
 function boutonCle() {
   const b = el('button', { type: 'button', class: 'bouton-cle', 'aria-label': 'Code de l\'enseignant' }, '🔑');
   b.addEventListener('click', () => {
     const fermer = fenetre('Code de l\'enseignant', saisieCode({ valider: (code) => {
-      if (code !== donnees().secours) return false;
+      if (code === D.pin) {
+        fermer();
+        const oui = bouton('Oui, tout effacer', () => { effacer(); location.href = './'; }, 'bouton-principal danger');
+        fenetre('Nouvelle classe', el('p', {}, 'Effacer la partie de cette tablette ? Les élèves recommencent au début en scannant leur carte.'), oui);
+        return true;
+      }
+      if (!etat || !['rollen', 'dossier', 'enveloppe', 'jeu'].includes(etat.phase) || code !== donnees().secours) return false;
       fermer();
       gagne();
       return true;
@@ -97,8 +104,7 @@ function afficher() {
   else if (phase === 'ster') contenu = ecranSter();
   else if (phase === 'bravo') contenu = ecranBravoBrief();
   else contenu = (JEUX[cle()] || bientot)();
-  const avecCle = ['rollen', 'dossier', 'enveloppe', 'jeu'].includes(phase);
-  ecran(entete(), el('div', { class: `scene ${cle()} phase-${phase}` }, ...[].concat(contenu)), ...(avecCle ? [boutonCle()] : []));
+  ecran(entete(), el('div', { class: `scene ${cle()} phase-${phase}` }, ...[].concat(contenu)), boutonCle());
 }
 
 // ---------- Écrans communs ----------

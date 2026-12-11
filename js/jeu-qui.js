@@ -1,11 +1,11 @@
 // Jeu « Qui est-ce ? » (cahier 7.9, demande du 2026-10-28) : l'enfant écoute et lit une description,
 // puis touche la bonne personne parmi les dessins. Chaque personne une fois, dans le désordre.
 // « Essaie encore ! » et une seconde chance, puis la bonne personne est montrée.
-import { el, icone, muet } from './outils.js?v=db6e514a';
-import { cheminSon } from './donnees.js?v=db6e514a';
-import { creerLecteur, arreter } from './audio.js?v=db6e514a';
-import { melanger, propositions, bilanEntraine, compteur, bravo } from './exercices.js?v=db6e514a';
-import { avatar } from './avatar.js?v=db6e514a';
+import { el, icone, muet } from './outils.js?v=146af98d';
+import { cheminSon } from './donnees.js?v=146af98d';
+import { creerLecteur, arreter } from './audio.js?v=146af98d';
+import { melanger, propositions, bilanEntraine, compteur, bravo } from './exercices.js?v=146af98d';
+import { avatar } from './avatar.js?v=146af98d';
 
 const CHOIX = 4; // 4 personnes à l'écran, même en P3 (demande de l'enseignant)
 

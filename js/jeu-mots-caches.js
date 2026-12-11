@@ -2,11 +2,11 @@
 // (4 sur grand écran), de gauche à droite ou de haut en bas. Au-dessus, leurs indices (dessin, couleur, chiffre
 // ou français), jamais le mot écrit. On touche la première puis la dernière lettre d'un mot. 3 grilles par partie.
 // Version sans son (?muet=1) : mêmes indices, sans haut-parleur. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=db6e514a';
-import { cheminSon } from './donnees.js?v=db6e514a';
-import { creerLecteur, arreter } from './audio.js?v=db6e514a';
-import { melanger, bilanEntraine, bravo, compteur, fete } from './exercices.js?v=db6e514a';
-import { avatar } from './avatar.js?v=db6e514a';
+import { el, icone, muet } from './outils.js?v=146af98d';
+import { cheminSon } from './donnees.js?v=146af98d';
+import { creerLecteur, arreter } from './audio.js?v=146af98d';
+import { melanger, bilanEntraine, bravo, compteur, fete } from './exercices.js?v=146af98d';
+import { avatar } from './avatar.js?v=146af98d';
 
 const GRILLES = 3; // grilles par partie
 // Téléphone : 5 × 5, 3 mots de 3 à 5 lettres. Grand écran (tablette, ordinateur) : 6 × 6, 4 mots jusqu'à 6 lettres.
@@ -237,7 +237,7 @@ if (typeof document !== 'undefined') {
     sprite.append(s);
   }
   if (!document.querySelector('link[href*="jeu-mots-caches.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mots-caches.css?v=db6e514a' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mots-caches.css?v=146af98d' }));
   }
 }
 
