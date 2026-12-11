@@ -1,5 +1,5 @@
 // Dessins de Claude pour l'escape game (traits nets, couleurs franches). Provisoires pour les enfants (en attendant Gemini).
-import { svg } from './commun.js?v=7265656f';
+import { svg } from './commun.js?v=db6e514a';
 
 const TRAIT = '#13203b', PEAU = '#f2c29b';
 

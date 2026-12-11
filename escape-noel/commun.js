@@ -1,7 +1,6 @@
-// Briques communes de l'escape game de Noël : sauvegarde, sons, images, cadenas, indices, étoiles, sapin.
-import { el, icone } from '../js/outils.js?v=7265656f';
-import { creerLecteur, arreter } from '../js/audio.js?v=7265656f';
-import { DONNEES as D } from './donnees.js?v=7265656f';
+// Briques communes de l'escape game de Noël : sauvegarde, images, cadenas, indices, étoiles, sapin. Aucun son (décidé le 2026-12-11).
+import { el } from '../js/outils.js?v=db6e514a';
+import { DONNEES as D } from './donnees.js?v=db6e514a';
 
 // ---------- Sauvegarde sur la tablette (une seule clé, aucune donnée personnelle) ----------
 export const CLE = 'escapeNoel2026';
@@ -18,55 +17,9 @@ export function effacer() {
 // Le code final d'une variante : le chiffre de la lettre, puis les étoiles citées au téléphone.
 export const codeFinal = (v) => D.accueil.antwoord + D.finale.berichten[v].sterren.map((s) => D.sterren[s].getal).join('');
 
-// ---------- Sons : le fichier sons/<son>.m4a s'il existe, sinon la voix néerlandaise de la tablette ----------
-const existe = new Map();
-function verifier(chemin) {
-  if (!existe.has(chemin)) existe.set(chemin, fetch(chemin, { method: 'HEAD' }).then((r) => r.ok, () => false));
-  return existe.get(chemin);
-}
-let voix = null;
-function choisirVoix() {
-  const toutes = window.speechSynthesis?.getVoices() || [];
-  voix = toutes.find((v) => /^nl[-_]BE/i.test(v.lang)) || toutes.find((v) => /^nl/i.test(v.lang)) || null;
-}
-if (window.speechSynthesis) { choisirVoix(); speechSynthesis.addEventListener?.('voiceschanged', choisirVoix); }
-export function parler(texte) {
-  if (!window.speechSynthesis) return;
-  arreter();
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(texte.replace(/–/g, 'min').replace(/=\s*\?/, 'is?'));
-  u.lang = voix?.lang || 'nl-BE';
-  if (voix) u.voice = voix;
-  u.rate = 0.85;
-  speechSynthesis.speak(u);
-}
-// Un son du lecteur du site coupe la voix de la tablette (un seul son à la fois).
-addEventListener('click', (e) => { if (e.target.closest?.('.lire:not(.voix)')) window.speechSynthesis?.cancel(); }, true);
-
-// Bouton son pour un texte { nl, son }. L'élément a une méthode jouer() (juste après un toucher).
-export function son(t) {
-  const nom = t.nl;
-  const bouton = el('button', { type: 'button', class: 'lire voix', 'aria-label': `Écouter « ${nom} »` }, icone('lecture'));
-  bouton.addEventListener('click', () => parler(nom));
-  const boite = el('span', { class: 'son' }, bouton);
-  let lecteur = null;
-  boite.jouer = () => (lecteur ? lecteur.jouer() : parler(nom));
-  if (t.son) {
-    const chemin = `sons/${t.son}.m4a`;
-    verifier(chemin).then((ok) => {
-      if (!ok) return;
-      lecteur = creerLecteur(chemin, { nom, avecBarre: false, lent: false });
-      boite.replaceChildren(lecteur);
-    });
-  }
-  return boite;
-}
-// Le son d'un mot du woordenboek : sons/<id>.m4a, texte « de ster ».
-export const sonMot = (id) => son({ nl: D.woorden[id].nl, son: id });
-
-// Phrase néerlandaise avec son bouton.
+// Phrase néerlandaise { nl }.
 export function phrase(t, classe = 'phrase-noel') {
-  return el('div', { class: classe }, son(t), el('p', { lang: 'nl' }, t.nl));
+  return el('div', { class: classe }, el('p', { lang: 'nl' }, t.nl));
 }
 
 // ---------- Images : images/<id>.png, sinon le dessin provisoire ----------
@@ -80,7 +33,7 @@ export function kerstman(pose) {
   return image(D.kerstmanPoses[pose], { secours: () => el('span', { class: 'emoji', 'aria-hidden': 'true' }, '🎅') });
 }
 
-// Bulle du Père Noël : dessin + texte néerlandais + son.
+// Bulle du Père Noël : dessin + texte néerlandais.
 export function bulle(t, pose = 'bonjour') {
   return el('div', { class: 'bulle-kerstman' }, el('div', { class: 'portrait' }, kerstman(pose)), phrase(t, 'bulle-noel'));
 }
@@ -169,7 +122,7 @@ export function cadenas({ antwoord, chiffres = false, ok, aide, label = 'Code' }
     message.replaceChildren(el('span', { class: 'signe', 'aria-hidden': 'true' }, '✗'), ` ${D.fout}`);
     if (aide && rates % 3 === 0) demande.hidden = false;
   };
-  const touches = (chiffres ? '1234567890' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ').split('').map((c) => {
+  const touches = (chiffres ? '1234567890' : 'AZERTYUIOPQSDFGHJKLMWXCVBN').split('').map((c) => { // lettres : clavier AZERTY, 3 rangées
     const b = el('button', { type: 'button', class: 'touche' }, c);
     b.addEventListener('click', () => taper(c));
     return b;

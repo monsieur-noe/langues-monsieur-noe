@@ -1,9 +1,9 @@
 // Accueil (cahier §7.12) : « Mon héros », replié comme les flammes. Ouvert : le héros en grand, et une ligne par pièce
 // avec deux flèches (rien à glisser), et le prénom facultatif. Chaque changement est gardé aussitôt sur l'appareil.
 // Récompenses : seules celles que le record des flammes a gagnées se voient ; la suivante est annoncée.
-import { el, icone } from './outils.js?v=7265656f';
-import { PIECES, RECOMPENSES, DANSE_VICTOIRE, permis, auHasard, dessinerHeros, dessinerDecor, lireHeros, garderHeros, lirePrenom, garderPrenom, nettoyerPrenom, chapeauDuJour, chapeauPorte, mettreChapeau, NOMS_CHAPEAUX } from './heros.js?v=7265656f';
-import { lireProgres, palier } from './flammes.js?v=7265656f';
+import { el, icone } from './outils.js?v=db6e514a';
+import { PIECES, RECOMPENSES, DANSE_VICTOIRE, permis, auHasard, dessinerHeros, dessinerDecor, lireHeros, garderHeros, lirePrenom, garderPrenom, nettoyerPrenom, chapeauDuJour, chapeauPorte, mettreChapeau, NOMS_CHAPEAUX } from './heros.js?v=db6e514a';
+import { lireProgres, palier } from './flammes.js?v=db6e514a';
 
 export function encadreHeros() {
   let h = lireHeros();

@@ -1,10 +1,9 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe). La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=7265656f';
-import { arreter } from '../js/audio.js?v=7265656f';
-import { DONNEES as D } from './donnees.js?v=7265656f';
-import { svg, lire, ecrire, bulle, phrase, son, sonMot, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode } from './commun.js?v=7265656f';
-import { enfant } from './dessins.js?v=7265656f';
+import { el } from '../js/outils.js?v=db6e514a';
+import { DONNEES as D } from './donnees.js?v=db6e514a';
+import { svg, lire, ecrire, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode } from './commun.js?v=db6e514a';
+import { enfant } from './dessins.js?v=db6e514a';
 
 const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
 const main = document.querySelector('main');
@@ -50,13 +49,11 @@ function suivante() {
   changer({ etape: etat.etape + 1, phase: 'rollen', sous: 0, vus: [], choix: {} });
 }
 function apresRollen() {
-  changer({ phase: donnees().enveloppe ? 'enveloppe' : 'jeu' });
+  changer({ phase: donnees().dossier ? 'dossier' : 'jeu' });
 }
 
 // ---------- Mise en page commune ----------
 function ecran(...contenu) {
-  arreter();
-  window.speechSynthesis?.cancel();
   main.replaceChildren(...contenu);
   scrollTo(0, 0);
   main.querySelector('h1, h2')?.focus({ preventScroll: true });
@@ -96,11 +93,11 @@ function afficher() {
   const phase = etat.phase;
   let contenu;
   if (phase === 'rollen') contenu = ecranRollen();
-  else if (phase === 'enveloppe') contenu = ecranEnveloppe();
+  else if (phase === 'dossier' || phase === 'enveloppe') contenu = ecranDossier(); // « enveloppe » : partie commencée avant le 2026-12-11
   else if (phase === 'ster') contenu = ecranSter();
   else if (phase === 'bravo') contenu = ecranBravoBrief();
   else contenu = (JEUX[cle()] || bientot)();
-  const avecCle = ['rollen', 'enveloppe', 'jeu'].includes(phase);
+  const avecCle = ['rollen', 'dossier', 'enveloppe', 'jeu'].includes(phase);
   ecran(entete(), el('div', { class: `scene ${cle()} phase-${phase}` }, ...[].concat(contenu)), ...(avecCle ? [boutonCle()] : []));
 }
 
@@ -116,12 +113,13 @@ function ecranRollen() {
     bouton('On est prêts !', apresRollen),
   ];
 }
-function ecranEnveloppe() {
-  const n = donnees().enveloppe;
+// La feuille de l'étape dans le dossier papier du groupe (une section « Opdracht N » par étape).
+function ecranDossier() {
+  const n = donnees().dossier;
   return [
-    el('div', { class: 'enveloppe', 'aria-hidden': 'true' }, el('span', {}, '✉️'), el('strong', {}, n)),
-    titre(`Open enveloppe ${n}.`), consigne(`Ouvrez l'enveloppe ${n}.`),
-    bouton('C\'est ouvert !', () => changer({ phase: 'jeu' })),
+    el('div', { class: 'dossier-noel', 'aria-hidden': 'true' }, el('span', {}, '📂'), el('strong', {}, n)),
+    titre(`Open jullie map: opdracht ${n}.`), consigne(`Ouvrez votre dossier à « Opdracht ${n} ».`),
+    bouton('C\'est trouvé !', () => changer({ phase: 'jeu' })),
   ];
 }
 function ecranSter() {
@@ -172,14 +170,12 @@ function enigme1() {
       atelier.querySelectorAll('.objet.actif').forEach((x) => x.classList.remove('actif'));
       b.classList.add('actif', 'vu');
       b.setAttribute('aria-label', D.woorden[o.id].nl);
-      const s = sonMot(o.id);
-      nomZone.replaceChildren(s, el('strong', { lang: 'nl' }, D.woorden[o.id].nl));
-      s.jouer();
+      nomZone.replaceChildren(el('strong', { lang: 'nl' }, D.woorden[o.id].nl));
       if (!etat.vus.includes(o.id)) {
         etat.vus.push(o.id);
         ecrire(etat);
         compteur.textContent = `${etat.vus.length} / ${e.objets.length}`;
-        // Les 12 objets touchés : le Père Noël parle (après un petit temps pour entendre le dernier mot).
+        // Les 12 objets touchés : le Père Noël parle (après un petit temps pour lire le dernier mot).
         if (etat.vus.length === e.objets.length) setTimeout(afficher, 1600);
       }
     });
@@ -211,13 +207,10 @@ function enigme2() {
   const zone = el('div', { class: 'zone-mot' });
   const trouve = () => {
     const fin = etat.sous === e.mots.length - 1;
-    const s = mot.woord ? sonMot(mot.woord) : null;
     zone.replaceChildren(el('div', { class: 'mot-trouve', 'aria-live': 'polite' },
       mot.woord ? el('span', { class: 'carte-image grande' }, image(mot.woord)) : '',
       el('p', { class: 'mot-grand', lang: 'nl' }, mot.bravo || `${D.woorden[mot.woord].nl}!`),
-      s || '',
       bouton(fin ? 'Continuer ➜' : 'Mot suivant ➜', () => (fin ? gagne() : changer({ sous: etat.sous + 1 })))));
-    s?.jouer();
   };
   zone.append(cadenas({ antwoord: mot.antwoord, ok: () => setTimeout(trouve, 700), aide: aide.suivant, label: `Mot ${etat.sous + 1}` }), aide);
   return el('div', { class: 'deux-colonnes' },
@@ -257,7 +250,7 @@ function enigme3() {
     }
     rates++;
     message.className = 'message-cadenas faux';
-    message.replaceChildren(el('span', { class: 'signe', 'aria-hidden': 'true' }, '✗'), ' ', el('span', { lang: 'nl' }, e.fout.nl), ' ', son(e.fout));
+    message.replaceChildren(el('span', { class: 'signe', 'aria-hidden': 'true' }, '✗'), ' ', el('span', { lang: 'nl' }, e.fout.nl));
     if (rates % 3 === 0) demande.hidden = false;
   });
   return [

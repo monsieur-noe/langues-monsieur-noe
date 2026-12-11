@@ -1,0 +1,122 @@
+/* Pages à imprimer de l'escape game de Noël : feuilles A4, lisibles en noir et blanc. Classes en -noel (pas de conflit avec style.css). */
+.imprimer-noel { background: #e9ecf3; color: #000; }
+.pages-noel { padding: 1rem 0 3rem; }
+
+/* Barre à l'écran seulement */
+.barre-noel { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 0 auto 1rem; }
+.bouton-noel {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0 1.4rem;
+  border: 2px solid #13203b; border-radius: 1rem; background: #13203b; color: #fff;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.bouton-noel.retour-noel { background: #fff; color: #13203b; }
+.bouton-noel:focus-visible { outline: 3px solid #c2410c; outline-offset: 3px; }
+
+/* La feuille : A4 à l'écran (aperçu), et 190 × 277 mm utiles à l'impression (marges de 10 mm) */
+.feuille-noel {
+  box-sizing: border-box; width: 210mm; min-height: 297mm; margin: 0 auto 1.5rem; padding: 10mm;
+  background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); font-size: 14pt; line-height: 1.3;
+}
+.feuille-noel h1 { font-size: 26pt; text-align: center; margin-bottom: 5mm; }
+.feuille-noel h2 { font-size: 16pt; margin: 6mm 0 3mm; }
+.consigne-noel { text-align: center; margin-bottom: 5mm; }
+.petit-noel { font-size: 10pt; }
+.legende-noel { display: flex; justify-content: center; gap: 12mm; font-size: 18pt; }
+.grand-noel { font-size: 28pt; line-height: 1; }
+.dessin-noel { display: block; width: 100%; height: 100%; object-fit: contain; }
+.emoji-noel { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 26pt; line-height: 1; }
+.case-noel { display: inline-block; width: 16mm; height: 16mm; border: 1mm solid #000; border-radius: 2mm; background: #fff; }
+
+/* 1. Cartes QR : 2 × 4 par feuille. Chaque carte a ses pointillés (rien ne déborde sur la feuille d'avant). */
+.grille-qr-noel { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 64mm; }
+.carte-qr-noel {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5mm;
+  border: .3mm dashed #000; break-inside: avoid; text-align: center;
+}
+.carte-tete-noel { display: flex; align-items: center; gap: 3mm; font-size: 16pt; }
+.carte-tete-noel > :first-child { width: 12mm; height: 12mm; font-size: 26pt; }
+.qr-noel { width: 40mm; height: 40mm; }
+
+/* 2. Sterrenkaart */
+.ligne-noel { display: flex; align-items: flex-end; gap: 3mm; margin-bottom: 6mm; font-size: 16pt; }
+.trait-noel { flex: 1; border-bottom: .5mm solid #000; height: 8mm; }
+.nom-noel { font-size: 18pt; font-weight: 700; }
+.brief-noel { display: flex; align-items: center; justify-content: center; gap: 6mm; margin-bottom: 6mm; }
+.brief-noel svg { width: 26mm; }
+.etoiles-noel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.etoile-noel { display: flex; flex-direction: column; align-items: center; gap: 2mm; border: .4mm solid #000; border-radius: 3mm; padding: 3mm; }
+.etoile-noel svg { width: 30mm; height: 30mm; }
+.roles-noel { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; }
+.roles-noel li { display: flex; align-items: center; gap: 3mm; }
+.roles-noel strong { white-space: nowrap; }
+.roles-noel li > span:last-child { font-size: 12pt; }
+.icone-noel { font-size: 20pt; }
+
+/* 3-4. Woordenboek et codeboek : 4 colonnes */
+.mots-noel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4mm; }
+.mot-noel { display: flex; flex-direction: column; align-items: center; gap: 2mm; border: .4mm solid #000; border-radius: 3mm; padding: 3mm; break-inside: avoid; text-align: center; }
+.mot-noel > :first-child { width: 34mm; height: 34mm; font-size: 64pt; }
+.mot-noel p { font-size: 17pt; }
+.article-noel { font-size: 13pt; }
+
+/* 5. Grille logique */
+.logique-noel { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.logique-noel th, .logique-noel td { border: .6mm solid #000; text-align: center; font-size: 18pt; }
+.logique-noel thead th { height: 40mm; vertical-align: bottom; padding: 2mm; }
+.logique-noel thead th > :first-child { width: 26mm; height: 26mm; margin: 0 auto 2mm; font-size: 50pt; }
+.logique-noel thead td { border: 0; }
+.logique-noel tbody tr { height: 30mm; }
+.logique-noel tbody th { width: 38mm; }
+
+/* 6. Woordzoeker */
+.zoeker-noel { margin: 0 auto 7mm; border-collapse: collapse; }
+.zoeker-noel td { width: 13mm; height: 13mm; border: .4mm solid #000; text-align: center; font-size: 22pt; font-weight: 700; padding: 0; }
+.a-trouver-noel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3mm; }
+.a-trouver-noel .mot-noel > :first-child { width: 24mm; height: 24mm; font-size: 44pt; }
+.tirets-noel { display: flex; gap: 1mm; }
+.tirets-noel span { width: 4.5mm; height: 6mm; border-bottom: .5mm solid #000; }
+
+/* 7. Kaart van het Kerstdorp */
+.exemple-noel { display: flex; align-items: center; justify-content: center; gap: 4mm; margin-bottom: 5mm; }
+.exemple-noel > svg { width: 14mm; }
+.bande-noel { display: flex; border: .5mm solid #000; margin-left: 4mm; }
+.bande-noel > span { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 15mm; height: 15mm; border-left: .5mm solid #000; font-size: 16pt; line-height: 1; }
+.bande-noel > span:first-child { border-left: 0; }
+.bande-noel small { font-size: 9pt; }
+.kaart-noel { margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+.kaart-noel th { font-size: 14pt; width: 8mm; height: 8mm; }
+.kaart-noel td { width: 28mm; height: 28mm; border: .6mm solid #000; text-align: center; vertical-align: middle; padding: 1mm; }
+.kaart-noel thead td { width: 8mm; height: 8mm; border: 0; }
+.kaart-noel td > svg, .kaart-noel td > img, .kaart-noel td > .emoji-noel { width: 20mm; height: 20mm; margin: 0 auto; }
+.kaart-noel td .petit-noel { display: block; font-weight: 700; }
+.kaart-noel td > :first-child:not(:only-child) { width: 16mm; height: 16mm; }
+
+/* 8. Dossiers des groupes : couverture et onglet « Opdracht N » en haut des feuilles */
+.couverture-noel { text-align: center; padding-top: 15mm; }
+.couverture-noel h1 { font-size: 40pt; margin: 4mm 0 2mm; }
+.image-couverture-noel { width: 70mm; height: 70mm; margin: 8mm auto 0; }
+.image-couverture-noel .emoji-noel { font-size: 150pt; }
+.inhoud-noel { display: inline-block; text-align: left; font-size: 18pt; line-height: 1.7; }
+.opdracht-noel { display: inline-block; margin: 0 0 3mm; padding: 1.5mm 5mm; border: .8mm solid #000; border-radius: 3mm; font-size: 20pt; font-weight: 700; }
+
+/* 9. Solutions */
+.solutions-noel { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+.solutions-noel th, .solutions-noel td { border: .3mm solid #000; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+.solutions-noel th { background: #eee; }
+
+/* Liste des pages (index.html) */
+.liste-noel { box-sizing: border-box; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem; background: #fff; border-radius: 1rem; }
+.liste-noel h1 { margin-bottom: 1rem; }
+.liste-noel ol { padding-left: 1.6rem; display: grid; gap: .6rem; }
+.liste-noel li a { font-weight: 700; }
+.liste-noel p { margin-top: 1rem; }
+
+@media print {
+  @page { size: A4 portrait; margin: 10mm; }
+  .imprimer-noel { background: #fff; }
+  .pages-noel { padding: 0; }
+  .barre-noel, .erreurs { display: none; }
+  .feuille-noel { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; break-after: page; }
+  .feuille-noel:last-child { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -1,7 +1,7 @@
 // Page enseignant de l'escape game : solutions, codes, remise à zéro, mode d'emploi. Protégée par un simple code PIN.
-import { el } from '../js/outils.js?v=7265656f';
-import { DONNEES as D } from './donnees.js?v=7265656f';
-import { saisieCode, effacer, lire, codeFinal, etoile } from './commun.js?v=7265656f';
+import { el } from '../js/outils.js?v=db6e514a';
+import { DONNEES as D } from './donnees.js?v=db6e514a';
+import { saisieCode, effacer, lire, codeFinal, etoile } from './commun.js?v=db6e514a';
 
 const main = document.querySelector('main');
 
@@ -55,15 +55,15 @@ function page() {
     el('h2', {}, 'Codes finaux'), codes,
     el('p', {}, 'Mot secret du diplôme : ', el('strong', {}, D.motSecret)),
     el('h2', {}, 'Pages à imprimer'),
-    el('p', {}, 'Bientôt : cartes QR, sterrenkaart, woordenboek, codeboek, grille logique, woordzoeker, plan, étiquettes.'),
+    el('p', {}, 'Bientôt : cartes QR, sterrenkaart, woordenboek, codeboek, grille logique, woordzoeker, plan, un dossier par groupe.'),
     el('h2', {}, 'Le jour J'),
     el('ol', { class: 'mode-emploi' }, ...[
       'Avant la classe : scannez la carte RESET sur chaque tablette.',
       'Lisez la lettre en classe (10 min).',
-      'Distribuez les enveloppes ; chaque groupe scanne sa carte QR.',
+      'Donnez à chaque groupe son dossier ; chaque groupe scanne sa carte QR.',
       'Pendant le jeu : circulez ; 🔑 + code de secours si un groupe est vraiment bloqué.',
       'À la fin : vérifiez le diplôme et le mot secret, puis donnez la surprise.',
-      'Entre deux classes : RESET sur chaque tablette, feuilles neuves dans les enveloppes.',
+      'Entre deux classes : RESET sur chaque tablette, dossiers neufs (les élèves écrivent sur les feuilles).',
     ].map((t) => el('li', {}, t))),
     el('p', {}, el('a', { href: 'reset.html' }, 'Page RESET'), ' · ', el('a', { href: './?groupe=1&v=A' }, 'Jouer comme le groupe 1')));
   main.querySelector('h1').focus();

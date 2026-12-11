@@ -11,9 +11,9 @@
 //
 // Les images : dossier escape-noel/images/, nom = le mot entre guillemets + .png
 //   (exemple : 'kerstman' → images/kerstman.png). Sans image, un dessin provisoire s'affiche.
-// Les sons : dossier escape-noel/sons/, nom = la valeur de « son » + .m4a
-//   (exemple : son: 'accueil-hallo' → sons/accueil-hallo.m4a).
-//   Sans son, la voix néerlandaise de la tablette lit le texte.
+// Aucun son dans ce jeu (décidé le 2026-12-11).
+//
+// « dossier: 2 » = l'étape a une section « Opdracht 2 » dans le dossier papier de chaque groupe.
 // =====================================================================
 
 export const DONNEES = {
@@ -53,7 +53,6 @@ export const DONNEES = {
   },
 
   // Tous les mots avec image. « nl » = le mot avec l'article ; « emoji » = le dessin provisoire.
-  // Le son de chaque mot : sons/<mot>.m4a (exemple : sons/kerstman.m4a).
   woorden: {
     // Les 13 mots du woordenboek
     kerstman: { nl: 'de kerstman', emoji: '🎅' },
@@ -95,7 +94,7 @@ export const DONNEES = {
   indiceDemande: 'Besoin d\'un indice ?',
   hulpKnop: 'Hulp van de Kerstman',
   hulpOp: 'Vraag het aan meester Noé!',
-  sterBericht: { nl: 'Noteer het getal op jullie sterrenkaart!', son: 'ster-noteer', fr: 'Notez le chiffre sur votre carte.' },
+  sterBericht: { nl: 'Noteer het getal op jullie sterrenkaart!', fr: 'Notez le chiffre sur votre carte.' },
   rollen: {
     titel: 'Wissel de rollen!',
     fr: 'Changez de rôle.',
@@ -115,10 +114,10 @@ export const DONNEES = {
 
   accueil: {
     secours: '1000',
-    hallo: { nl: 'Ho ho ho! Kunnen jullie mijn raadsels oplossen?', son: 'accueil-hallo' },
-    vraag: { nl: 'Kijk goed naar mijn brief. Hoeveel rendieren trekken mijn slee?', son: 'accueil-vraag' },
+    hallo: { nl: 'Ho ho ho! Kunnen jullie mijn raadsels oplossen?' },
+    vraag: { nl: 'Kijk goed naar mijn brief. Hoeveel rendieren trekken mijn slee?' },
     antwoord: '4',
-    bravo: { nl: 'Bravo! Dat is het getal van mijn brief.', son: 'accueil-bravo' },
+    bravo: { nl: 'Bravo! Dat is het getal van mijn brief.' },
     consigne: 'Notez 4 dans la case « brief ».',
     indices: ['Regardez le dessin en bas de la lettre.', 'Comptez les rennes devant le traîneau.'],
   },
@@ -135,7 +134,7 @@ export const DONNEES = {
       { id: 'elf', x: 20, y: 52 }, { id: 'kaars', x: 45, y: 48 }, { id: 'bel', x: 68, y: 55 }, { id: 'sjaal', x: 89, y: 50 },
       { id: 'rendier', x: 13, y: 82 }, { id: 'cadeau', x: 38, y: 84 }, { id: 'slee', x: 63, y: 80 }, { id: 'sneeuwman', x: 87, y: 83 },
     ],
-    ontbreekt: { nl: 'Oh nee! Er ontbreekt iets in mijn werkplaats! Welk voorwerp ontbreekt? Kijk in jullie woordenboek.', son: 'atelier-ontbreekt' },
+    ontbreekt: { nl: 'Oh nee! Er ontbreekt iets in mijn werkplaats! Welk voorwerp ontbreekt? Kijk in jullie woordenboek.' },
     antwoord: 'KERSTSOK',
     indices: ['Comparez l\'écran et le woordenboek, objet par objet.', 'Cochez sur le papier chaque objet que vous voyez à l\'écran.'],
   },
@@ -144,8 +143,8 @@ export const DONNEES = {
     titel: 'De geheime code van de elf',
     secours: '2222',
     ster: 'geel',
-    enveloppe: 2,
-    elf: { nl: 'Mijn geheime code! Neem de eerste letter.', son: 'elf-code' },
+    dossier: 2,
+    elf: { nl: 'Mijn geheime code! Neem de eerste letter.' },
     voorbeeld: 'fiets', // l'exemple : 🚲 fiets → F
     consigne: 'Trouvez le mot secret.',
     // Les 4 mots, un par un. « beelden » = les images de gauche à droite.
@@ -165,7 +164,7 @@ export const DONNEES = {
     titel: 'Wie krijgt welk cadeau?',
     secours: '3333',
     ster: 'rood',
-    enveloppe: 3,
+    dossier: 3,
     consigne: 'Donnez un cadeau à chaque enfant.',
     // Chaque enfant a UN seul signe : bril (lunettes), muts (bonnet bleu), haar (cheveux longs), sjaal (écharpe verte).
     kinderen: [
@@ -176,14 +175,14 @@ export const DONNEES = {
     ],
     cadeaus: ['trein', 'bal', 'boek', 'beer'],
     aanwijzingen: [
-      { nl: 'Het kind met de groene sjaal krijgt geen bal en geen boek.', son: 'cadeau-1' },
-      { nl: 'Tom krijgt geen trein.', son: 'cadeau-2' },
-      { nl: 'Het kind met de bril krijgt de beer.', son: 'cadeau-3' },
-      { nl: 'Het kind met lang haar krijgt geen boek.', son: 'cadeau-4' },
+      { nl: 'Het kind met de groene sjaal krijgt geen bal en geen boek.' },
+      { nl: 'Tom krijgt geen trein.' },
+      { nl: 'Het kind met de bril krijgt de beer.' },
+      { nl: 'Het kind met lang haar krijgt geen boek.' },
     ],
     geen: 'geen = ❌',
     oplossing: { Noor: 'beer', Tom: 'boek', Lina: 'bal', Sem: 'trein' },
-    fout: { nl: 'Er klopt iets niet.', son: 'cadeau-fout' },
+    fout: { nl: 'Er klopt iets niet.' },
     indices: ['Commencez par l\'indice qui donne une réponse sûre.', 'Noor a des lunettes : elle reçoit l\'ours. Barrez ce qui est impossible dans la grille.'],
   },
 
@@ -192,7 +191,7 @@ export const DONNEES = {
     secours: '4444',
     ster: 'blauw',
     consigne: 'Trouvez le renne du Père Noël.',
-    bericht: { nl: 'Help! Mijn lievelingsrendier is weg. Mijn rendier heeft een rode neus. Het draagt een groene sjaal. Het heeft géén bel. In welke stal staat mijn rendier?', son: 'rendier-bericht' },
+    bericht: { nl: 'Help! Mijn lievelingsrendier is weg. Mijn rendier heeft een rode neus. Het draagt een groene sjaal. Het heeft géén bel. In welke stal staat mijn rendier?' },
     // Les 8 stalles, dans l'ordre de l'écran. neus : rood ou zwart ; sjaal : groen, rood, blauw ou geen ; bel : ja ou nee.
     stallen: [
       { label: 'twee', neus: 'zwart', sjaal: 'groen', bel: 'nee' },
@@ -212,8 +211,8 @@ export const DONNEES = {
     titel: 'De woordzoeker',
     secours: '5555',
     ster: 'oranje',
-    enveloppe: 5,
-    zoek: { nl: 'Zoek de woorden. De letters die overblijven, vormen een getal.', son: 'woordzoeker' },
+    dossier: 5,
+    zoek: { nl: 'Zoek de woorden. De letters die overblijven, vormen een getal.' },
     fr: 'Les lettres qui restent forment un nombre.',
     // La grille de la feuille papier (une ligne = une rangée).
     grille: ['KERSTMAN', 'KSLEEBEN', 'ASTERELS', 'AEGENLFJ', 'RENDIERA', 'SCADEAUA', 'KERSTBAL'],
@@ -227,17 +226,17 @@ export const DONNEES = {
     titel: 'De kaart van de Kerstman',
     secours: '6666',
     ster: 'paars',
-    enveloppe: 6,
-    elfje: { nl: 'Het elfje heeft de weg opgeschreven… maar de getallen zijn geheim!', son: 'kaart-elfje' },
+    dossier: 6,
+    elfje: { nl: 'Het elfje heeft de weg opgeschreven… maar de getallen zijn geheim!' },
     // richting : rechts ➡️, links ⬅️, onder ⬇️, boven ⬆️
     etappes: [
-      { vraag: { nl: 'Hoeveel rendieren trekken mijn slee?', son: 'kaart-1' }, antwoord: '4', richting: 'rechts' },
-      { vraag: { nl: 'acht – zes = ?', son: 'kaart-2' }, antwoord: '2', richting: 'onder' },
-      { vraag: { nl: 'Tel de rode kerstballen.', son: 'kaart-3' }, antwoord: '3', richting: 'links', sapin: true },
-      { vraag: { nl: 'Ding dong! Wie ben ik?', son: 'kaart-4a' }, keuze: ['bel', 'ster', 'kaars', 'slee'], goed: 'bel',
-        vraag2: { nl: 'Tel de letters van mijn naam.', son: 'kaart-4b' }, antwoord: '3', richting: 'onder' },
+      { vraag: { nl: 'Hoeveel rendieren trekken mijn slee?' }, antwoord: '4', richting: 'rechts' },
+      { vraag: { nl: 'acht – zes = ?' }, antwoord: '2', richting: 'onder' },
+      { vraag: { nl: 'Tel de rode kerstballen.' }, antwoord: '3', richting: 'links', sapin: true },
+      { vraag: { nl: 'Ding dong! Wie ben ik?' }, keuze: ['bel', 'ster', 'kaars', 'slee'], goed: 'bel',
+        vraag2: { nl: 'Tel de letters van mijn naam.' }, antwoord: '3', richting: 'onder' },
     ],
-    vraag: { nl: 'Bij welk huis komen jullie uit? Welk getal staat op de deur?', son: 'kaart-huis' },
+    vraag: { nl: 'Bij welk huis komen jullie uit? Welk getal staat op de deur?' },
     antwoord: '8',
     // Le plan papier 6 × 6 : maisons (rangée, colonne, chiffre sur la porte). Départ : la slee en (1,1).
     huizen: [[6, 2, 8], [4, 2, 5], [6, 1, 1], [6, 5, 3], [2, 6, 6], [5, 4, 4]],
@@ -250,11 +249,11 @@ export const DONNEES = {
     // Le message du téléphone pour chaque variante, et les étoiles qu'il cite, dans l'ordre.
     // Le code = le chiffre de la lettre (4), puis les chiffres de ces étoiles.
     berichten: {
-      A: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de blauwe ster, dan de gele ster en dan de rode ster.', son: 'telefoon-a', sterren: ['blauw', 'geel', 'rood'] },
-      B: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de paarse ster, dan de oranje ster en dan de groene ster.', son: 'telefoon-b', sterren: ['paars', 'oranje', 'groen'] },
-      C: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de rode ster, dan de paarse ster en dan de blauwe ster.', son: 'telefoon-c', sterren: ['rood', 'paars', 'blauw'] },
+      A: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de blauwe ster, dan de gele ster en dan de rode ster.', sterren: ['blauw', 'geel', 'rood'] },
+      B: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de paarse ster, dan de oranje ster en dan de groene ster.', sterren: ['paars', 'oranje', 'groen'] },
+      C: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de rode ster, dan de paarse ster en dan de blauwe ster.', sterren: ['rood', 'paars', 'blauw'] },
     },
-    victoire: { nl: 'Jullie hebben mijn uitdaging aangekund! Zalig kerstfeest!', son: 'victoire' },
+    victoire: { nl: 'Jullie hebben mijn uitdaging aangekund! Zalig kerstfeest!' },
     diplome: 'Montrez cet écran à Meester Noé.',
     indices: ['Regardez votre sterrenkaart : chaque étoile a un chiffre.', 'N\'utilisez que les étoiles citées, dans l\'ordre.'],
   },

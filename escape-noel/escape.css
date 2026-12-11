@@ -1,4 +1,4 @@
-/* Escape game de Noël : complète css/style.css du site (police, lecteur de sons). Tablette d'abord, portrait et paysage. */
+/* Escape game de Noël : complète css/style.css du site (police). Tablette d'abord, portrait et paysage. */
 .escape {
   --sapin: #14532d; --houx: #b91c1c; --creme: #fdf8ef; --or: #f5c542;
   --acc: var(--sapin);
@@ -37,7 +37,7 @@
 .dessin-noel { width: 100%; height: 100%; object-fit: contain; display: block; }
 .emoji { display: grid; place-items: center; width: 100%; height: 100%; font-size: 3rem; line-height: 1; }
 
-/* ---------- Bulle du Père Noël et phrases avec son ---------- */
+/* ---------- Bulle du Père Noël et phrases ---------- */
 .bulle-kerstman { display: flex; align-items: center; gap: .8rem; margin: .5rem 0; }
 .portrait { width: 5.5rem; height: 5.5rem; flex: none; }
 .portrait .emoji { font-size: 4rem; }
@@ -45,8 +45,6 @@
 .bulle-noel { position: relative; flex: 1; min-width: 0; overflow-wrap: anywhere; padding: .7rem 1rem; background: #fff; border: 3px solid var(--encre); border-radius: 1.2rem; font-size: 1.5rem; font-weight: 700; }
 .bulle-noel::before { content: ""; position: absolute; left: -.85rem; top: 50%; width: 1.2rem; height: 1.2rem; background: #fff; border-left: 3px solid var(--encre); border-bottom: 3px solid var(--encre); transform: translateY(-50%) rotate(45deg); }
 .phrase-noel { padding: .3rem 0; }
-.son { flex: none; }
-.son .lecteur-audio { width: auto; }
 
 /* ---------- Rôles ---------- */
 .roles { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .7rem; }
@@ -55,10 +53,10 @@
 .roles strong, .roles .fr { display: block; }
 .roles .fr { color: var(--gris); }
 
-/* ---------- Enveloppe, étoile, lettre ---------- */
-.enveloppe { position: relative; width: 10rem; margin: 1rem auto 0; font-size: 8rem; line-height: 1; text-align: center; }
-.enveloppe strong { position: absolute; right: -.5rem; bottom: -.3rem; width: 3.5rem; height: 3.5rem; display: grid; place-items: center; font-size: 2rem; color: #fff; background: var(--houx); border-radius: 50%; }
-.phase-enveloppe, .phase-ster, .phase-rollen, .phase-bravo { text-align: center; }
+/* ---------- Dossier, étoile, lettre ---------- */
+.dossier-noel { position: relative; width: 10rem; margin: 1rem auto 0; font-size: 8rem; line-height: 1; text-align: center; }
+.dossier-noel strong { position: absolute; right: -.5rem; bottom: -.3rem; width: 3.5rem; height: 3.5rem; display: grid; place-items: center; font-size: 2rem; color: #fff; background: var(--houx); border-radius: 50%; }
+.phase-dossier, .phase-enveloppe, .phase-ster, .phase-rollen, .phase-bravo { text-align: center; }
 .phase-ster .phrase-noel { justify-content: center; font-size: 1.5rem; font-weight: 700; }
 .roles li { text-align: left; }
 .grande-etoile svg { width: min(16rem, 50vw); height: auto; display: block; margin: .5rem auto 0; }
@@ -77,19 +75,19 @@
 .message-cadenas.juste .signe { background: #15803d; }
 .message-cadenas.faux { color: #991b1b; }
 .message-cadenas.faux .signe { background: #b91c1c; }
-.message-cadenas .son { display: inline-block; vertical-align: middle; }
 .clavier { display: grid; gap: .4rem; margin: .4rem auto 0; }
-.clavier.lettres { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 38rem; gap: .35rem; }
+.clavier.lettres { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 44rem; gap: .35rem; } /* AZERTY : 10, 10, puis 6 + ⌫ + ✓ */
 .clavier.chiffres { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 24rem; }
 .touche { min-height: 3.75rem; font: inherit; font-size: 1.6rem; font-weight: 700; color: var(--encre); background: #fff; border: 2px solid var(--trait); border-radius: .8rem; box-shadow: var(--ombre); cursor: pointer; }
 .touche:active { background: var(--doux); }
 .touche:disabled { opacity: .5; }
 .touche.effacer { background: var(--doux); }
 .touche.valider { background: #15803d; color: #fff; border-color: #15803d; }
-.clavier.lettres .valider { grid-column: span 2; }
-/* Le jeu vise la tablette ; sur un téléphone, le clavier rétrécit au lieu de déborder. */
+.clavier.lettres .valider, .clavier.lettres .effacer { grid-column: span 2; }
+/* Le jeu vise la tablette ; sur un téléphone, les touches rétrécissent au lieu de déborder. */
 @media (max-width: 560px) {
-  .clavier.lettres { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .clavier.lettres { gap: .2rem; }
+  .clavier.lettres .touche { font-size: 1.25rem; }
   .mot-elfe { flex-wrap: wrap; }
   .portrait { width: 3.5rem; height: 3.5rem; }
 }
@@ -111,7 +109,7 @@
 .deux-colonnes { display: grid; gap: 1rem; }
 .deux-colonnes > * { min-width: 0; }
 @media (orientation: landscape) and (min-width: 900px) {
-  .deux-colonnes { grid-template-columns: 1fr minmax(31rem, 1fr); align-items: start; } /* 31rem : 8 touches de 56 px au moins */
+  .deux-colonnes { grid-template-columns: 1fr minmax(38.5rem, 1fr); align-items: start; } /* 38.5rem : 10 touches de 56 px au moins */
 }
 .ligne-consigne { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .compteur-noel { padding: .3rem .9rem; font-size: 1.5rem; font-weight: 700; background: #fff; border: 2px solid var(--encre); border-radius: 2rem; }
@@ -146,13 +144,11 @@
 .carte-image.grande { width: 9rem; margin: 0 auto; }
 .mot-trouve { text-align: center; }
 .mot-grand { font-size: 2.5rem; font-weight: 700; }
-.mot-trouve .son { display: inline-block; }
 
 /* ---------- Énigme 3 : qui reçoit quel cadeau ? ---------- */
 .aanwijzingen { margin: .5rem 0; padding-left: 1.8rem; font-weight: 700; }
 .aanwijzingen li { margin: .1rem 0; }
 .aanwijzingen .phrase-noel { padding: 0; }
-.aanwijzingen .lire { width: 3.5rem; height: 3.5rem; }
 .ligne-enfant { margin-bottom: .35rem; }
 .aide-geen { display: inline-block; padding: .3rem .9rem; font-size: 1.5rem; font-weight: 700; background: #fff; border: 2px solid var(--encre); border-radius: .8rem; }
 .ligne-enfant { display: flex; align-items: center; gap: .6rem; padding: .4rem; margin-bottom: .5rem; background: #fff; border: 2px solid var(--trait); border-radius: 1rem; }
