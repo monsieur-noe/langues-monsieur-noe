@@ -1,0 +1,224 @@
+// Briques communes de l'escape game de Noël : sauvegarde, sons, images, cadenas, indices, étoiles, sapin.
+import { el, icone } from '../js/outils.js?v=7265656f';
+import { creerLecteur, arreter } from '../js/audio.js?v=7265656f';
+import { DONNEES as D } from './donnees.js?v=7265656f';
+
+// ---------- Sauvegarde sur la tablette (une seule clé, aucune donnée personnelle) ----------
+export const CLE = 'escapeNoel2026';
+export function lire() {
+  try { return JSON.parse(localStorage.getItem(CLE)) || null; } catch { return null; }
+}
+export function ecrire(etat) {
+  try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch { /* navigation privée : le jeu marche, sans reprise */ }
+}
+export function effacer() {
+  try { localStorage.removeItem(CLE); } catch { /* rien à effacer */ }
+}
+
+// Le code final d'une variante : le chiffre de la lettre, puis les étoiles citées au téléphone.
+export const codeFinal = (v) => D.accueil.antwoord + D.finale.berichten[v].sterren.map((s) => D.sterren[s].getal).join('');
+
+// ---------- Sons : le fichier sons/<son>.m4a s'il existe, sinon la voix néerlandaise de la tablette ----------
+const existe = new Map();
+function verifier(chemin) {
+  if (!existe.has(chemin)) existe.set(chemin, fetch(chemin, { method: 'HEAD' }).then((r) => r.ok, () => false));
+  return existe.get(chemin);
+}
+let voix = null;
+function choisirVoix() {
+  const toutes = window.speechSynthesis?.getVoices() || [];
+  voix = toutes.find((v) => /^nl[-_]BE/i.test(v.lang)) || toutes.find((v) => /^nl/i.test(v.lang)) || null;
+}
+if (window.speechSynthesis) { choisirVoix(); speechSynthesis.addEventListener?.('voiceschanged', choisirVoix); }
+export function parler(texte) {
+  if (!window.speechSynthesis) return;
+  arreter();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texte.replace(/–/g, 'min').replace(/=\s*\?/, 'is?'));
+  u.lang = voix?.lang || 'nl-BE';
+  if (voix) u.voice = voix;
+  u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+// Un son du lecteur du site coupe la voix de la tablette (un seul son à la fois).
+addEventListener('click', (e) => { if (e.target.closest?.('.lire:not(.voix)')) window.speechSynthesis?.cancel(); }, true);
+
+// Bouton son pour un texte { nl, son }. L'élément a une méthode jouer() (juste après un toucher).
+export function son(t) {
+  const nom = t.nl;
+  const bouton = el('button', { type: 'button', class: 'lire voix', 'aria-label': `Écouter « ${nom} »` }, icone('lecture'));
+  bouton.addEventListener('click', () => parler(nom));
+  const boite = el('span', { class: 'son' }, bouton);
+  let lecteur = null;
+  boite.jouer = () => (lecteur ? lecteur.jouer() : parler(nom));
+  if (t.son) {
+    const chemin = `sons/${t.son}.m4a`;
+    verifier(chemin).then((ok) => {
+      if (!ok) return;
+      lecteur = creerLecteur(chemin, { nom, avecBarre: false, lent: false });
+      boite.replaceChildren(lecteur);
+    });
+  }
+  return boite;
+}
+// Le son d'un mot du woordenboek : sons/<id>.m4a, texte « de ster ».
+export const sonMot = (id) => son({ nl: D.woorden[id].nl, son: id });
+
+// Phrase néerlandaise avec son bouton.
+export function phrase(t, classe = 'phrase-noel') {
+  return el('div', { class: classe }, son(t), el('p', { lang: 'nl' }, t.nl));
+}
+
+// ---------- Images : images/<id>.png, sinon le dessin provisoire ----------
+export function image(id, { secours, alt = '' } = {}) {
+  const repli = () => secours ? secours() : el('span', { class: 'emoji', 'aria-hidden': alt ? null : 'true', role: alt ? 'img' : null, 'aria-label': alt || null }, D.woorden[id]?.emoji || '🎅');
+  const img = el('img', { src: `images/${id}.png`, alt, class: 'dessin-noel', draggable: 'false' });
+  img.addEventListener('error', () => img.replaceWith(repli()), { once: true });
+  return img;
+}
+export function kerstman(pose) {
+  return image(D.kerstmanPoses[pose], { secours: () => el('span', { class: 'emoji', 'aria-hidden': 'true' }, '🎅') });
+}
+
+// Bulle du Père Noël : dessin + texte néerlandais + son.
+export function bulle(t, pose = 'bonjour') {
+  return el('div', { class: 'bulle-kerstman' }, el('div', { class: 'portrait' }, kerstman(pose)), phrase(t, 'bulle-noel'));
+}
+
+// ---------- Étoile de couleur avec son chiffre ----------
+const NS = 'http://www.w3.org/2000/svg';
+export function svg(viewBox, html, label) {
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', viewBox);
+  if (label) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); } else s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = html; // dessins écrits ici, jamais de texte venu d'ailleurs
+  return s;
+}
+const pointsEtoile = (cx, cy, r) => Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r;
+  return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`;
+}).join(' ');
+export function etoile(nom, avecChiffre = true) {
+  const { getal, kleur } = D.sterren[nom];
+  return svg('0 0 200 200', `<polygon points="${pointsEtoile(100, 106, 96)}" fill="${kleur}" stroke="#13203b" stroke-width="7" stroke-linejoin="round"/>`
+    + (avecChiffre ? `<circle cx="100" cy="112" r="38" fill="#fff" stroke="#13203b" stroke-width="5"/><text x="100" y="131" text-anchor="middle" font-size="56" font-weight="700" fill="#13203b">${getal}</text>` : ''),
+  avecChiffre ? `Ster ${nom} : ${getal}` : `Ster ${nom}`);
+}
+
+// ---------- Barre de progression : un sapin, la lettre et 6 emplacements d'étoiles ----------
+export const ORDRE_ETOILES = ['groen', 'geel', 'rood', 'blauw', 'oranje', 'paars'];
+// faites = nombre d'étoiles gagnées ; avecLettre = la lettre est trouvée.
+export function sapin(faites, avecLettre) {
+  const places = [[50, 30], [38, 52], [62, 52], [30, 74], [50, 76], [70, 74]];
+  const etoiles = ORDRE_ETOILES.map((n, i) => {
+    const [x, y] = places[i], gagne = faites > i;
+    return `<polygon points="${pointsEtoile(x, y, 9)}" fill="${gagne ? D.sterren[n].kleur : '#fff'}" stroke="#13203b" stroke-width="2" ${gagne ? '' : 'stroke-dasharray="3 2"'}/>`;
+  }).join('');
+  const lettre = avecLettre
+    ? '<rect x="80" y="84" width="17" height="12" rx="2" fill="#fff" stroke="#13203b" stroke-width="2"/><path d="M80 85l8.5 6 8.5-6" fill="none" stroke="#13203b" stroke-width="2"/>'
+    : '';
+  return svg('0 0 100 100', `<path d="M50 8L80 88H20z" fill="#166534" stroke="#13203b" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="88" width="12" height="10" fill="#92400e" stroke="#13203b" stroke-width="2.5"/>${etoiles}${lettre}`,
+    `${faites} étoile${faites > 1 ? 's' : ''} sur 6${avecLettre ? ', et la lettre' : ''}`);
+}
+
+// ---------- Indices : « Hulp van de Kerstman », 2 indices puis « Vraag het aan meester Noé! » ----------
+export function hulp(indices) {
+  let vus = 0;
+  const zone = el('div', { class: 'indices', 'aria-live': 'polite' });
+  const knop = el('button', { type: 'button', class: 'bouton-hulp' }, el('span', { 'aria-hidden': 'true' }, '💡 '), el('span', { lang: 'nl' }, D.hulpKnop));
+  const suivant = () => {
+    if (vus < indices.length) zone.append(el('p', { class: 'indice' }, `💡 ${indices[vus++]}`));
+    else if (!zone.querySelector('.fin-indices')) zone.append(el('p', { class: 'indice fin-indices', lang: 'nl' }, `🙋 ${D.hulpOp}`));
+    zone.lastElementChild.scrollIntoView?.({ block: 'nearest' });
+  };
+  knop.addEventListener('click', suivant);
+  const boite = el('div', { class: 'hulp' }, knop, zone);
+  boite.suivant = suivant;
+  return boite;
+}
+
+// ---------- Cadenas à lettres ou à chiffres, avec clavier maison ----------
+// ok() est appelé quand la réponse est juste. Après 3 essais ratés, il propose un indice (aide()).
+export function cadenas({ antwoord, chiffres = false, ok, aide, label = 'Code' }) {
+  const n = antwoord.length;
+  let saisie = '', rates = 0;
+  const cases = el('div', { class: `cases${n > 6 ? ' longues' : ''}`, role: 'group', 'aria-label': `${label} : ${n} ${chiffres ? 'chiffre' : 'lettre'}${n > 1 ? 's' : ''}` });
+  const message = el('p', { class: 'message-cadenas', 'aria-live': 'polite' });
+  const demande = el('button', { type: 'button', class: 'bouton-indice', hidden: '' }, `💡 ${D.indiceDemande}`);
+  demande.addEventListener('click', () => { demande.hidden = true; aide?.(); });
+  const dessiner = () => {
+    cases.replaceChildren(...Array.from({ length: n }, (_, i) => el('span', { class: `case${saisie[i] ? ' pleine' : ''}${i === saisie.length ? ' curseur' : ''}`, 'aria-hidden': 'true' }, saisie[i] || '')));
+    cases.setAttribute('aria-label', `${label} : ${saisie ? saisie.split('').join(' ') : 'vide'}, ${n} cases`);
+  };
+  const taper = (c) => {
+    if (saisie.length >= n) return;
+    saisie += c; message.replaceChildren(); message.className = 'message-cadenas'; dessiner();
+  };
+  const effacer1 = () => { saisie = saisie.slice(0, -1); message.replaceChildren(); dessiner(); };
+  const valider = () => {
+    if (saisie.length < n) { message.className = 'message-cadenas'; message.textContent = `Remplissez les ${n} cases.`; return; }
+    if (saisie === antwoord.toUpperCase()) {
+      message.className = 'message-cadenas juste';
+      message.replaceChildren(el('span', { class: 'signe', 'aria-hidden': 'true' }, '✓'), ' Bravo !');
+      clavier.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      demande.hidden = true;
+      return ok();
+    }
+    rates++;
+    message.className = 'message-cadenas faux';
+    message.replaceChildren(el('span', { class: 'signe', 'aria-hidden': 'true' }, '✗'), ` ${D.fout}`);
+    if (aide && rates % 3 === 0) demande.hidden = false;
+  };
+  const touches = (chiffres ? '1234567890' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ').split('').map((c) => {
+    const b = el('button', { type: 'button', class: 'touche' }, c);
+    b.addEventListener('click', () => taper(c));
+    return b;
+  });
+  const retour = el('button', { type: 'button', class: 'touche effacer', 'aria-label': 'Effacer' }, '⌫');
+  retour.addEventListener('click', effacer1);
+  const ok_ = el('button', { type: 'button', class: 'touche valider', 'aria-label': 'Valider' }, '✓');
+  ok_.addEventListener('click', valider);
+  const clavier = el('div', { class: `clavier ${chiffres ? 'chiffres' : 'lettres'}` }, ...touches, retour, ok_);
+  dessiner();
+  return el('div', { class: 'cadenas' }, cases, message, demande, clavier);
+}
+
+// ---------- Fenêtre par-dessus l'écran (bouton 🔑) ----------
+export function fenetre(titre, ...contenu) {
+  const fermer = el('button', { type: 'button', class: 'fermer', 'aria-label': 'Fermer' }, '✕');
+  const boite = el('div', { class: 'fenetre', role: 'dialog', 'aria-modal': 'true', 'aria-label': titre }, fermer, el('h2', {}, titre), ...contenu);
+  const fond = el('div', { class: 'voile' }, boite);
+  const enlever = () => fond.remove();
+  fermer.addEventListener('click', enlever);
+  fond.addEventListener('click', (e) => { if (e.target === fond) enlever(); });
+  document.body.append(fond);
+  fermer.focus();
+  return enlever;
+}
+
+// Champ de code à chiffres (sans réponse connue d'avance) : clavier maison, valider(code) renvoie vrai si accepté.
+export function saisieCode({ longueur = 4, valider }) {
+  let saisie = '';
+  const cases = el('div', { class: 'cases', role: 'group', 'aria-live': 'polite' });
+  const message = el('p', { class: 'message-cadenas', 'aria-live': 'polite' });
+  const dessiner = () => {
+    cases.replaceChildren(...Array.from({ length: longueur }, (_, i) => el('span', { class: `case${saisie[i] ? ' pleine' : ''}` }, saisie[i] ? '•' : '')));
+    cases.setAttribute('aria-label', `${saisie.length} chiffres sur ${longueur}`);
+  };
+  const touches = '1234567890'.split('').map((c) => {
+    const b = el('button', { type: 'button', class: 'touche' }, c);
+    b.addEventListener('click', () => { if (saisie.length < longueur) { saisie += c; message.textContent = ''; dessiner(); } });
+    return b;
+  });
+  const retour = el('button', { type: 'button', class: 'touche effacer', 'aria-label': 'Effacer' }, '⌫');
+  retour.addEventListener('click', () => { saisie = saisie.slice(0, -1); dessiner(); });
+  const ok = el('button', { type: 'button', class: 'touche valider', 'aria-label': 'Valider' }, '✓');
+  ok.addEventListener('click', () => {
+    if (valider(saisie)) return;
+    message.className = 'message-cadenas faux';
+    message.replaceChildren(el('span', { class: 'signe', 'aria-hidden': 'true' }, '✗'), ' Code inconnu.');
+    saisie = ''; dessiner();
+  });
+  dessiner();
+  return el('div', { class: 'cadenas' }, cases, message, el('div', { class: 'clavier chiffres' }, ...touches, retour, ok));
+}

@@ -2,9 +2,9 @@
 // la flamme du jour. Samedi et dimanche peuvent en allumer une, mais ne cassent jamais la série. Un jour de semaine
 // manqué se rattrape jusqu'au jour de semaine suivant compris, en finissant deux chapitres différents le même jour.
 // Seule mémoire du site (cahier §2 et §10) : gardée sur l'appareil, jamais envoyée. Navigateur qui refuse : rien ne s'affiche.
-import { el, icone, parametre } from './outils.js?v=7a968cf9';
-import { fete } from './exercices.js?v=7a968cf9'; // pluie d'étoiles des paliers
-import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=7a968cf9'; // récompenses du héros (§7.12)
+import { el, icone, parametre } from './outils.js?v=7265656f';
+import { fete } from './exercices.js?v=7265656f'; // pluie d'étoiles des paliers
+import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=7265656f'; // récompenses du héros (§7.12)
 
 const CLE = 'flammes';
 const JOURS = ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'];

@@ -1,0 +1,183 @@
+/* Escape game de Noël : complète css/style.css du site (police, lecteur de sons). Tablette d'abord, portrait et paysage. */
+.escape {
+  --sapin: #14532d; --houx: #b91c1c; --creme: #fdf8ef; --or: #f5c542;
+  --acc: var(--sapin);
+  background: var(--creme);
+}
+.jeu-noel { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1rem 4.5rem; }
+.jeu-noel h1 { font-size: 2rem; margin: .4rem 0 .3rem; }
+.jeu-noel h1:focus { outline: none; }
+.jeu-noel h2 { font-size: 1.5rem; margin: 1.6rem 0 .5rem; }
+.jeu-noel p { margin: .4rem 0; }
+
+/* ---------- En-tête : nom du groupe et sapin des étoiles ---------- */
+.bandeau-noel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 -1rem 1rem; padding: .5rem 1rem; background: var(--sapin); color: #fff; }
+.groupe { display: flex; align-items: center; gap: .7rem; font-size: 1.5rem; font-weight: 700; }
+.image-groupe { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; background: #fff; border-radius: 50%; overflow: hidden; }
+.image-groupe .emoji { font-size: 2rem; }
+.progression svg { width: 4.5rem; height: 4.5rem; display: block; background: #fff; border-radius: 1rem; padding: .2rem; }
+
+/* ---------- Textes et boutons ---------- */
+.surtitre { color: var(--gris); font-weight: 700; }
+.consigne-noel { font-size: 1.5rem; font-weight: 700; }
+.note { padding: .7rem 1rem; background: #fff; border: 2px dashed var(--trait); border-radius: 1rem; }
+.bouton-principal {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 4rem; min-width: 12rem; margin: 1rem 0 .5rem; padding: .6rem 1.6rem;
+  font: inherit; font-size: 1.5rem; font-weight: 700; color: #fff; background: var(--houx);
+  border: 0; border-radius: 1.2rem; box-shadow: var(--ombre); cursor: pointer;
+}
+.bouton-principal:active { transform: scale(.97); }
+.bouton-principal.danger { background: #7f1d1d; }
+.grand-emoji { font-size: 5rem; text-align: center; margin: 2rem 0 0; }
+.accueil-vide { text-align: center; padding-top: 3rem; }
+.accueil-vide h1 { font-size: 2.25rem; }
+
+/* Images : le dessin de l'enseignant, sinon l'emoji provisoire. */
+.dessin-noel { width: 100%; height: 100%; object-fit: contain; display: block; }
+.emoji { display: grid; place-items: center; width: 100%; height: 100%; font-size: 3rem; line-height: 1; }
+
+/* ---------- Bulle du Père Noël et phrases avec son ---------- */
+.bulle-kerstman { display: flex; align-items: center; gap: .8rem; margin: .5rem 0; }
+.portrait { width: 5.5rem; height: 5.5rem; flex: none; }
+.portrait .emoji { font-size: 4rem; }
+.bulle-noel, .phrase-noel { display: flex; align-items: center; gap: .8rem; }
+.bulle-noel { position: relative; flex: 1; min-width: 0; overflow-wrap: anywhere; padding: .7rem 1rem; background: #fff; border: 3px solid var(--encre); border-radius: 1.2rem; font-size: 1.5rem; font-weight: 700; }
+.bulle-noel::before { content: ""; position: absolute; left: -.85rem; top: 50%; width: 1.2rem; height: 1.2rem; background: #fff; border-left: 3px solid var(--encre); border-bottom: 3px solid var(--encre); transform: translateY(-50%) rotate(45deg); }
+.phrase-noel { padding: .3rem 0; }
+.son { flex: none; }
+.son .lecteur-audio { width: auto; }
+
+/* ---------- Rôles ---------- */
+.roles { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .7rem; }
+.roles li { display: flex; align-items: center; gap: .8rem; padding: .7rem 1rem; background: #fff; border: 2px solid var(--trait); border-radius: 1rem; }
+.icone-role { font-size: 2.5rem; }
+.roles strong, .roles .fr { display: block; }
+.roles .fr { color: var(--gris); }
+
+/* ---------- Enveloppe, étoile, lettre ---------- */
+.enveloppe { position: relative; width: 10rem; margin: 1rem auto 0; font-size: 8rem; line-height: 1; text-align: center; }
+.enveloppe strong { position: absolute; right: -.5rem; bottom: -.3rem; width: 3.5rem; height: 3.5rem; display: grid; place-items: center; font-size: 2rem; color: #fff; background: var(--houx); border-radius: 50%; }
+.phase-enveloppe, .phase-ster, .phase-rollen, .phase-bravo { text-align: center; }
+.phase-ster .phrase-noel { justify-content: center; font-size: 1.5rem; font-weight: 700; }
+.roles li { text-align: left; }
+.grande-etoile svg { width: min(16rem, 50vw); height: auto; display: block; margin: .5rem auto 0; }
+.brief { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1rem 0; font-size: 1.75rem; font-weight: 700; }
+.chiffre-brief { width: 5rem; height: 5rem; display: grid; place-items: center; font-size: 3rem; background: #fff; border: 4px solid var(--encre); border-radius: 1rem; }
+
+/* ---------- Cadenas et clavier maison ---------- */
+.cadenas { margin: .8rem 0; }
+.cases { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap; }
+.case { width: 3.75rem; height: 4.25rem; display: grid; place-items: center; font-size: 2.25rem; font-weight: 700; background: #fff; border: 3px solid var(--encre); border-radius: .8rem; }
+.cases.longues .case { width: 3.25rem; }
+.case.curseur { border-color: var(--houx); box-shadow: 0 0 0 3px color-mix(in srgb, var(--houx) 30%, transparent); }
+.message-cadenas { min-height: 2.2rem; text-align: center; font-size: 1.375rem; font-weight: 700; }
+.message-cadenas .signe { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; color: #fff; }
+.message-cadenas.juste { color: #14532d; }
+.message-cadenas.juste .signe { background: #15803d; }
+.message-cadenas.faux { color: #991b1b; }
+.message-cadenas.faux .signe { background: #b91c1c; }
+.message-cadenas .son { display: inline-block; vertical-align: middle; }
+.clavier { display: grid; gap: .4rem; margin: .4rem auto 0; }
+.clavier.lettres { grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 38rem; gap: .35rem; }
+.clavier.chiffres { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 24rem; }
+.touche { min-height: 3.75rem; font: inherit; font-size: 1.6rem; font-weight: 700; color: var(--encre); background: #fff; border: 2px solid var(--trait); border-radius: .8rem; box-shadow: var(--ombre); cursor: pointer; }
+.touche:active { background: var(--doux); }
+.touche:disabled { opacity: .5; }
+.touche.effacer { background: var(--doux); }
+.touche.valider { background: #15803d; color: #fff; border-color: #15803d; }
+.clavier.lettres .valider { grid-column: span 2; }
+/* Le jeu vise la tablette ; sur un téléphone, le clavier rétrécit au lieu de déborder. */
+@media (max-width: 560px) {
+  .clavier.lettres { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mot-elfe { flex-wrap: wrap; }
+  .portrait { width: 3.5rem; height: 3.5rem; }
+}
+.clavier.chiffres .valider, .clavier.chiffres .effacer { grid-column: span 1; }
+
+/* ---------- Indices et bouton 🔑 ---------- */
+.hulp { margin: 1rem 0; text-align: center; }
+.bouton-hulp, .bouton-indice { min-height: 3.75rem; padding: .4rem 1.2rem; font: inherit; font-weight: 700; color: var(--encre); background: #fff7d6; border: 2px solid var(--or); border-radius: 1rem; cursor: pointer; }
+.bouton-indice { display: block; margin: .5rem auto; }
+.indices { text-align: left; max-width: 36rem; margin: .5rem auto 0; }
+.indice { padding: .5rem .9rem; margin: .4rem 0; background: #fff; border-left: 6px solid var(--or); border-radius: .6rem; }
+.bouton-cle { position: fixed; right: .6rem; bottom: .6rem; width: 3.5rem; height: 3.5rem; font-size: 1.4rem; background: rgba(255, 255, 255, .7); border: 1px solid var(--trait); border-radius: 50%; opacity: .55; cursor: pointer; }
+.voile { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; background: rgba(19, 32, 59, .55); }
+.fenetre { position: relative; width: min(26rem, 100%); padding: 1rem 1.2rem 1.4rem; background: var(--creme); border-radius: 1.2rem; box-shadow: var(--ombre-haute); }
+.fenetre h2 { margin: 0 3.5rem .6rem 0; font-size: 1.4rem; }
+.fermer { position: absolute; top: .5rem; right: .5rem; width: 3.5rem; height: 3.5rem; font-size: 1.5rem; background: #fff; border: 2px solid var(--trait); border-radius: 50%; cursor: pointer; }
+
+/* ---------- Mise en page à deux colonnes en paysage ---------- */
+.deux-colonnes { display: grid; gap: 1rem; }
+.deux-colonnes > * { min-width: 0; }
+@media (orientation: landscape) and (min-width: 900px) {
+  .deux-colonnes { grid-template-columns: 1fr minmax(31rem, 1fr); align-items: start; } /* 31rem : 8 touches de 56 px au moins */
+}
+.ligne-consigne { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.compteur-noel { padding: .3rem .9rem; font-size: 1.5rem; font-weight: 700; background: #fff; border: 2px solid var(--encre); border-radius: 2rem; }
+
+/* ---------- Énigme 1 : l'atelier ---------- */
+.atelier { position: relative; width: 100%; max-width: 56rem; margin: .5rem auto; aspect-ratio: 4 / 3; max-height: 68vh; border: 3px solid var(--encre); border-radius: 1.2rem; overflow: hidden; background: #f3e3c3; }
+.atelier.petit { max-height: 30vh; width: auto; }
+.nom-objet:empty { display: none; }
+.atelier > .dessin-noel, .fond-atelier { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fond-atelier { background: linear-gradient(#e9d3a7 0 62%, #b98a52 62%); }
+.objet { position: absolute; width: 17%; aspect-ratio: 1; min-width: 3.75rem; transform: translate(-50%, -50%); padding: 0; background: rgba(255, 255, 255, .35); border: 0; border-radius: 1rem; cursor: pointer; transition: transform .2s var(--ease); }
+.atelier.petit .objet { min-width: 3.5rem; }
+.objet .emoji { font-size: clamp(2.2rem, 7.5vw, 5rem); }
+.objet.actif { transform: translate(-50%, -50%) scale(1.15); z-index: 2; background: rgba(255, 255, 255, .8); }
+.objet .coche { position: absolute; right: -.3rem; top: -.3rem; width: 2rem; height: 2rem; display: none; place-items: center; font-size: 1.25rem; font-weight: 700; color: #fff; background: #15803d; border: 2px solid #fff; border-radius: 50%; }
+.objet.vu .coche { display: grid; }
+.nom-objet { display: flex; align-items: center; justify-content: center; gap: .8rem; min-height: 4.5rem; font-size: 2rem; }
+
+/* ---------- Énigme 2 : le code de l'elfe ---------- */
+.mot-elfe { display: flex; align-items: center; gap: .8rem; padding: .6rem; background: #ecfdf3; border: 2px solid #86efac; border-radius: 1.2rem; }
+.tete-elfe { width: 4.5rem; height: 4.5rem; flex: none; }
+.mot-elfe .bulle-noel { font-size: 1.3rem; }
+.exemple-noel { display: flex; align-items: center; gap: .5rem; font-size: 1.5rem; font-weight: 700; }
+.exemple-noel .mini { width: 3rem; height: 3rem; display: inline-block; }
+.exemple-noel .mini .emoji { font-size: 2.2rem; }
+.exemple-noel mark { padding: 0 .5rem; background: var(--or); border-radius: .4rem; color: var(--encre); }
+.rangee-images { margin: .8rem 0; text-align: center; }
+.fleche-noel svg { display: block; width: min(24rem, 80%); height: auto; margin: 0 auto .4rem; }
+.images { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+.carte-image { width: clamp(4.5rem, 14vw, 7.5rem); aspect-ratio: 1; display: grid; place-items: center; background: #fff; border: 3px solid var(--encre); border-radius: 1rem; overflow: hidden; }
+.carte-image .emoji { font-size: clamp(2.6rem, 8vw, 4.5rem); }
+.carte-image.grande { width: 9rem; margin: 0 auto; }
+.mot-trouve { text-align: center; }
+.mot-grand { font-size: 2.5rem; font-weight: 700; }
+.mot-trouve .son { display: inline-block; }
+
+/* ---------- Énigme 3 : qui reçoit quel cadeau ? ---------- */
+.aanwijzingen { margin: .5rem 0; padding-left: 1.8rem; font-weight: 700; }
+.aanwijzingen li { margin: .1rem 0; }
+.aanwijzingen .phrase-noel { padding: 0; }
+.aanwijzingen .lire { width: 3.5rem; height: 3.5rem; }
+.ligne-enfant { margin-bottom: .35rem; }
+.aide-geen { display: inline-block; padding: .3rem .9rem; font-size: 1.5rem; font-weight: 700; background: #fff; border: 2px solid var(--encre); border-radius: .8rem; }
+.ligne-enfant { display: flex; align-items: center; gap: .6rem; padding: .4rem; margin-bottom: .5rem; background: #fff; border: 2px solid var(--trait); border-radius: 1rem; }
+.enfant { width: 5rem; flex: none; text-align: center; line-height: 1.1; }
+.enfant svg, .enfant .dessin-noel { width: 3.6rem; height: 3.6rem; display: block; margin: 0 auto; }
+.cadeaux { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; flex: 1; }
+.cadeau { height: 4.25rem; padding: .2rem; background: var(--fond); border: 3px solid var(--trait); border-radius: .9rem; cursor: pointer; position: relative; }
+.cadeau .emoji { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.cadeau[aria-pressed="true"] { background: #fff7d6; border-color: var(--encre); border-width: 4px; }
+.cadeau[aria-pressed="true"]::after { content: "✓"; position: absolute; right: -.4rem; top: -.4rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; font-size: 1rem; font-weight: 700; color: #fff; background: #15803d; border-radius: 50%; }
+.enigme3 .bouton-principal { width: 100%; }
+
+/* ---------- Page enseignant ---------- */
+.maitre { padding-top: 1rem; }
+.solutions { width: 100%; border-collapse: collapse; background: #fff; font-size: 1.25rem; }
+.solutions th, .solutions td { padding: .5rem .6rem; border: 1px solid var(--trait); text-align: left; vertical-align: middle; }
+.etoile-tableau { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
+.etoile-tableau svg { width: 1.8rem; height: 1.8rem; }
+.code { font-size: 1.6rem; letter-spacing: .15em; }
+.mode-emploi li { margin: .3rem 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene { animation: arrive-noel .3s var(--ease) both; }
+  @keyframes arrive-noel { from { opacity: 0; transform: translateY(8px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .objet, .touche, .bouton-principal { transition: none; }
+}
