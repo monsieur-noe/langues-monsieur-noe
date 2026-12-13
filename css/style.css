@@ -88,6 +88,10 @@ html[data-saison="automne"] { --fond: #f9f1e8; }
 .frise { position: absolute; left: 0; bottom: 3px; width: 100%; height: 18px; pointer-events: none; }
 .pluie-saison { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 50; }
 .goutte { position: absolute; top: 0; left: 0; width: 28px; height: 28px; }
+/* Neige continue (js/neige.js) : derrière le contenu, jamais sous le doigt. */
+.neige { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.neige svg { position: absolute; top: 0; fill: none; stroke: #93c5fd; stroke-width: 2.2; stroke-linecap: round; opacity: .8; animation: neige-tombe linear infinite; }
+@keyframes neige-tombe { from { transform: translate(0, -40px) rotate(0); } to { transform: translate(var(--dx), 105vh) rotate(200deg); } }
 .fete-message { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.1rem; padding: .6rem 1rem; border: 2px solid var(--trait); border-radius: 1rem; background: var(--surface); font-size: 1.375rem; font-weight: 700; }
 .fete-dessin { width: 2.25rem; height: 2.25rem; flex: none; }
 .fete-message [lang] { display: block; }

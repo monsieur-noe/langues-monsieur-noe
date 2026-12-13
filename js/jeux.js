@@ -1,33 +1,33 @@
 // Rubrique « Je joue » (cahier 7.9) : des jeux qui se fabriquent seuls à partir du contenu du chapitre.
 // Un jeu sans assez de contenu n'apparaît pas, sans message à l'enfant. Rien n'est enregistré.
 // Adresse : chapitre.html?…&rubrique=joue (menu), puis &jeu=<id> (un jeu).
-import { el, icone } from './outils.js?v=fc1ef3a3';
-import { cheminSon } from './donnees.js?v=fc1ef3a3';
-import { chercherFichiers, cheminDessin } from './cartes.js?v=fc1ef3a3';
-import { chargerAvatar } from './avatar.js?v=fc1ef3a3';
-import { amorcer } from './musique.js?v=fc1ef3a3';
-import juist from './jeu-juist.js?v=fc1ef3a3';
-import loto from './jeu-loto.js?v=fc1ef3a3';
-import memory from './jeu-memory.js?v=fc1ef3a3';
-import oie, { oieDifficile, oieExpert } from './jeu-oie.js?v=fc1ef3a3';
-import phrases from './jeu-phrases.js?v=fc1ef3a3';
-import boss, { bossDifficile, bossExpert, bossExpertPlus } from './jeu-boss.js?v=fc1ef3a3';
-import qui from './jeu-qui.js?v=fc1ef3a3';
-import phraseImages from './jeu-phrase-images.js?v=fc1ef3a3';
-import motEnPieces from './jeu-mot-en-pieces.js?v=fc1ef3a3';
-import ballons, { ballonsDifficile } from './jeu-ballons.js?v=fc1ef3a3';
-import jumeaux, { jumeauxDifficile } from './jeu-jumeaux.js?v=fc1ef3a3';
-import motsCaches from './jeu-mots-caches.js?v=fc1ef3a3';
-import sentier from './jeu-sentier.js?v=fc1ef3a3';
-import panier from './jeu-panier.js?v=fc1ef3a3';
-import boites from './jeu-boites.js?v=fc1ef3a3';
-import devinette from './jeu-devinette.js?v=fc1ef3a3';
-import cadenas from './jeu-cadenas.js?v=fc1ef3a3';
-import robot, { robotDifficile } from './jeu-robot.js?v=fc1ef3a3';
-import dessinDisparu from './jeu-dessin-disparu.js?v=fc1ef3a3';
-import terriers from './jeu-terriers.js?v=fc1ef3a3';
-import paires from './jeu-paires.js?v=fc1ef3a3';
-import bossDuo from './jeu-duo.js?v=fc1ef3a3';
+import { el, icone } from './outils.js?v=2efd3158';
+import { cheminSon } from './donnees.js?v=2efd3158';
+import { chercherFichiers, cheminDessin } from './cartes.js?v=2efd3158';
+import { chargerAvatar } from './avatar.js?v=2efd3158';
+import { amorcer } from './musique.js?v=2efd3158';
+import juist from './jeu-juist.js?v=2efd3158';
+import loto from './jeu-loto.js?v=2efd3158';
+import memory from './jeu-memory.js?v=2efd3158';
+import oie, { oieDifficile, oieExpert } from './jeu-oie.js?v=2efd3158';
+import phrases from './jeu-phrases.js?v=2efd3158';
+import boss, { bossDifficile, bossExpert, bossExpertPlus } from './jeu-boss.js?v=2efd3158';
+import qui from './jeu-qui.js?v=2efd3158';
+import phraseImages from './jeu-phrase-images.js?v=2efd3158';
+import motEnPieces from './jeu-mot-en-pieces.js?v=2efd3158';
+import ballons, { ballonsDifficile } from './jeu-ballons.js?v=2efd3158';
+import jumeaux, { jumeauxDifficile } from './jeu-jumeaux.js?v=2efd3158';
+import motsCaches from './jeu-mots-caches.js?v=2efd3158';
+import sentier from './jeu-sentier.js?v=2efd3158';
+import panier from './jeu-panier.js?v=2efd3158';
+import boites from './jeu-boites.js?v=2efd3158';
+import devinette from './jeu-devinette.js?v=2efd3158';
+import cadenas from './jeu-cadenas.js?v=2efd3158';
+import robot, { robotDifficile } from './jeu-robot.js?v=2efd3158';
+import dessinDisparu from './jeu-dessin-disparu.js?v=2efd3158';
+import terriers from './jeu-terriers.js?v=2efd3158';
+import paires from './jeu-paires.js?v=2efd3158';
+import bossDuo from './jeu-duo.js?v=2efd3158';
 
 // Chaque jeu : { id (dans l'adresse), nom, lang (si le nom est en néerlandais), anglais (son nom dans les chapitres d'anglais, si besoin), icone, possible(contenu), lancer(zone, contenu) },
 // et `pleinEcran` pour l'ouvrir sans changer de page (combat : garde le toucher qui permet la musique sur iPhone).

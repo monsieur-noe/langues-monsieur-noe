@@ -1,9 +1,10 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe). La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=fc1ef3a3';
-import { DONNEES as D } from './donnees.js?v=fc1ef3a3';
-import { svg, lire, ecrire, effacer, codeFinal, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=fc1ef3a3';
-import { enfant, renne, sapinBoules, coffre } from './dessins.js?v=fc1ef3a3';
+import { el } from '../js/outils.js?v=2efd3158';
+import { neige } from '../js/neige.js?v=2efd3158';
+import { DONNEES as D } from './donnees.js?v=2efd3158';
+import { svg, lire, ecrire, effacer, codeFinal, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=2efd3158';
+import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=2efd3158';
 
 const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
 const main = document.querySelector('main');
@@ -107,7 +108,10 @@ function afficher() {
   else if (phase === 'fin') contenu = ecranVictoire();
   else if (phase === 'diplome') contenu = ecranDiplome();
   else contenu = JEUX[cle()]();
-  ecran(entete(), el('div', { class: `scene ${cle()} phase-${phase}` }, ...[].concat(contenu)), boutonCle());
+  // Lettre, victoire et diplôme : guirlande, neige qui tombe et sol enneigé (décor seulement, demandé le 2026-12-13).
+  const fete = cle() === 'accueil' || phase === 'fin' || phase === 'diplome';
+  ecran(entete(), fete ? guirlande() : '', el('div', { class: `scene ${cle()} phase-${phase}` }, ...[].concat(contenu)), fete ? solNeige() : '', boutonCle());
+  neige(fete);
 }
 
 // ---------- Écrans communs ----------
@@ -147,9 +151,9 @@ function ecranSter() {
 function accueil() {
   const a = D.accueil;
   const aide = hulp(a.indices);
-  return el('div', { class: 'deux-colonnes' },
-    el('div', {}, bulle(a.hallo, 'bonjour'), bulle(a.vraag, 'reflechit')),
-    el('div', {}, cadenas({ antwoord: a.antwoord, chiffres: true, ok: () => setTimeout(gagne, 900), aide: aide.suivant, label: 'Nombre de rennes' }), aide));
+  return [titre('De uitdaging van de Kerstman'), el('div', { class: 'deux-colonnes' },
+    el('div', { class: 'bulles-lettre' }, bulle(a.hallo, 'bonjour'), bulle(a.vraag, 'reflechit')),
+    el('div', { class: 'cadre-noel' }, cadenas({ antwoord: a.antwoord, chiffres: true, ok: () => setTimeout(gagne, 900), aide: aide.suivant, label: 'Nombre de rennes' }), aide))];
 }
 function ecranBravoBrief() {
   const a = D.accueil;

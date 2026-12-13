@@ -27,6 +27,24 @@
 .emoji-noel { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 26pt; line-height: 1; }
 .case-noel { display: inline-block; width: 16mm; height: 16mm; border: 1mm solid #000; border-radius: 2mm; background: #fff; }
 
+/* Feuilles des élèves (décor ajouté le 2026-12-13) : hauteur fixe d'une page, cadre double, houx dans les coins,
+   titre entre deux flocons, et petits dessins à colorier dans la place qui reste en bas (cachés s'il en reste trop peu).
+   Même place utile à l'écran et à l'impression : 184 × 271 mm. --bord : la marge de la page, déjà faite par l'imprimante. */
+.fete-noel { --bord: 6mm; position: relative; display: flex; flex-direction: column; height: 297mm; padding: calc(var(--bord) + 7mm); }
+.fete-noel > * { flex: none; }
+.fete-noel::before { content: ""; position: absolute; inset: calc(var(--bord) + 2.5mm); border: 1.4mm double #000; border-radius: 4mm; pointer-events: none; }
+.coin-noel { position: absolute; width: 14mm; height: 14mm; }
+.coin-noel.hg { top: var(--bord); left: var(--bord); }
+.coin-noel.hd { top: var(--bord); right: var(--bord); transform: scaleX(-1); }
+.coin-noel.bg { bottom: var(--bord); left: var(--bord); transform: scaleY(-1); }
+.coin-noel.bd { bottom: var(--bord); right: var(--bord); transform: scale(-1); }
+.fete-noel h1 { display: flex; align-items: center; justify-content: center; gap: 4mm; }
+.flocon-titre-noel { width: 8mm; height: 8mm; flex: none; }
+.fete-noel .opdracht-noel { align-self: flex-start; margin-left: 7mm; } /* à côté du houx du coin */
+.bas-noel { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: flex-end; justify-content: center; }
+.bas-noel svg { width: 100%; height: 100%; max-height: 42mm; }
+@container (max-height: 20mm) { .bas-noel svg { display: none; } }
+
 /* 1. Cartes QR : 2 × 4 par feuille. Chaque carte a ses pointillés (rien ne déborde sur la feuille d'avant). */
 .grille-qr-noel { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 64mm; }
 .carte-qr-noel {
@@ -92,11 +110,15 @@
 .kaart-noel td .petit-noel { display: block; font-weight: 700; }
 .kaart-noel td > :first-child:not(:only-child) { width: 16mm; height: 16mm; }
 
-/* 8. Dossiers des groupes : couverture et onglet « Opdracht N » en haut des feuilles */
-.couverture-noel { text-align: center; padding-top: 15mm; }
-.couverture-noel h1 { font-size: 40pt; margin: 4mm 0 2mm; }
-.image-couverture-noel { width: 70mm; height: 70mm; margin: 8mm auto 0; }
-.image-couverture-noel .emoji-noel { font-size: 150pt; }
+/* 8. Dossiers des groupes : en-tête de couverture sur la sterrenkaart (image, nom, code QR) et onglet « Opdracht N » en haut des feuilles */
+.tete-dossier-noel { display: flex; align-items: center; gap: 5mm; margin: 0 6mm 2mm; padding-bottom: 2mm; border-bottom: .5mm dashed #000; }
+.tete-dossier-noel > div:nth-child(2) { flex: 1; font-size: 16pt; line-height: 1.15; }
+.image-tete-noel { width: 26mm; height: 26mm; }
+.image-tete-noel .emoji-noel { font-size: 60pt; }
+.nom-groupe-noel { font-size: 30pt; font-weight: 700; }
+.qr-tete-noel { width: 40mm; text-align: center; }
+.qr-tete-noel .qr-noel { display: block; width: 30mm; height: 30mm; margin: 0 auto 1mm; }
+.qr-tete-noel .petit-noel { font-size: 9pt; }
 .inhoud-noel { display: inline-block; text-align: left; font-size: 18pt; line-height: 1.7; }
 .opdracht-noel { display: inline-block; margin: 0 0 3mm; padding: 1.5mm 5mm; border: .8mm solid #000; border-radius: 3mm; font-size: 20pt; font-weight: 700; }
 
@@ -115,7 +137,9 @@
 .liste-noel p { margin-top: 1rem; }
 
 @media print {
-  @page { size: A4 portrait; margin: 10mm; }
+  @page { size: A4 portrait; margin: 6mm; }
+  .feuille-noel.fete-noel { --bord: 0mm; height: 285mm; padding: 7mm; }
+  .feuille-noel:not(.fete-noel) { padding: 4mm; } /* cartes QR et solutions : 10 mm du bord, comme avant */
   .imprimer-noel { background: #fff; }
   .pages-noel { padding: 0; }
   .barre-noel, .erreurs { display: none; }

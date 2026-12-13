@@ -3,9 +3,10 @@
 // Pendant une fête de contenu/fetes.txt : frise de la fête et, autour du jour même, un message dans la langue du site.
 // À l'arrivée sur le site (accueil, écran 1) : une seule pluie de motifs, environ 4 s, coupée si l'appareil demande moins d'animations.
 // Aperçu pour l'enseignant (page de contrôle) : ?fete=noel ou ?saison=hiver dans l'adresse.
-import { chargerTexte, lireFetes } from './donnees.js?v=fc1ef3a3';
-import { parametre } from './outils.js?v=fc1ef3a3';
-import { porterFete } from './heros.js?v=fc1ef3a3';
+import { chargerTexte, lireFetes } from './donnees.js?v=2efd3158';
+import { parametre } from './outils.js?v=2efd3158';
+import { porterFete } from './heros.js?v=2efd3158';
+import { neige } from './neige.js?v=2efd3158';
 
 export const SAISONS = ['hiver', 'printemps', 'ete', 'automne'];
 export const saisonDe = (mois) => SAISONS[Math.floor(((mois + 1) % 12) / 3)]; // déc.-fév. hiver, mars-mai printemps…
@@ -174,12 +175,15 @@ export async function objetDeFete(monstre) {
 
 // Habille la page : à appeler une fois. `langue` : celle du site (vide à l'accueil avant le choix). `arrivee` : jouer la pluie.
 // `annonce` : le message de fête (accueil seulement : sur la page de chapitre, il ferait descendre les cartes et le combat sous l'écran du téléphone).
-export async function habiller({ langue = '', arrivee = false, annonce = true } = {}) {
+export async function habiller({ langue = '', arrivee = false, annonce = true, neigeux = false } = {}) {
   document.documentElement.dataset.saison = apercu().saison; // tout de suite, avant de lire le fichier des fêtes
   const jour = await leJour();
   const theme = THEMES[jour.fete || jour.saison];
   const entete = document.querySelector('.marque');
   if (entete) entete.append(frise(theme.frise));
   if (annonce && jour.message && theme.message) document.querySelector('.corps')?.prepend(message(theme, jour.fete, langue));
-  if (arrivee) pluie(theme);
+  // Accueil en décembre : neige continue au lieu de la pluie (demandé le 2026-12-13) ; l'aperçu ?fete=noel la montre aussi.
+  const decembre = parametre('fete') ? jour.fete === 'noel' : !parametre('saison') && new Date().getMonth() === 11;
+  if (neigeux && decembre) neige(true);
+  else if (arrivee) pluie(theme);
 }

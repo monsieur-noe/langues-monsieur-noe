@@ -3,12 +3,12 @@
 // Mots reconnus : ceux du chapitre qui ont un indice visuel (dessin, couleur, chiffre), plus les couleurs et les chiffres
 // des autres chapitres de la même langue et de la même année (jamais leurs dessins : « groot » d'Het uiterlijk
 // n'est pas le « groot » d'une trousse). Formes accordées ou pluriels : contenu/<langue>/alias.txt.
-import { el, icone, muet, parametre } from './outils.js?v=fc1ef3a3';
-import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=fc1ef3a3';
-import { creerLecteur, arreter } from './audio.js?v=fc1ef3a3';
-import { visuel, indice } from './cartes.js?v=fc1ef3a3';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=fc1ef3a3';
-import { avatar } from './avatar.js?v=fc1ef3a3';
+import { el, icone, muet, parametre } from './outils.js?v=2efd3158';
+import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=2efd3158';
+import { creerLecteur, arreter } from './audio.js?v=2efd3158';
+import { visuel, indice } from './cartes.js?v=2efd3158';
+import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=2efd3158';
+import { avatar } from './avatar.js?v=2efd3158';
 
 const PAR_PARTIE = 5;
 const MIN_PHRASES = 3;
@@ -116,7 +116,7 @@ let styleCharge = false;
 function chargerStyle() {
   if (styleCharge) return;
   styleCharge = true;
-  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-phrase-images.css?v=fc1ef3a3' }));
+  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-phrase-images.css?v=2efd3158' }));
 }
 
 // L'image touchée glisse de la grille jusqu'à sa case (0,4 s), puis la case rebondit. Le jeu reste jouable pendant le vol.

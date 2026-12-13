@@ -1,5 +1,5 @@
 // Dessins de Claude pour l'escape game (traits nets, couleurs franches). Provisoires pour les enfants (en attendant Gemini).
-import { svg } from './commun.js?v=fc1ef3a3';
+import { svg } from './commun.js?v=2efd3158';
 
 const TRAIT = '#13203b', PEAU = '#f2c29b';
 
@@ -55,6 +55,35 @@ export function sapinBoules() {
     + boule(104, 70, V) + boule(140, 186, V) + boule(78, 136, B)
     + `<rect x="126" y="206" width="46" height="36" fill="${R}" stroke="${TRAIT}" stroke-width="5"/><path d="M149 206v36M126 222h46" stroke="#facc15" stroke-width="6"/><path d="M149 206q-14-14-18-2q8 4 18 2q14-14 18-2q-8 4-18 2" fill="#facc15" stroke="${TRAIT}" stroke-width="3"/>`,
     'Sapin de Noël décoré, avec une étoile en haut et un cadeau au pied');
+}
+
+// ---------- Décor (lettre, victoire, diplôme) : guirlande sous le bandeau et sol enneigé en bas de l'écran ----------
+// Guirlande de 1000 de large, étirée en largeur (preserveAspectRatio none) : boules et étoiles le long d'une corde en festons.
+export function guirlande() {
+  const couleurs = ['#dc2626', '#facc15', '#2563eb', '#16a34a', '#f97316', '#a855f7'];
+  let objets = '';
+  for (let i = 0; i < 10; i++) {
+    const x = 50 + i * 100, y = 34; // bas de chaque feston
+    objets += i % 3 === 1
+      ? `<g class="breloque-noel"><path d="M${x} ${y - 10}l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#facc15" stroke="${TRAIT}" stroke-width="2.5" stroke-linejoin="round"/></g>`
+      : `<g class="breloque-noel"><rect x="${x - 4}" y="${y - 6}" width="8" height="5" fill="#9ca3af" stroke="${TRAIT}" stroke-width="2"/><circle cx="${x}" cy="${y + 8}" r="11" fill="${couleurs[i % 6]}" stroke="${TRAIT}" stroke-width="2.5"/><circle cx="${x - 4}" cy="${y + 4}" r="3" fill="#fff" opacity=".7"/></g>`;
+  }
+  const corde = Array.from({ length: 10 }, (_, i) => `Q${50 + i * 100} 44 ${100 + i * 100} 4`).join(' ');
+  const s = svg('0 0 1000 60', `<path d="M0 4 ${corde}" fill="none" stroke="#166534" stroke-width="6" stroke-linecap="round"/>${objets}`);
+  s.setAttribute('preserveAspectRatio', 'xMidYMin meet');
+  s.classList.add('guirlande-noel');
+  return s;
+}
+// Collines de neige et petit traîneau vide (sans rennes : la lettre demande justement de les compter).
+export function solNeige() {
+  const s = svg('0 0 1000 120',
+    '<path d="M0 70Q150 20 320 60T640 50T1000 55V120H0z" fill="#e0ecfa" stroke="#bcd3ee" stroke-width="3"/>'
+    + '<path d="M0 95Q200 60 420 90T820 80T1000 88V120H0z" fill="#fff" stroke="#d6e4f5" stroke-width="3"/>'
+    + `<g transform="translate(70 40)"><path d="M0 30h70q14 0 18-16l8-4" fill="none" stroke="${TRAIT}" stroke-width="4" stroke-linecap="round"/><path d="M8 26V6h46q10 0 10 10v10z" fill="#dc2626" stroke="${TRAIT}" stroke-width="4" stroke-linejoin="round"/><path d="M14 12h36" stroke="#facc15" stroke-width="4"/><rect x="18" y="-6" width="18" height="14" fill="#16a34a" stroke="${TRAIT}" stroke-width="3"/><path d="M27 -6v14" stroke="#facc15" stroke-width="3"/></g>`
+    + `<g transform="translate(860 18)"><path d="M30 0 52 34H40L58 60H2L20 34H8z" fill="#166534" stroke="${TRAIT}" stroke-width="4" stroke-linejoin="round"/><rect x="25" y="60" width="10" height="10" fill="#92400e"/></g>`);
+  s.setAttribute('preserveAspectRatio', 'xMidYMax slice');
+  s.classList.add('sol-neige-noel');
+  return s;
 }
 
 // ---------- Finale : le coffre (fermé, ou ouvert avec le couvercle qui se lève doucement) ----------

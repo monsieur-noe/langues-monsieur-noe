@@ -63,6 +63,16 @@
 .brief { display: flex; align-items: center; justify-content: center; gap: 1rem; margin: 1rem 0; font-size: 1.75rem; font-weight: 700; }
 .chiffre-brief { width: 5rem; height: 5rem; display: grid; place-items: center; font-size: 3rem; background: #fff; border: 4px solid var(--encre); border-radius: 1rem; }
 
+/* ---------- Décor de fête : lettre, victoire, diplôme (guirlande, sol enneigé, cadre sucre d'orge) ---------- */
+.guirlande-noel { display: block; width: calc(100% + 2rem); height: auto; max-height: 4.5rem; margin: -1rem -1rem 0; }
+.sol-neige-noel { position: fixed; left: 0; bottom: 0; z-index: -1; width: 100%; height: 6.5rem; pointer-events: none; }
+.accueil h1 { text-align: center; color: var(--houx); font-size: 2.25rem; }
+.cadre-noel { padding: .55rem; border-radius: 1.6rem; background: repeating-linear-gradient(-45deg, var(--houx) 0 .9rem, #fff .9rem 1.8rem); box-shadow: var(--ombre); }
+.cadre-noel > * { background: #fff; }
+.cadre-noel > * + * { margin-top: -1px; }
+.cadre-noel > .cadenas { margin: 0; padding: .8rem .6rem .4rem; border-radius: 1.15rem 1.15rem 0 0; }
+.cadre-noel > .hulp { margin: 0; padding: .2rem .6rem .9rem; border-radius: 0 0 1.15rem 1.15rem; }
+
 /* ---------- Cadenas et clavier maison ---------- */
 .cadenas { margin: .8rem 0; }
 .cases { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap; }
@@ -257,6 +267,14 @@
   .etoiles-fin-noel svg:nth-child(5) { animation-delay: .6s; }
   .etoiles-fin-noel svg:nth-child(6) { animation-delay: .75s; }
   .diplome-noel { animation: diplome-noel .5s var(--ease) both; }
+  /* Lettre : les boules de la guirlande se balancent une fois ; les bulles du Père Noël arrivent l'une après l'autre (ordre de lecture). */
+  .breloque-noel { transform-box: fill-box; transform-origin: 50% 0; animation: balance-noel 1s ease-out both; }
+  .breloque-noel:nth-child(even) { animation-delay: .15s; }
+  @keyframes balance-noel { 0% { transform: rotate(14deg); } 35% { transform: rotate(-9deg); } 65% { transform: rotate(4deg); } 100% { transform: none; } }
+  .bulles-lettre .bulle-kerstman { animation: arrive-noel .4s var(--ease) both; }
+  .bulles-lettre .bulle-kerstman + .bulle-kerstman { animation-delay: .6s; }
+  /* Bravo : le chiffre 4 se pose dans la case « brief ». */
+  .chiffre-brief { animation: pousse-noel .45s var(--ease) .2s both; }
   @keyframes diplome-noel { from { opacity: 0; transform: scale(.94); } }
 }
 @media (prefers-reduced-motion: reduce) {
