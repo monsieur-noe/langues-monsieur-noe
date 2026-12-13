@@ -1,6 +1,6 @@
 // Briques communes de l'escape game de Noël : sauvegarde, images, cadenas, indices, étoiles, sapin. Aucun son (décidé le 2026-12-11).
-import { el } from '../js/outils.js?v=21c718e5';
-import { DONNEES as D } from './donnees.js?v=21c718e5';
+import { el } from '../js/outils.js?v=085ac7ee';
+import { DONNEES as D } from './donnees.js?v=085ac7ee';
 
 // ---------- Sauvegarde sur la tablette (une seule clé, aucune donnée personnelle) ----------
 export const CLE = 'escapeNoel2026';

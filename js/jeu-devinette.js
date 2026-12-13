@@ -1,12 +1,12 @@
 // Jeu « Devinette à indices » (jeu 8 du document de l'enseignant, 2026-11-08) : une carte mystère cache un mot.
 // L'enfant demande des indices quand il veut, toujours dans le même ordre, et choisit le mot parmi 4 boutons.
 // Aucun compte des indices utilisés : ce n'est pas un score. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=21c718e5';
-import { cheminSon, chargerTexte, lireCatalogue, lireChapitre, cheminChapitre } from './donnees.js?v=21c718e5';
-import { creerLecteur, arreter } from './audio.js?v=21c718e5';
-import { visuel } from './cartes.js?v=21c718e5';
-import { melanger, tirer, bilanEntraine, compteur, bravo, fete, article, sansArticle } from './exercices.js?v=21c718e5';
-import { avatar } from './avatar.js?v=21c718e5';
+import { el, icone, muet } from './outils.js?v=085ac7ee';
+import { cheminSon, chargerTexte, lireCatalogue, lireChapitre, cheminChapitre } from './donnees.js?v=085ac7ee';
+import { creerLecteur, arreter } from './audio.js?v=085ac7ee';
+import { visuel } from './cartes.js?v=085ac7ee';
+import { melanger, tirer, bilanEntraine, compteur, bravo, fete, article, sansArticle } from './exercices.js?v=085ac7ee';
+import { avatar } from './avatar.js?v=085ac7ee';
 
 const NOMBRE = 6;
 const CHOIX = 4;
@@ -72,7 +72,7 @@ let styleCharge = false;
 function preparerPage() {
   if (styleCharge) return;
   styleCharge = true;
-  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-devinette.css?v=21c718e5' }));
+  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-devinette.css?v=085ac7ee' }));
 }
 
 // Pictogramme du menu et de la carte mystère : une carte avec un point d'interrogation (dessiné par Claude).

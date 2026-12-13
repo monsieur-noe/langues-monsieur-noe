@@ -3,7 +3,7 @@
 import { el } from '../../js/outils.js?v=7265656f';
 import { DONNEES as D } from '../donnees.js?v=7265656f';
 import { etoile, svg, codeFinal } from '../commun.js?v=7265656f';
-import { cheminQR } from './qr.js?v=21c718e5';
+import { cheminQR } from './qr.js?v=085ac7ee';
 
 const TRAIT = '#000';
 const erreurs = [];
@@ -93,10 +93,11 @@ function pageSterrenkaart(groupe, i) {
     el('ul', { class: 'roles-noel' }, ...D.rollen.lijst.map((r) => el('li', {}, el('span', { class: 'icone-noel', 'aria-hidden': 'true' }, r.icoon), el('strong', { lang: 'nl' }, r.nl), el('span', {}, r.fr)))))];
 }
 
-// ---------- 3. Het woordenboek : les 12 objets de l'atelier + celui qui manque, par ordre alphabétique ----------
+// ---------- 3. Het woordenboek : les 12 objets de l'atelier + celui qui manque + les mots du woordzoeker, par ordre alphabétique ----------
+// Les mots à étoile du woordzoeker (neus, gans…) sont mélangés aux autres (demandé le 2026-12-13) : seul KERSTSOK a 8 lettres, comme le cadenas de l'énigme 1.
 function pageWoordenboek() {
-  const ids = [...D.enigme1.objets.map((o) => o.id), D.enigme1.antwoord.toLowerCase()].sort((a, b) => nom(a).localeCompare(nom(b), 'nl'));
-  return [feuille(titre('Het woordenboek'), el('div', { class: 'mots-noel' }, ...ids.map((id) => {
+  const ids = [...new Set([...D.enigme1.objets.map((o) => o.id), D.enigme1.antwoord, ...D.enigme5.mots].map((x) => x.toLowerCase()))].sort((a, b) => nom(a).localeCompare(nom(b), 'nl'));
+  return [feuille(titre('Het woordenboek'), el('div', { class: 'mots-noel woordenboek-noel' }, ...ids.map((id) => {
     const [article, ...reste] = mot(id).nl.split(' ');
     return el('div', { class: 'mot-noel' }, dessin(id), el('p', { lang: 'nl' }, el('span', { class: 'article-noel' }, article), ' ', el('strong', {}, reste.join(' '))));
   })))];

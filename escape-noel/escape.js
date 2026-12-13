@@ -1,10 +1,10 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe). La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=21c718e5';
-import { neige } from '../js/neige.js?v=21c718e5';
-import { DONNEES as D } from './donnees.js?v=21c718e5';
-import { svg, lire, ecrire, effacer, codeFinal, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=21c718e5';
-import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=21c718e5';
+import { el } from '../js/outils.js?v=085ac7ee';
+import { neige } from '../js/neige.js?v=085ac7ee';
+import { DONNEES as D } from './donnees.js?v=085ac7ee';
+import { svg, lire, ecrire, effacer, codeFinal, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=085ac7ee';
+import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=085ac7ee';
 
 const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
 const main = document.querySelector('main');

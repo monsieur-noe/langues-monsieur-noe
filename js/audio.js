@@ -1,8 +1,8 @@
 // Le lecteur audio unique du site (cahier 9) : tous les sons passent par creerLecteur().
 // Bouton lecture/pause, barre de progression que l'on touche ou fait glisser, temps écoulé / durée.
 // Un seul son à la fois ; rien ne démarre seul (sur iPhone, un son ne part qu'après un toucher).
-import { el, icone } from './outils.js?v=21c718e5';
-import { baisser } from './musique.js?v=21c718e5';
+import { el, icone } from './outils.js?v=085ac7ee';
+import { baisser } from './musique.js?v=085ac7ee';
 
 let actif = null; // le son en cours, pour l'arrêter quand un autre démarre
 
