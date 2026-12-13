@@ -1,6 +1,6 @@
 // Briques communes de l'escape game de Noël : sauvegarde, images, cadenas, indices, étoiles, sapin. Aucun son (décidé le 2026-12-11).
-import { el } from '../js/outils.js?v=085ac7ee';
-import { DONNEES as D } from './donnees.js?v=085ac7ee';
+import { el } from '../js/outils.js?v=905108dd';
+import { DONNEES as D } from './donnees.js?v=905108dd';
 
 // ---------- Sauvegarde sur la tablette (une seule clé, aucune donnée personnelle) ----------
 export const CLE = 'escapeNoel2026';
@@ -14,8 +14,35 @@ export function effacer() {
   try { localStorage.removeItem(CLE); } catch { /* rien à effacer */ }
 }
 
+// Une étape pour une variante (groupe) : les lignes de « varianten[v] » remplacent celles de la variante A.
+export const etape = (nom, v) => ({ ...D[nom], ...D[nom].varianten?.[v] });
+// Le chiffre d'une étoile pour une variante : celui de son énigme (« getal »), sinon celui de « sterren ».
+const ETAPES_ETOILES = ['enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6'];
+export function getal(ster, v) {
+  const nom = ETAPES_ETOILES.find((n) => D[n].ster === ster);
+  return (nom && etape(nom, v).getal) ?? D.sterren[ster].getal;
+}
+// Les 12 objets de l'atelier d'une variante : l'objet qui manque pour ce groupe prend la place de celui de la variante A.
+export function objetsAtelier(v) {
+  const manque = etape('enigme1', v).antwoord.toLowerCase(), manqueA = D.enigme1.antwoord.toLowerCase();
+  return D.enigme1.objets.map((o) => (o.id === manque ? { ...o, id: manqueA } : o));
+}
 // Le code final d'une variante : le chiffre de la lettre, puis les étoiles citées au téléphone.
-export const codeFinal = (v) => D.accueil.antwoord + D.finale.berichten[v].sterren.map((s) => D.sterren[s].getal).join('');
+export const codeFinal = (v) => D.accueil.antwoord + D.finale.berichten[v].sterren.map((s) => getal(s, v)).join('');
+// Les réponses d'une variante, étape par étape (page enseignant et fiche solutions).
+const FLECHES = { rechts: '→', onder: '↓', links: '←', boven: '↑' };
+export function reponses(v) {
+  const e = (n) => etape(n, v);
+  return {
+    enigme1: e('enigme1').antwoord,
+    enigme2: e('enigme2').mots.map((m) => m.antwoord).join(' · '),
+    enigme3: Object.entries(e('enigme3').oplossing).map(([k, c]) => `${k} ${c}`).join(' · '),
+    enigme4: `stal ${e('enigme4').antwoord}`,
+    enigme5: e('enigme5').antwoord,
+    enigme6: `${e('enigme6').etappes.map((x) => `${FLECHES[x.richting]}${x.antwoord}`).join(' ')} → huis ${e('enigme6').antwoord}`,
+    finale: codeFinal(v),
+  };
+}
 
 // Phrase néerlandaise { nl }.
 export function phrase(t, classe = 'phrase-noel') {
@@ -51,11 +78,11 @@ const pointsEtoile = (cx, cy, r) => Array.from({ length: 10 }, (_, i) => {
   const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r;
   return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`;
 }).join(' ');
-export function etoile(nom, avecChiffre = true) {
-  const { getal, kleur } = D.sterren[nom];
+export function etoile(nom, avecChiffre = true, v = 'A') {
+  const { kleur } = D.sterren[nom], getal_ = getal(nom, v);
   return svg('0 0 200 200', `<polygon points="${pointsEtoile(100, 106, 96)}" fill="${kleur}" stroke="#13203b" stroke-width="7" stroke-linejoin="round"/>`
-    + (avecChiffre ? `<circle cx="100" cy="112" r="38" fill="#fff" stroke="#13203b" stroke-width="5"/><text x="100" y="131" text-anchor="middle" font-size="56" font-weight="700" fill="#13203b">${getal}</text>` : ''),
-  avecChiffre ? `Ster ${nom} : ${getal}` : `Ster ${nom}`);
+    + (avecChiffre ? `<circle cx="100" cy="112" r="38" fill="#fff" stroke="#13203b" stroke-width="5"/><text x="100" y="131" text-anchor="middle" font-size="56" font-weight="700" fill="#13203b">${getal_}</text>` : ''),
+  avecChiffre ? `Ster ${nom} : ${getal_}` : `Ster ${nom}`);
 }
 
 // ---------- Barre de progression : un sapin, la lettre et 6 emplacements d'étoiles ----------

@@ -1,9 +1,9 @@
 // Pages à imprimer de l'escape game de Noël (cahier de l'escape game, §9). Une seule page HTML par feuille ;
 // <body data-page="…"> dit laquelle construire. Tout vient de ../donnees.js : rien à changer ici.
-import { el } from '../../js/outils.js?v=7265656f';
-import { DONNEES as D } from '../donnees.js?v=7265656f';
-import { etoile, svg, codeFinal } from '../commun.js?v=7265656f';
-import { cheminQR } from './qr.js?v=085ac7ee';
+import { el } from '../../js/outils.js?v=905108dd';
+import { DONNEES as D } from '../donnees.js?v=905108dd';
+import { etoile, svg, etape, getal, reponses } from '../commun.js?v=905108dd';
+import { cheminQR } from './qr.js?v=905108dd';
 
 const TRAIT = '#000';
 const erreurs = [];
@@ -104,11 +104,17 @@ function pageWoordenboek() {
 }
 
 // ---------- 4. Het codeboek van de elf : 6 mots utiles + 6 pièges, mélangés (liste du cahier de l'escape game, §9) ----------
-const CODEBOEK = ['trui', 'zon', 'boot', 'lat', 'muts', 'auto', 'pen', 'fiets', 'schaar', 'boek', 'bus', 'trein'];
+// vis, wortel, huis ajoutés le 2026-12-13 pour les woordzoekers des groupes D, E, F (ZEVEN, TWEE, ACHT).
+const CODEBOEK = ['trui', 'zon', 'boot', 'lat', 'muts', 'auto', 'pen', 'fiets', 'schaar', 'boek', 'bus', 'trein', 'vis', 'wortel', 'huis'];
 function pageCodeboek() {
   // Chaque image du message codé doit se trouver dans le woordenboek ou le codeboek.
   const connus = new Set([...D.enigme1.objets.map((o) => o.id), D.enigme1.antwoord.toLowerCase(), ...CODEBOEK]);
-  D.enigme2.mots.flatMap((m) => m.beelden).concat(D.enigme2.voorbeeld).forEach((id) => { if (!connus.has(id)) erreurs.push(`L'image « ${id} » de l'énigme 2 n'est ni dans le woordenboek ni dans le codeboek.`); });
+  // Le woordenboek contient aussi les mots du woordzoeker de la variante A (neus, gans…).
+  const dansWoordenboek = (id) => connus.has(id) || D.enigme5.mots.includes(id.toUpperCase());
+  for (const v of Object.keys(D.finale.berichten)) {
+    etape('enigme2', v).mots.flatMap((m) => m.beelden).concat(D.enigme2.voorbeeld).forEach((id) => { if (!dansWoordenboek(id)) erreurs.push(`L'image « ${id} » de l'énigme 2 (variante ${v}) n'est ni dans le woordenboek ni dans le codeboek.`); });
+    etape('enigme5', v).etoiles.forEach((m) => { if (!dansWoordenboek(m.toLowerCase())) erreurs.push(`Le mot à étoile « ${m} » (variante ${v}) n'est ni dans le woordenboek ni dans le codeboek.`); });
+  }
   return [feuille(opdracht(D.enigme2), titre('Het codeboek van de elf'), el('div', { class: 'mots-noel' }, ...CODEBOEK.map((id) => el('div', { class: 'mot-noel' }, dessin(id), el('p', { lang: 'nl' }, el('strong', {}, nom(id)))))))];
 }
 
@@ -126,8 +132,8 @@ function pageLogique() {
 // Une grille par groupe (sa variante) ; sans groupe (page seule) : les grilles de tous les groupes.
 // Les mots à étoile portent ★1 à ★5 : la consigne ne dit pas pourquoi, c'est l'énigme (demandé le 2026-12-13).
 function pageWoordzoeker(groupe) {
-  const e = D.enigme5;
   if (!groupe) return D.groupes.flatMap((g) => pageWoordzoeker(g));
+  const e = etape('enigme5', groupe.variante);
   const grille = e.grilles[groupe.variante];
   if (!grille) erreurs.push(`Pas de grille « ${groupe.variante} » dans enigme5.grilles de donnees.js.`);
   return [feuille(el('div', { class: 'ligne-opdracht-noel' }, opdracht(e), el('span', { lang: 'nl' }, groupe.naam)), titre(e.titel),
@@ -173,40 +179,35 @@ function pageDossiers() {
 // ---------- 9. Fiche solutions de l'enseignant (une page) ----------
 const tableau = (entetes, lignes) => el('table', { class: 'solutions-noel' }, el('thead', {}, el('tr', {}, ...entetes.map((t) => el('th', { scope: 'col' }, t)))), el('tbody', {}, ...lignes.map((l) => el('tr', {}, ...l.map((c) => el('td', {}, c))))));
 const FLECHES = { rechts: '→', onder: '↓', links: '←', boven: '↑' };
+// Chaque groupe a ses propres réponses (décidé le 2026-12-13) : une colonne par groupe.
 function pageSolutions() {
-  const etoileTxt = (n) => `${n} = ${D.sterren[n].getal}`;
-  const e6 = D.enigme6;
-  const etapes = [
-    ['Accueil (lettre)', '—', D.accueil.antwoord, D.accueil.secours],
-    [`1. ${D.enigme1.titel}`, etoileTxt(D.enigme1.ster), D.enigme1.antwoord, D.enigme1.secours],
-    [`2. ${D.enigme2.titel}`, etoileTxt(D.enigme2.ster), D.enigme2.mots.map((m) => m.antwoord).join(' · '), D.enigme2.secours],
-    [`3. ${D.enigme3.titel}`, etoileTxt(D.enigme3.ster), Object.entries(D.enigme3.oplossing).map(([k, c]) => `${k} → ${c}`).join(' · '), D.enigme3.secours],
-    [`4. ${D.enigme4.titel}`, etoileTxt(D.enigme4.ster), `stal ${D.enigme4.antwoord}`, D.enigme4.secours],
-    [`5. ${D.enigme5.titel}`, etoileTxt(D.enigme5.ster), D.enigme5.antwoord, D.enigme5.secours],
-    [`6. ${e6.titel}`, etoileTxt(e6.ster), `${e6.etappes.map((x) => `${FLECHES[x.richting]} ${x.antwoord}`).join(', ')} → maison ${e6.antwoord}`, e6.secours],
-    [D.finale.titel, '—', 'code de la variante (ci-dessous)', D.finale.secours],
+  const groupes = D.groupes.map((g) => ({ g, r: reponses(g.variante) }));
+  groupes.forEach(({ g }) => chemin(g.variante)); // vérifie le chemin de chaque groupe sur le plan
+  const ligne = (titreEtape, secours, cellule) => [el('span', {}, el('strong', { lang: 'nl' }, titreEtape), el('br'), `secours ${secours}`), ...groupes.map(cellule)];
+  const etoileCase = (n, v) => (D[n].ster ? el('span', { class: 'petit-noel' }, el('br'), `${D[n].ster} = ${getal(D[n].ster, v)}`) : '');
+  const lignes = [
+    ligne('De brief', D.accueil.secours, () => D.accueil.antwoord),
+    ...['enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6'].map((n, k) => ligne(`${k + 1}. ${D[n].titel}`, D[n].secours, ({ g, r }) => el('span', {}, r[n], etoileCase(n, g.variante)))),
+    ligne(D.finale.titel, D.finale.secours, ({ g, r }) => el('span', {}, el('strong', { class: 'grand-noel' }, r.finale), el('br'), el('span', { class: 'petit-noel' }, D.finale.berichten[g.variante].sterren.join(', ')))),
   ];
-  const variantes = Object.entries(D.finale.berichten).map(([v, b]) => [v, b.sterren.join(', '), codeFinal(v), D.groupes.map((g, i) => (g.variante === v ? `${i + 1}. ${g.naam}` : '')).filter(Boolean).join(' · ')]);
   return [feuilleSimple(titre('Solutions (Meester Noé)', false),
-    tableau(['Étape', 'Étoile', 'Réponse', 'Secours'], etapes),
-    el('h2', {}, 'Code final de la kist'),
-    tableau(['Variante', 'Étoiles citées', 'Code', 'Groupes'], variantes),
+    el('div', { class: 'solutions-groupes-noel' }, tableau(['Étape', ...D.groupes.map((g, i) => el('span', { lang: 'nl' }, `${i + 1}. ${g.naam}`, el('br'), `variante ${g.variante}`))], lignes)),
     el('p', {}, `Mot secret du diplôme : `, el('strong', {}, D.motSecret), `. Page enseignant : maitre.html, code ${D.pin}.`),
-    el('p', { class: 'petit-noel' }, `Énigme 2, mot 4 : on lit de droite à gauche. Énigme 6 : départ en (1,1), chemin ${chemin().map(([r, c]) => `(${r},${c})`).join(' → ')} ; autres maisons ${e6.huizen.filter(([, , n]) => n !== Number(e6.antwoord)).map(([r, c, n]) => `(${r},${c}) = ${n}`).join(', ')}.`))];
+    el('p', { class: 'petit-noel' }, 'Énigme 2, mot 4 : on lit de droite à gauche. Énigme 6 : départ sur la slee en (1,1), on ne compte pas la case où l\'on est. Le code du coffre : 4 (la lettre), puis les étoiles citées au téléphone.'))];
 }
 
-// Énigme 6 : les cases d'arrêt du chemin, depuis la slee en (1,1). Vérifie le plan : aucune maison sur le chemin, la bonne au bout.
+// Énigme 6 : les cases d'arrêt du chemin d'une variante, depuis la slee en (1,1). Vérifie le plan : aucune maison sur le chemin, la bonne au bout.
 const PAS = { rechts: [0, 1], onder: [1, 0], links: [0, -1], boven: [-1, 0] };
-function chemin() {
-  const e6 = D.enigme6, arrets = [[1, 1]];
+function chemin(v = 'A') {
+  const e6 = etape('enigme6', v), arrets = [[1, 1]];
   for (const x of e6.etappes) {
     const [r, c] = arrets.at(-1), [dr, dc] = PAS[x.richting], n = Number(x.antwoord);
     arrets.push([r + dr * n, c + dc * n]);
   }
   const maison = (r, c) => e6.huizen.find(([hr, hc]) => hr === r && hc === c)?.[2];
-  arrets.slice(1, -1).forEach(([r, c]) => { if (maison(r, c) !== undefined) erreurs.push(`Énigme 6 : une maison est sur le chemin, en (${r},${c}).`); });
+  arrets.slice(1, -1).forEach(([r, c]) => { if (maison(r, c) !== undefined) erreurs.push(`Énigme 6 (variante ${v}) : une maison est sur le chemin, en (${r},${c}).`); });
   const [r, c] = arrets.at(-1);
-  if (String(maison(r, c)) !== e6.antwoord) erreurs.push(`Énigme 6 : le chemin arrive en (${r},${c}), mais la maison ${e6.antwoord} n'y est pas.`);
+  if (String(maison(r, c)) !== e6.antwoord) erreurs.push(`Énigme 6 (variante ${v}) : le chemin arrive en (${r},${c}), mais la maison ${e6.antwoord} n'y est pas.`);
   return arrets;
 }
 

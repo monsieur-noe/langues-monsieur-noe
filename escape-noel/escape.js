@@ -1,10 +1,10 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe). La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=085ac7ee';
-import { neige } from '../js/neige.js?v=085ac7ee';
-import { DONNEES as D } from './donnees.js?v=085ac7ee';
-import { svg, lire, ecrire, effacer, codeFinal, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=085ac7ee';
-import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=085ac7ee';
+import { el } from '../js/outils.js?v=905108dd';
+import { neige } from '../js/neige.js?v=905108dd';
+import { DONNEES as D } from './donnees.js?v=905108dd';
+import { svg, lire, ecrire, effacer, codeFinal, etape, getal, objetsAtelier, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=905108dd';
+import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=905108dd';
 
 const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
 const main = document.querySelector('main');
@@ -38,7 +38,7 @@ function changer(modif) {
   afficher();
 }
 const cle = () => ETAPES[etat.etape];
-const donnees = () => D[cle()];
+const donnees = () => etape(cle(), etat.v);
 
 // L'énigme est réussie (ou validée par un code de secours).
 function gagne() {
@@ -137,10 +137,9 @@ function ecranDossier() {
 }
 function ecranSter() {
   const nom = donnees().ster;
-  const s = D.sterren[nom];
   return [
-    el('div', { class: 'grande-etoile' }, etoile(nom)),
-    titre(`Ster ${nom}: ${s.getal}`),
+    el('div', { class: 'grande-etoile' }, etoile(nom, true, etat.v)),
+    titre(`Ster ${nom}: ${getal(nom, etat.v)}`),
     phrase(D.sterBericht),
     consigne(D.sterBericht.fr),
     bouton('Continuer ➜', suivante),
@@ -167,11 +166,11 @@ function ecranBravoBrief() {
 
 // ---------- Énigme 1 : l'atelier et l'objet disparu ----------
 function enigme1() {
-  const e = D.enigme1;
-  const tous = etat.vus.length >= e.objets.length;
+  const e = etape('enigme1', etat.v), objets = objetsAtelier(etat.v);
+  const tous = etat.vus.length >= objets.length;
   const nomZone = el('div', { class: 'nom-objet', 'aria-live': 'polite' });
   const atelier = el('div', { class: `atelier${tous ? ' petit' : ''}` }, image('atelier', { secours: () => el('span', { class: 'fond-atelier' }) }));
-  for (const o of e.objets) {
+  for (const o of objets) {
     const vu = etat.vus.includes(o.id);
     const b = el('button', { type: 'button', class: `objet${vu ? ' vu' : ''}`, 'aria-label': vu ? D.woorden[o.id].nl : 'Objet à découvrir' },
       image(o.id), el('span', { class: 'coche', 'aria-hidden': 'true' }, '✓'));
@@ -184,14 +183,14 @@ function enigme1() {
       if (!etat.vus.includes(o.id)) {
         etat.vus.push(o.id);
         ecrire(etat);
-        compteur.textContent = `${etat.vus.length} / ${e.objets.length}`;
+        compteur.textContent = `${etat.vus.length} / ${objets.length}`;
         // Les 12 objets touchés : le Père Noël parle (après un petit temps pour lire le dernier mot).
-        if (etat.vus.length === e.objets.length) setTimeout(afficher, 1600);
+        if (etat.vus.length === objets.length) setTimeout(afficher, 1600);
       }
     });
     atelier.append(b);
   }
-  const compteur = el('span', { class: 'compteur-noel' }, `${etat.vus.length} / ${e.objets.length}`);
+  const compteur = el('span', { class: 'compteur-noel' }, `${etat.vus.length} / ${objets.length}`);
   if (!tous) return [el('div', { class: 'ligne-consigne' }, consigne(e.consigne), compteur), atelier, nomZone];
   const aide = hulp(e.indices);
   return [
@@ -204,7 +203,7 @@ function enigme1() {
 
 // ---------- Énigme 2 : le message codé de l'elfe ----------
 function enigme2() {
-  const e = D.enigme2;
+  const e = etape('enigme2', etat.v);
   const mot = e.mots[etat.sous];
   const aide = hulp(mot.indices || e.indices);
   const exemple = el('div', { class: 'mot-elfe' },
@@ -232,7 +231,7 @@ function enigme2() {
 
 // ---------- Énigme 3 : qui reçoit quel cadeau ? ----------
 function enigme3() {
-  const e = D.enigme3;
+  const e = etape('enigme3', etat.v);
   const choix = etat.choix;
   const message = el('p', { class: 'message-cadenas', 'aria-live': 'polite' });
   const aide = hulp(e.indices);
@@ -283,7 +282,7 @@ function croix(message, texte, nl = false) {
 
 // ---------- Énigme 4 : le renne perdu ----------
 function enigme4() {
-  const e = D.enigme4;
+  const e = etape('enigme4', etat.v);
   const aide = hulp(e.indices);
   const ecurie = el('div', { class: 'ecurie-noel' }, image('stal', { secours: () => el('span', { class: 'fond-stal-noel' }) }),
     el('ul', { class: 'stalles-noel' }, ...e.stallen.map((s) => el('li', { class: 'stalle-noel' }, renne(s), el('strong', { lang: 'nl' }, s.label)))));
@@ -295,7 +294,7 @@ function enigme4() {
 
 // ---------- Énigme 5 : le mot mystère des mots mêlés (feuille du dossier) ----------
 function enigme5() {
-  const e = D.enigme5;
+  const e = etape('enigme5', etat.v);
   const aide = hulp(e.indices);
   const zone = el('div', {});
   zone.append(cadenas({ antwoord: e.antwoord, ok: () => setTimeout(() => zone.replaceChildren(bravoMot(e.bravo, gagne)), 700), aide: aide.suivant, label: 'Nombre mystère' }), aide);
@@ -311,7 +310,7 @@ function pijl(richting) {
   return svg('0 0 100 100', `<polygon points="6,38 58,38 58,14 94,50 58,86 58,62 6,62" fill="#7c3aed" stroke="#13203b" stroke-width="5" stroke-linejoin="round" transform="rotate(${angle} 50 50)"/>`, nom);
 }
 function enigme6() {
-  const e = D.enigme6, i = etat.sous, n = e.etappes.length;
+  const e = etape('enigme6', etat.v), i = etat.sous, n = e.etappes.length;
   const aide = hulp(e.indices);
   const route = el('ol', { class: 'route-noel', 'aria-label': 'Le chemin' }, ...e.etappes.map((x, k) => el('li', { class: k === i ? 'actuelle' : '' },
     pijl(x.richting), el('strong', {}, k < i ? x.antwoord : '?'))));
@@ -364,7 +363,7 @@ function finale() {
 function ecranVictoire() {
   return [
     el('div', { class: 'victoire-noel' }, image('victoire', { secours: () => coffre(true) })),
-    el('div', { class: 'etoiles-fin-noel' }, ...ORDRE_ETOILES.map((n) => etoile(n))),
+    el('div', { class: 'etoiles-fin-noel' }, ...ORDRE_ETOILES.map((n) => etoile(n, true, etat.v))),
     bulle(D.finale.victoire, 'bravo'),
     bouton('Notre diplôme ➜', () => changer({ phase: 'diplome' })),
   ];

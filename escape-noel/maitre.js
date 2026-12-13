@@ -1,7 +1,7 @@
 // Page enseignant de l'escape game : solutions, codes, remise à zéro, mode d'emploi. Protégée par un simple code PIN.
-import { el } from '../js/outils.js?v=085ac7ee';
-import { DONNEES as D } from './donnees.js?v=085ac7ee';
-import { saisieCode, effacer, lire, codeFinal, etoile } from './commun.js?v=085ac7ee';
+import { el } from '../js/outils.js?v=905108dd';
+import { DONNEES as D } from './donnees.js?v=905108dd';
+import { saisieCode, effacer, lire, etoile, getal, reponses } from './commun.js?v=905108dd';
 
 const main = document.querySelector('main');
 
@@ -12,34 +12,29 @@ function demanderPin() {
 
 const td = (...x) => el('td', {}, ...x);
 const th = (x) => el('th', { scope: 'col' }, x);
-function ligne(etape, nom, solution, ster) {
-  return el('tr', {}, el('th', { scope: 'row' }, etape), td(nom), td(solution),
-    td(ster ? el('span', { class: 'etoile-tableau' }, etoile(ster, false), ` ${ster} = ${D.sterren[ster].getal}`) : etape === 0 ? `brief = ${D.accueil.antwoord}` : '—'),
-    td(el('strong', {}, D[{ 0: 'accueil', 7: 'finale' }[etape] || `enigme${etape}`].secours)));
+const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
+
+// Les solutions d'un groupe : chaque groupe a ses propres réponses (décidé le 2026-12-13).
+function tableauGroupe(g, i) {
+  const r = reponses(g.variante);
+  return el('table', { class: 'solutions' },
+    el('caption', { lang: 'nl' }, `Groupe ${i + 1} · ${g.naam} (variante ${g.variante})`),
+    el('thead', {}, el('tr', {}, th('Étape'), th('Solution'), th('Étoile'), th('Secours'))),
+    el('tbody', {}, ...ETAPES.map((n, k) => {
+      const ster = D[n].ster;
+      return el('tr', {}, el('th', { scope: 'row', lang: 'nl' }, `${k}. ${D[n].titel || 'De brief'}`),
+        td(n === 'accueil' ? D.accueil.antwoord : el('strong', { class: n === 'finale' ? 'code' : null }, r[n])),
+        td(ster ? el('span', { class: 'etoile-tableau' }, etoile(ster, false), ` ${ster} = ${getal(ster, g.variante)}`) : n === 'accueil' ? `brief = ${D.accueil.antwoord}` : '—'),
+        td(D[n].secours));
+    })));
 }
 
 function page() {
-  const e3 = D.enigme3.oplossing;
-  const e2 = D.enigme2.mots.map((m) => m.antwoord).join(', ');
-  const tableau = el('table', { class: 'solutions' },
-    el('thead', {}, el('tr', {}, th('Étape'), th('Énigme'), th('Solution'), th('Étoile'), th('Code de secours'))),
-    el('tbody', {},
-      ligne(0, 'De brief', D.accueil.antwoord),
-      ligne(1, D.enigme1.titel, D.enigme1.antwoord, D.enigme1.ster),
-      ligne(2, D.enigme2.titel, e2, D.enigme2.ster),
-      ligne(3, D.enigme3.titel, Object.entries(e3).map(([k, c]) => `${k} → ${c}`).join(' · '), D.enigme3.ster),
-      ligne(4, D.enigme4.titel, `${D.enigme4.antwoord} (stal « zeven »)`, D.enigme4.ster),
-      ligne(5, D.enigme5.titel, D.enigme5.antwoord, D.enigme5.ster),
-      ligne(6, D.enigme6.titel, `${D.enigme6.etappes.map((x) => x.antwoord).join(' · ')} → maison ${D.enigme6.antwoord}`, D.enigme6.ster),
-      ligne(7, D.finale.titel, 'voir les codes finaux', null)));
-  const variantes = [...new Set(D.groupes.map((g) => g.variante))].sort();
-  const codes = el('table', { class: 'solutions' },
-    el('thead', {}, el('tr', {}, th('Variante'), th('Groupes'), th('Étoiles citées'), th('Code final'))),
-    el('tbody', {}, ...variantes.map((v) => el('tr', {}, el('th', { scope: 'row' }, v),
-      td(D.groupes.map((g, i) => g.variante === v ? `${i + 1} (${g.naam})` : '').filter(Boolean).join(', ')),
-      td(`brief, ${D.finale.berichten[v].sterren.join(', ')}`), td(el('strong', { class: 'code' }, codeFinal(v)))))));
-
   const sauve = lire();
+  const tableaux = D.groupes.map(tableauGroupe);
+  // Le groupe de cette tablette en premier.
+  if (sauve?.groupe) tableaux.unshift(...tableaux.splice(sauve.groupe - 1, 1));
+
   const etatTablette = el('p', {}, sauve ? `Cette tablette joue pour le groupe ${sauve.groupe} (étape ${sauve.etape} sur 7).` : 'Cette tablette n\'a pas de partie en cours.');
   const reset = el('button', { type: 'button', class: 'bouton-principal' }, 'Remettre cette tablette à zéro');
   const confirmer = el('button', { type: 'button', class: 'bouton-principal danger', hidden: '' }, 'Oui, tout effacer sur cette tablette');
@@ -50,9 +45,8 @@ function page() {
     el('h1', { tabindex: '-1' }, 'Escape game de Noël · page enseignant'),
     el('h2', {}, 'Cette tablette'), etatTablette, reset, confirmer,
     el('h2', {}, 'Solutions et codes de secours'),
-    el('p', {}, 'Bouton 🔑 en bas à droite du jeu, puis le code de secours : l\'étape en cours est validée.'),
-    tableau,
-    el('h2', {}, 'Codes finaux'), codes,
+    el('p', {}, 'Bouton 🔑 en bas à droite du jeu, puis le code de secours : l\'étape en cours est validée. Chaque groupe a ses propres réponses ; les codes de secours sont les mêmes pour tous.'),
+    ...tableaux,
     el('p', {}, 'Mot secret du diplôme : ', el('strong', {}, D.motSecret)),
     el('h2', {}, 'Pages à imprimer'),
     el('p', {}, el('a', { href: 'imprimer/index.html' }, 'Toutes les pages à imprimer'), ' : cartes QR, dossiers des groupes, fiche solutions.'),

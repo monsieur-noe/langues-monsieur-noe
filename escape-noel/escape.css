@@ -134,6 +134,7 @@
 .objet { position: absolute; width: 17%; aspect-ratio: 1; min-width: 3.75rem; transform: translate(-50%, -50%); padding: 0; background: rgba(255, 255, 255, .35); border: 0; border-radius: 1rem; cursor: pointer; transition: transform .2s var(--ease); }
 .atelier.petit .objet { min-width: 3.5rem; }
 .objet .emoji { font-size: clamp(2.2rem, 7.5vw, 5rem); }
+.atelier.petit .objet .emoji { font-size: 2.2rem; } /* petit atelier : la taille ci-dessus suit l'écran et déborderait des cases (paysage) */
 .objet.actif { transform: translate(-50%, -50%) scale(1.15); z-index: 2; background: rgba(255, 255, 255, .8); }
 .objet .coche { position: absolute; right: -.3rem; top: -.3rem; width: 2rem; height: 2rem; display: none; place-items: center; font-size: 1.25rem; font-weight: 700; color: #fff; background: #15803d; border: 2px solid #fff; border-radius: 50%; }
 .objet.vu .coche { display: grid; }
@@ -218,6 +219,7 @@
 /* ---------- Page enseignant ---------- */
 .maitre { padding-top: 1rem; }
 .solutions { width: 100%; border-collapse: collapse; background: #fff; font-size: 1.25rem; }
+.solutions caption { text-align: left; font-weight: 700; font-size: 1.4rem; padding: 1.2rem 0 .4rem; }
 .solutions th, .solutions td { padding: .5rem .6rem; border: 1px solid var(--trait); text-align: left; vertical-align: middle; }
 .etoile-tableau { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
 .etoile-tableau svg { width: 1.8rem; height: 1.8rem; }

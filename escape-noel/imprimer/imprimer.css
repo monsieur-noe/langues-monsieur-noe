@@ -136,6 +136,13 @@
 .solutions-noel th, .solutions-noel td { border: .3mm solid #000; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
 .solutions-noel th { background: #eee; }
 .solutions-noel + p { margin-top: 5mm; font-size: 12pt; }
+/* Une colonne par groupe (2026-12-13) : texte plus petit pour tenir en largeur. */
+.solutions-groupes-noel .solutions-noel { font-size: 9pt; table-layout: fixed; }
+.solutions-groupes-noel .solutions-noel th, .solutions-groupes-noel .solutions-noel td { padding: 1.2mm 1.2mm; overflow-wrap: anywhere; }
+.solutions-groupes-noel .petit-noel { font-size: 8pt; }
+.solutions-groupes-noel .grand-noel { font-size: 16pt; }
+.solutions-groupes-noel + p { margin-top: 4mm; font-size: 11pt; }
+.solutions-groupes-noel + p + p { margin-top: 2mm; }
 .solutions-noel + p + p { margin-top: 2mm; }
 
 /* Liste des pages (index.html) */
