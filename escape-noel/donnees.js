@@ -82,6 +82,11 @@ export const DONNEES = {
     // Les cadeaux de l'énigme 3 (trein et boek sont déjà plus haut)
     bal: { nl: 'de bal', emoji: '⚽' },
     beer: { nl: 'de beer', emoji: '🧸' },
+    // Les mots à étoile du woordzoeker (avec elf) : leurs premières lettres donnent NEGEN
+    neus: { nl: 'de neus', emoji: '👃' },
+    gans: { nl: 'de gans', emoji: '🪿' },
+    engel: { nl: 'de engel', emoji: '👼' },
+    noot: { nl: 'de noot', emoji: '🌰' },
   },
 
   // Les images du Père Noël (dossier images/). Sans image : 🎅.
@@ -210,14 +215,108 @@ export const DONNEES = {
     secours: '5555',
     ster: 'oranje',
     dossier: 5,
-    zoek: { nl: 'Zoek de woorden. De letters die overblijven, vormen een getal.' },
-    fr: 'Les lettres qui restent forment un nombre.',
-    // La grille de la feuille papier (une ligne = une rangée).
-    grille: ['KERSTMAN', 'KSLEEBEN', 'ASTERELS', 'AEGENLFJ', 'RENDIERA', 'SCADEAUA', 'KERSTBAL'],
-    mots: ['KERSTMAN', 'SLEE', 'STER', 'RENDIER', 'CADEAU', 'KERSTBAL', 'KAARS', 'BEL', 'ELF', 'SJAAL'],
+    zoek: { nl: 'Zoek alle woorden. Daarna vinden jullie een getal.' },
+    fr: 'Trouvez tous les mots, puis un nombre.',
+    // Une grille 12 × 12 par variante (donc par groupe), mots en →, ↓ et ↘, lettres au hasard ailleurs (2026-12-13).
+    // Fabriquées et vérifiées par tests/woordzoeker-noel.js (chaque mot une seule fois). Sous chaque grille : où sont les mots (ligne, colonne).
+    grilles: {
+      A: [
+        'KCADEAULSRTC',
+        'EEKIRENDIERE',
+        'NERATNLNOOTA',
+        'SNSSACAWANZO',
+        'BTLKTRPERCSS',
+        'AMEESMSGANSA',
+        'ZIERENAFPSET',
+        'HEESNEBNAVEE',
+        'TLMTBUEVEGAL',
+        'DFEBRSLENGEL',
+        'SJRAMEVZOVWE',
+        'KTNLRALSJAAL',
+      ],
+      // KERSTMAN ↘ 1,1 · SLEE ↓ 4,3 · STER ↘ 4,1 · RENDIER → 2,5 · CADEAU → 1,2 · KERSTBAL ↓ 5,4 · KAARS ↘ 2,3 · BEL ↓ 8,7 · ELF ↓ 8,2 · SJAAL → 12,8 · NEUS ↓ 7,6 · GANS → 6,8 · ENGEL → 10,8 · NOOT → 3,8
+      B: [
+        'SKERSTBALSKN',
+        'NTEMCADEAUUI',
+        'RHEEKAARSBSE',
+        'WNEREEEZNENN',
+        'BNCTEANKNLNE',
+        'POLRAASGERBU',
+        'EOSJAALRELAS',
+        'LTZOENNISLFA',
+        'GKERSTMANLON',
+        'ARENDIEROLEV',
+        'NSWSWEDEHERE',
+        'SSTOSJOENRHS',
+      ],
+      // KERSTMAN → 9,2 · SLEE ↘ 8,9 · STER ↘ 1,1 · RENDIER → 10,2 · CADEAU → 2,5 · KERSTBAL → 1,2 · KAARS → 3,5 · BEL ↓ 3,10 · ELF ↘ 6,9 · SJAAL → 7,3 · NEUS ↓ 4,12 · GANS ↓ 9,1 · ENGEL ↘ 4,6 · NOOT ↓ 5,2
+      C: [
+        'KSEALLWDCGRR',
+        'AGRENDIERACT',
+        'ALEKPZRKENSE',
+        'RWMEEBELISLL',
+        'SRBKMRENCIEF',
+        'FBOKEWSNEEEF',
+        'VNNSNEETGUOA',
+        'KERSTMANBESA',
+        'ZNOOTEULAALR',
+        'VEJMUNRSELLO',
+        'UDNCADEAUETB',
+        'TSJAALAFNNGD',
+      ],
+      // KERSTMAN → 8,1 · SLEE ↓ 3,11 · STER ↘ 7,4 · RENDIER → 2,3 · CADEAU → 11,4 · KERSTBAL ↘ 3,4 · KAARS ↓ 1,1 · BEL → 4,6 · ELF ↓ 3,12 · SJAAL → 12,2 · NEUS ↘ 5,8 · GANS ↓ 1,10 · ENGEL ↘ 5,7 · NOOT → 9,2
+      D: [
+        'NENVUECJGRIK',
+        'LLEALUAEAESE',
+        'KFIMONDKNNER',
+        'EEOBEHENSDKS',
+        'NVRPEHAAHIAT',
+        'GTTSCNUEDEAM',
+        'ESSRTBTSLRRA',
+        'LZLWNBABJOSN',
+        'RLFECAABEAWE',
+        'NOOTETELRLAT',
+        'ZPNEUSSTERHL',
+        'MVGJFRWUEAEU',
+      ],
+      // KERSTMAN ↓ 1,12 · SLEE ↘ 7,2 · STER → 11,7 · RENDIER ↓ 1,10 · CADEAU ↓ 1,7 · KERSTBAL ↘ 3,1 · KAARS ↓ 4,11 · BEL ↘ 8,8 · ELF ↓ 1,2 · SJAAL ↘ 7,8 · NEUS → 11,3 · GANS ↓ 1,9 · ENGEL ↓ 4,1 · NOOT → 10,1
+      E: [
+        'IVNVBSENROOR',
+        'RORKVELKWEEE',
+        'UAACWRFFZERN',
+        'JAKKERSTBALD',
+        'ECESKELNSHRI',
+        'JGRTAJEIEILE',
+        'TASEATEENUSR',
+        'ANTRRZWSZOSE',
+        'LSMVSAKTJFOE',
+        'KMAENGELWABT',
+        'ELNCADEAUOAV',
+        'ZMNWEAFBELTL',
+      ],
+      // KERSTMAN ↓ 4,3 · SLEE ↓ 4,7 · STER ↓ 5,4 · RENDIER ↓ 1,12 · CADEAU → 11,4 · KERSTBAL → 4,4 · KAARS ↓ 5,5 · BEL → 12,8 · ELF ↓ 1,7 · SJAAL ↘ 8,8 · NEUS ↘ 5,8 · GANS ↓ 6,2 · ENGEL → 10,4 · NOOT ↘ 7,9
+      F: [
+        'NKERSTMANEEN',
+        'STNLRENDIERA',
+        'JRLCADEAUBTC',
+        'AZNOOFWREUOG',
+        'ASLEEROOVLNN',
+        'LVAWRRJSGJFB',
+        'KERSTBALTBPO',
+        'AADKGTSENGEL',
+        'KASLABAOREJL',
+        'AZTENALNEUSS',
+        'HLEMSPRNTUZD',
+        'BTRNOOTSSNZL',
+      ],
+      // KERSTMAN → 1,2 · SLEE → 5,2 · STER ↓ 9,3 · RENDIER → 2,5 · CADEAU → 3,4 · KERSTBAL → 7,1 · KAARS ↘ 8,4 · BEL ↘ 7,10 · ELF ↘ 4,9 · SJAAL ↓ 2,1 · NEUS → 10,8 · GANS ↓ 8,5 · ENGEL → 8,8 · NOOT → 12,4
+    },
+    // Les 14 mots, dans l'ordre des images de la feuille. Les mots à étoile (★1 à ★5) : leurs premières lettres donnent la réponse.
+    mots: ['KERSTMAN', 'NEUS', 'SLEE', 'STER', 'ELF', 'RENDIER', 'CADEAU', 'GANS', 'KERSTBAL', 'KAARS', 'ENGEL', 'BEL', 'NOOT', 'SJAAL'],
+    etoiles: ['NEUS', 'ELF', 'GANS', 'ENGEL', 'NOOT'],
     antwoord: 'NEGEN',
     bravo: 'NEGEN = 9!',
-    indices: ['Commencez par les mots longs, comme KERSTMAN.', 'Entourez chaque mot trouvé. Les lettres seules forment le nombre.'],
+    indices: ['Regardez bien les mots avec une étoile ★.', 'Prenez la première lettre des mots ★1 à ★5.'],
   },
 
   enigme6: {

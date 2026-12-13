@@ -3,7 +3,7 @@
 import { el } from '../../js/outils.js?v=7265656f';
 import { DONNEES as D } from '../donnees.js?v=7265656f';
 import { etoile, svg, codeFinal } from '../commun.js?v=7265656f';
-import { cheminQR } from './qr.js?v=2efd3158';
+import { cheminQR } from './qr.js?v=21c718e5';
 
 const TRAIT = '#000';
 const erreurs = [];
@@ -122,13 +122,21 @@ function pageLogique() {
 }
 
 // ---------- 6. De woordzoeker : la grille exacte + les mots en images, un tiret par lettre ----------
-function pageWoordzoeker() {
+// Une grille par groupe (sa variante) ; sans groupe (page seule) : les grilles de tous les groupes.
+// Les mots à étoile portent ★1 à ★5 : la consigne ne dit pas pourquoi, c'est l'énigme (demandé le 2026-12-13).
+function pageWoordzoeker(groupe) {
   const e = D.enigme5;
-  return [feuille(opdracht(e), titre(e.titel),
-    el('p', { class: 'consigne-noel' }, el('span', { lang: 'nl' }, 'Zoek de woorden: → en ↓.'), ' ', el('span', {}, e.fr)),
-    el('table', { class: 'zoeker-noel', 'aria-label': 'Grille de mots mêlés' }, el('tbody', {}, ...e.grille.map((ligne) => el('tr', {}, ...ligne.split('').map((l) => el('td', {}, l)))))),
-    el('div', { class: 'a-trouver-noel' }, ...e.mots.map((m) => el('div', { class: 'mot-noel' }, dessin(m.toLowerCase()),
-      el('p', { class: 'tirets-noel', 'aria-label': `${m.length} lettres` }, ...Array.from({ length: m.length }, () => el('span', {}, '')))))))];
+  if (!groupe) return D.groupes.flatMap((g) => pageWoordzoeker(g));
+  const grille = e.grilles[groupe.variante];
+  if (!grille) erreurs.push(`Pas de grille « ${groupe.variante} » dans enigme5.grilles de donnees.js.`);
+  return [feuille(el('div', { class: 'ligne-opdracht-noel' }, opdracht(e), el('span', { lang: 'nl' }, groupe.naam)), titre(e.titel),
+    el('p', { class: 'consigne-noel' }, el('span', { lang: 'nl' }, e.zoek.nl), ' ', el('strong', { class: 'sens-noel', 'aria-label': 'vers la droite, vers le bas, en diagonale' }, '→ ↓ ↘'), el('br'), el('span', { class: 'petit-noel' }, e.fr)),
+    el('table', { class: 'zoeker-noel', 'aria-label': 'Grille de mots mêlés' }, el('tbody', {}, ...(grille || []).map((ligne) => el('tr', {}, ...ligne.split('').map((l) => el('td', {}, l)))))),
+    el('div', { class: 'a-trouver-noel' }, ...e.mots.map((m) => {
+      const n = e.etoiles.indexOf(m) + 1;
+      return el('div', { class: 'mot-noel' }, dessin(m.toLowerCase()), n ? el('span', { class: 'etoile-mot-noel', 'aria-label': `étoile ${n}` }, `★${n}`) : '',
+        el('p', { class: 'tirets-noel', 'aria-label': `${m.length} lettres` }, ...Array.from({ length: m.length }, () => el('span', {}, ''))));
+    })))];
 }
 
 // ---------- 7. De kaart van het Kerstdorp : plan 6 × 6 ----------
@@ -158,7 +166,7 @@ function pageKaart() {
 // 6 feuilles, un nombre pair pour le recto verso (demandé le 2026-12-13).
 function pageDossiers() {
   const pages = [[D.enigme2, pageCodeboek], [D.enigme3, pageLogique], [D.enigme5, pageWoordzoeker], [D.enigme6, pageKaart]].filter(([e]) => e.dossier).map(([, page]) => page);
-  return D.groupes.flatMap((g, i) => [...pageSterrenkaart(g, i), ...pageWoordenboek(), ...pages.flatMap((page) => page())]);
+  return D.groupes.flatMap((g, i) => [...pageSterrenkaart(g, i), ...pageWoordenboek(), ...pages.flatMap((page) => page(g))]);
 }
 
 // ---------- 9. Fiche solutions de l'enseignant (une page) ----------

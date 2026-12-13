@@ -1,14 +1,14 @@
 // Accueil en trois écrans successifs : langue, puis année, puis chapitres.
 // L'écran affiché dépend de l'adresse (index.html, ?langue=nl, ?langue=nl&annee=p3) :
 // le bouton « retour » du navigateur fonctionne et un lien se partage.
-import { lireCatalogue, lireAccueil, chargerTexte, cheminChapitre, lireMotsDecembre, fichiersPresents } from './donnees.js?v=2efd3158';
-import { creerLecteur } from './audio.js?v=2efd3158';
-import { LANGUES, parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=2efd3158';
-import { avatar, chargerAvatar } from './avatar.js?v=2efd3158';
-import { encadreFlammes } from './flammes.js?v=2efd3158';
-import { encadreHeros } from './heros-createur.js?v=2efd3158';
-import { habiller, leJour } from './saisons.js?v=2efd3158';
-import { encadreAlbum } from './album.js?v=2efd3158';
+import { lireCatalogue, lireAccueil, chargerTexte, cheminChapitre, lireMotsDecembre, fichiersPresents } from './donnees.js?v=21c718e5';
+import { creerLecteur } from './audio.js?v=21c718e5';
+import { LANGUES, parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=21c718e5';
+import { avatar, chargerAvatar } from './avatar.js?v=21c718e5';
+import { encadreFlammes } from './flammes.js?v=21c718e5';
+import { encadreHeros } from './heros-createur.js?v=21c718e5';
+import { habiller, leJour } from './saisons.js?v=21c718e5';
+import { encadreAlbum } from './album.js?v=21c718e5';
 
 const langue = parametre('langue');
 const annee = parametre('annee');
