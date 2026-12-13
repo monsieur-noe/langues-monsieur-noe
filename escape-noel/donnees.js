@@ -30,16 +30,14 @@ export const DONNEES = {
 
   // Les groupes : un par ligne. Le nombre de lignes = le nombre de groupes.
   // « beeld » = l'image du groupe, prise parmi les mots du woordenboek plus bas.
-  // La variante (A, B ou C) change le code final : rotation A, B, C, A, B, C…
+  // La variante (A à F) change le code final : une variante par groupe, donc 6 codes différents.
   groupes: [
     { naam: 'Groep Ster', beeld: 'ster', variante: 'A' },
     { naam: 'Groep Bel', beeld: 'bel', variante: 'B' },
     { naam: 'Groep Slee', beeld: 'slee', variante: 'C' },
-    { naam: 'Groep Kaars', beeld: 'kaars', variante: 'A' },
-    { naam: 'Groep Elf', beeld: 'elf', variante: 'B' },
-    { naam: 'Groep Sneeuwman', beeld: 'sneeuwman', variante: 'C' },
-    { naam: 'Groep Rendier', beeld: 'rendier', variante: 'A' },
-    { naam: 'Groep Kerstboom', beeld: 'kerstboom', variante: 'B' },
+    { naam: 'Groep Kaars', beeld: 'kaars', variante: 'D' },
+    { naam: 'Groep Elf', beeld: 'elf', variante: 'E' },
+    { naam: 'Groep Sneeuwman', beeld: 'sneeuwman', variante: 'F' },
   ],
 
   // Les étoiles : couleur (nom néerlandais) et chiffre.
@@ -252,6 +250,9 @@ export const DONNEES = {
       A: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de blauwe ster, dan de gele ster en dan de rode ster.', sterren: ['blauw', 'geel', 'rood'] },
       B: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de paarse ster, dan de oranje ster en dan de groene ster.', sterren: ['paars', 'oranje', 'groen'] },
       C: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de rode ster, dan de paarse ster en dan de blauwe ster.', sterren: ['rood', 'paars', 'blauw'] },
+      D: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de groene ster, dan de rode ster en dan de oranje ster.', sterren: ['groen', 'rood', 'oranje'] },
+      E: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de gele ster, dan de blauwe ster en dan de paarse ster.', sterren: ['geel', 'blauw', 'paars'] },
+      F: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de oranje ster, dan de groene ster en dan de gele ster.', sterren: ['oranje', 'groen', 'geel'] },
     },
     victoire: { nl: 'Jullie hebben mijn uitdaging aangekund! Zalig kerstfeest!' },
     diplome: 'Montrez cet écran à Meester Noé.',

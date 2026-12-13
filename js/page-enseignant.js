@@ -2,12 +2,12 @@
 // « Un chapitre » : l'essayer, son état, ses mots secrets, ses sons. « Tout vérifier » : une ligne par chapitre.
 // « Tout voir » : le héros, les récompenses jour par jour, les boss et arènes. « Saisons et fêtes » et « Liens utiles ».
 // Les vérifications sont celles de la page de contrôle (7.6). Rien n'est enregistré : les choix sont dans l'adresse.
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=111a160d';
-import { el, parametre, icone, LANGUES } from './outils.js?v=111a160d';
-import { controlerChapitre, sectionFetes, pastille, NOMS } from './page-controle.js?v=111a160d';
-import { PIECES, normaliser, dessinerHeros, dessinerDecor, porterFete, NOMS_CHAPEAUX } from './heros.js?v=111a160d';
-import { PALIERS } from './flammes.js?v=111a160d';
-import { dessin as motif, OBJET_BOSS } from './saisons.js?v=111a160d';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=fc1ef3a3';
+import { el, parametre, icone, LANGUES } from './outils.js?v=fc1ef3a3';
+import { controlerChapitre, sectionFetes, pastille, NOMS } from './page-controle.js?v=fc1ef3a3';
+import { PIECES, normaliser, dessinerHeros, dessinerDecor, porterFete, NOMS_CHAPEAUX } from './heros.js?v=fc1ef3a3';
+import { PALIERS } from './flammes.js?v=fc1ef3a3';
+import { dessin as motif, OBJET_BOSS } from './saisons.js?v=fc1ef3a3';
 
 const RACINE = '../';
 const ONGLETS = [

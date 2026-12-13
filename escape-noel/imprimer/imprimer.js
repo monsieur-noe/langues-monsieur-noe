@@ -3,7 +3,7 @@
 import { el } from '../../js/outils.js?v=7265656f';
 import { DONNEES as D } from '../donnees.js?v=7265656f';
 import { etoile, svg, codeFinal } from '../commun.js?v=7265656f';
-import { cheminQR } from './qr.js?v=111a160d';
+import { cheminQR } from './qr.js?v=fc1ef3a3';
 
 const TRAIT = '#000';
 const erreurs = [];

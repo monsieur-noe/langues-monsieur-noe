@@ -1,9 +1,9 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe). La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=111a160d';
-import { DONNEES as D } from './donnees.js?v=111a160d';
-import { svg, lire, ecrire, effacer, codeFinal, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=111a160d';
-import { enfant, renne, sapinBoules, coffre } from './dessins.js?v=111a160d';
+import { el } from '../js/outils.js?v=fc1ef3a3';
+import { DONNEES as D } from './donnees.js?v=fc1ef3a3';
+import { svg, lire, ecrire, effacer, codeFinal, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=fc1ef3a3';
+import { enfant, renne, sapinBoules, coffre } from './dessins.js?v=fc1ef3a3';
 
 const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
 const main = document.querySelector('main');
@@ -25,7 +25,7 @@ function demarrer() {
       el('h1', { tabindex: '-1' }, `Cette tablette joue déjà pour le groupe ${sauve.groupe} (${D.groupes[sauve.groupe - 1]?.naam || ''}).`),
       el('p', {}, 'Demande à Meester Noé.')), boutonCle());
   }
-  const v = /^[ABC]$/.test(p.get('v') || '') ? p.get('v') : D.groupes[groupe - 1].variante;
+  const v = Object.hasOwn(D.finale.berichten, p.get('v') || '') ? p.get('v') : D.groupes[groupe - 1].variante;
   etat = sauve?.groupe === groupe ? sauve : { groupe, v, etape: 0, phase: 'jeu', sous: 0, vus: [], choix: {} };
   ecrire(etat);
   afficher();

@@ -2,13 +2,13 @@
 // Le site dit « Auto nummer 3 is rood. » en collant des sons existants (section [voitures] : auto-nummer, is, 1 à 10 ;
 // la couleur vient de [mots]). L'élève touche la voiture 3, puis la couleur ; la voiture se colorie et le reste,
 // comme sur la feuille. Dans « Je m'entraîne » (seconde chance) et « Je vérifie » (un essai, étoiles).
-import { el, icone, muet } from './outils.js?v=111a160d';
-import { creerLecteur } from './audio.js?v=111a160d';
-import { chargerTexte, cheminSon } from './donnees.js?v=111a160d';
-import { visuel } from './cartes.js?v=111a160d';
-import { melanger, tirer, serieARepasser, bilanEntraine, bilanVerifie, compteur, bravo } from './exercices.js?v=111a160d';
-import { dessin } from './couleurs.js?v=111a160d';
-import { avatar } from './avatar.js?v=111a160d';
+import { el, icone, muet } from './outils.js?v=fc1ef3a3';
+import { creerLecteur } from './audio.js?v=fc1ef3a3';
+import { chargerTexte, cheminSon } from './donnees.js?v=fc1ef3a3';
+import { visuel } from './cartes.js?v=fc1ef3a3';
+import { melanger, tirer, serieARepasser, bilanEntraine, bilanVerifie, compteur, bravo } from './exercices.js?v=fc1ef3a3';
+import { dessin } from './couleurs.js?v=fc1ef3a3';
+import { avatar } from './avatar.js?v=fc1ef3a3';
 
 const NUMEROS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 

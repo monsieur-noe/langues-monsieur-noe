@@ -1,7 +1,7 @@
 // Avatar de l'enseignant (cahier 7.8) : facultatif. Sans dessin dans contenu/avatar/, rien ne s'affiche.
 // Pour changer une pose, l'enseignant remplace le fichier du même nom : aucun code à toucher.
-import { el } from './outils.js?v=111a160d';
-import { fichiersPresents } from './donnees.js?v=111a160d';
+import { el } from './outils.js?v=fc1ef3a3';
+import { fichiersPresents } from './donnees.js?v=fc1ef3a3';
 
 const DOSSIER = 'contenu/avatar/';
 export const POSES = ['neutre', 'content', 'bravo', 'encourage', 'reflechit', 'explique', 'pointe', 'bonjour', 'attaque', 'aie'];

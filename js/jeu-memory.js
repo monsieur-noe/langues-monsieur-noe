@@ -1,12 +1,12 @@
 // Jeu « Le memory qui parle » (cahier 7.9) : des cartes retournées ; chaque paire = une carte « son »
 // (qui dit le mot quand on la retourne) et la carte de son indice (dessin, couleur, chiffre, ou le français).
 // Deux cartes qui ne vont pas ensemble se retournent seules après environ une seconde. Pas de limite de coups.
-import { el, icone, muet } from './outils.js?v=111a160d';
-import { cheminSon } from './donnees.js?v=111a160d';
-import { creerLecteur, arreter } from './audio.js?v=111a160d';
-import { visuel } from './cartes.js?v=111a160d';
-import { melanger, bilanEntraine } from './exercices.js?v=111a160d';
-import { avatar } from './avatar.js?v=111a160d';
+import { el, icone, muet } from './outils.js?v=fc1ef3a3';
+import { cheminSon } from './donnees.js?v=fc1ef3a3';
+import { creerLecteur, arreter } from './audio.js?v=fc1ef3a3';
+import { visuel } from './cartes.js?v=fc1ef3a3';
+import { melanger, bilanEntraine } from './exercices.js?v=fc1ef3a3';
+import { avatar } from './avatar.js?v=fc1ef3a3';
 
 const PAIRES = 6;
 const PAUSE = 1000; // le temps de voir les deux cartes avant qu'elles se retournent (pas un chronomètre)

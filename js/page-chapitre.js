@@ -1,13 +1,13 @@
 // Page d'un chapitre : en-tête, trois rubriques, conseil aux parents.
 // Adresse : chapitre.html?langue=nl&annee=p3&chapitre=kleuren&rubrique=decouvre
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser } from './donnees.js?v=111a160d';
-import { parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=111a160d';
-import { afficherDecouvre } from './cartes.js?v=111a160d';
-import { afficherExercices } from './exercices.js?v=111a160d';
-import { avatar, chargerAvatar } from './avatar.js?v=111a160d';
-import { afficherJeux, contenuJeux, jeuxPossibles } from './jeux.js?v=111a160d';
-import { afficherComprends } from './comprends.js?v=111a160d';
-import { habiller } from './saisons.js?v=111a160d';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser } from './donnees.js?v=fc1ef3a3';
+import { parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=fc1ef3a3';
+import { afficherDecouvre } from './cartes.js?v=fc1ef3a3';
+import { afficherExercices } from './exercices.js?v=fc1ef3a3';
+import { avatar, chargerAvatar } from './avatar.js?v=fc1ef3a3';
+import { afficherJeux, contenuJeux, jeuxPossibles } from './jeux.js?v=fc1ef3a3';
+import { afficherComprends } from './comprends.js?v=fc1ef3a3';
+import { habiller } from './saisons.js?v=fc1ef3a3';
 
 const RUBRIQUES = [
   { id: 'comprends', nom: 'Je comprends', icone: 'ampoule' }, // grammaire (v1.65) : seulement avec une section [explication]
