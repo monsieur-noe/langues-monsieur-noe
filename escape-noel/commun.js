@@ -1,6 +1,6 @@
 // Briques communes de l'escape game de Noël : sauvegarde, images, cadenas, indices, étoiles, sapin. Aucun son (décidé le 2026-12-11).
-import { el } from '../js/outils.js?v=905108dd';
-import { DONNEES as D } from './donnees.js?v=905108dd';
+import { el } from '../js/outils.js?v=b86dbdaa';
+import { DONNEES as D } from './donnees.js?v=b86dbdaa';
 
 // ---------- Sauvegarde sur la tablette (une seule clé, aucune donnée personnelle) ----------
 export const CLE = 'escapeNoel2026';
@@ -27,11 +27,18 @@ export function objetsAtelier(v) {
   const manque = etape('enigme1', v).antwoord.toLowerCase(), manqueA = D.enigme1.antwoord.toLowerCase();
   return D.enigme1.objets.map((o) => (o.id === manque ? { ...o, id: manqueA } : o));
 }
+// Les étapes du jeu : version longue, ou version courte (« &court=1 », demandée le 2026-12-13).
+export const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
+export const etapes = (court) => (court ? D.finale.court.etapes : ETAPES);
+// Les étoiles que la version peut gagner, dans l'ordre des énigmes.
+export const etoilesJeu = (court) => ORDRE_ETOILES.filter((n) => etapes(court).some((e) => D[e].ster === n));
+// Le message du téléphone d'une variante (celui de la version courte ne cite que ses étoiles).
+export const bericht = (v, court) => (court ? D.finale.court.berichten : D.finale.berichten)[v];
 // Le code final d'une variante : le chiffre de la lettre, puis les étoiles citées au téléphone.
-export const codeFinal = (v) => D.accueil.antwoord + D.finale.berichten[v].sterren.map((s) => getal(s, v)).join('');
+export const codeFinal = (v, court = false) => D.accueil.antwoord + bericht(v, court).sterren.map((s) => getal(s, v)).join('');
 // Les réponses d'une variante, étape par étape (page enseignant et fiche solutions).
 const FLECHES = { rechts: '→', onder: '↓', links: '←', boven: '↑' };
-export function reponses(v) {
+export function reponses(v, court = false) {
   const e = (n) => etape(n, v);
   return {
     enigme1: e('enigme1').antwoord,
@@ -40,7 +47,7 @@ export function reponses(v) {
     enigme4: `stal ${e('enigme4').antwoord}`,
     enigme5: e('enigme5').antwoord,
     enigme6: `${e('enigme6').etappes.map((x) => `${FLECHES[x.richting]}${x.antwoord}`).join(' ')} → huis ${e('enigme6').antwoord}`,
-    finale: codeFinal(v),
+    finale: codeFinal(v, court),
   };
 }
 
@@ -88,9 +95,10 @@ export function etoile(nom, avecChiffre = true, v = 'A') {
 // ---------- Barre de progression : un sapin, la lettre et 6 emplacements d'étoiles ----------
 export const ORDRE_ETOILES = ['groen', 'geel', 'rood', 'blauw', 'oranje', 'paars'];
 // faites = nombre d'étoiles gagnées ; avecLettre = la lettre est trouvée ; neuve = la dernière étoile vient d'être gagnée (elle s'allume).
-export function sapin(faites, avecLettre, neuve = false) {
-  const places = [[50, 30], [38, 52], [62, 52], [30, 74], [50, 76], [70, 74]];
-  const etoiles = ORDRE_ETOILES.map((n, i) => {
+// noms = les étoiles de la version (4 dans la version courte).
+export function sapin(faites, avecLettre, neuve = false, noms = ORDRE_ETOILES) {
+  const places = noms.length === 6 ? [[50, 30], [38, 52], [62, 52], [30, 74], [50, 76], [70, 74]] : [[50, 32], [38, 54], [62, 54], [50, 76]];
+  const etoiles = noms.map((n, i) => {
     const [x, y] = places[i], gagne = faites > i;
     return `<polygon ${neuve && i === faites - 1 ? 'class="neuve-noel" ' : ''}points="${pointsEtoile(x, y, 9)}" fill="${gagne ? D.sterren[n].kleur : '#fff'}" stroke="#13203b" stroke-width="2" ${gagne ? '' : 'stroke-dasharray="3 2"'}/>`;
   }).join('');
@@ -98,7 +106,7 @@ export function sapin(faites, avecLettre, neuve = false) {
     ? '<rect x="80" y="84" width="17" height="12" rx="2" fill="#fff" stroke="#13203b" stroke-width="2"/><path d="M80 85l8.5 6 8.5-6" fill="none" stroke="#13203b" stroke-width="2"/>'
     : '';
   return svg('0 0 100 100', `<path d="M50 8L80 88H20z" fill="#166534" stroke="#13203b" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="88" width="12" height="10" fill="#92400e" stroke="#13203b" stroke-width="2.5"/>${etoiles}${lettre}`,
-    `${faites} étoile${faites > 1 ? 's' : ''} sur 6${avecLettre ? ', et la lettre' : ''}`);
+    `${faites} étoile${faites > 1 ? 's' : ''} sur ${noms.length}${avecLettre ? ', et la lettre' : ''}`);
 }
 
 // ---------- Indices : « Hulp van de Kerstman », 2 indices puis « Vraag het aan meester Noé! » ----------

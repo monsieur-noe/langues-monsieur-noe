@@ -500,6 +500,19 @@ export const DONNEES = {
       E: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de gele ster, dan de blauwe ster en dan de paarse ster.', sterren: ['geel', 'blauw', 'paars'] },
       F: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de oranje ster, dan de groene ster en dan de gele ster.', sterren: ['oranje', 'groen', 'geel'] },
     },
+    // Version courte (30 à 40 minutes, demandée le 2026-12-13) : adresse avec « &court=1 ».
+    // Seulement la lettre, les énigmes 1 à 4 et le coffre ; le téléphone ne cite que les étoiles de ces énigmes.
+    court: {
+      etapes: ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'finale'],
+      berichten: {
+        A: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de blauwe ster, dan de gele ster en dan de rode ster.', sterren: ['blauw', 'geel', 'rood'] },
+        B: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de blauwe ster, dan de rode ster en dan de gele ster.', sterren: ['blauw', 'rood', 'geel'] },
+        C: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de rode ster, dan de blauwe ster en dan de groene ster.', sterren: ['rood', 'blauw', 'groen'] },
+        D: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de groene ster, dan de blauwe ster en dan de rode ster.', sterren: ['groen', 'blauw', 'rood'] },
+        E: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de gele ster, dan de blauwe ster en dan de groene ster.', sterren: ['geel', 'blauw', 'groen'] },
+        F: { nl: 'Ho ho ho! Mijn code: eerst het getal van mijn brief. Dan de blauwe ster, dan de groene ster en dan de gele ster.', sterren: ['blauw', 'groen', 'geel'] },
+      },
+    },
     victoire: { nl: 'Jullie hebben mijn uitdaging aangekund! Zalig kerstfeest!' },
     diplome: 'Montrez cet écran à Meester Noé.',
     indices: ['Regardez votre sterrenkaart : chaque étoile a un chiffre.', 'N\'utilisez que les étoiles citées, dans l\'ordre.'],

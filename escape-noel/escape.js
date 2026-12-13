@@ -1,12 +1,11 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
-// Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe). La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=905108dd';
-import { neige } from '../js/neige.js?v=905108dd';
-import { DONNEES as D } from './donnees.js?v=905108dd';
-import { svg, lire, ecrire, effacer, codeFinal, etape, getal, objetsAtelier, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=905108dd';
-import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=905108dd';
+// Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe) ; version courte : …&court=1. La progression reste sur la tablette (clé escapeNoel2026).
+import { el } from '../js/outils.js?v=b86dbdaa';
+import { neige } from '../js/neige.js?v=b86dbdaa';
+import { DONNEES as D } from './donnees.js?v=b86dbdaa';
+import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=b86dbdaa';
+import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=b86dbdaa';
 
-const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
 const main = document.querySelector('main');
 let etat = null;
 
@@ -15,19 +14,21 @@ function demarrer() {
   const p = new URLSearchParams(location.search);
   const n = Number(p.get('groupe'));
   const groupe = Number.isInteger(n) && n >= 1 && n <= D.groupes.length ? n : 0;
+  const court = p.get('court') === '1';
   const sauve = lire();
   if (!groupe) {
     // Sans carte : on reprend la partie de la tablette s'il y en a une.
     if (sauve?.groupe) { etat = sauve; return afficher(); }
     return ecran(el('div', { class: 'accueil-vide' }, el('p', { class: 'grand-emoji', 'aria-hidden': 'true' }, '📷'), el('h1', { tabindex: '-1' }, 'Scanne la carte de ton groupe')));
   }
-  if (sauve?.groupe && sauve.groupe !== groupe) {
+  // Une autre partie (autre groupe, ou autre version du même groupe) est en cours sur cette tablette.
+  if (sauve?.groupe && (sauve.groupe !== groupe || !!sauve.court !== court)) {
     return ecran(el('div', { class: 'accueil-vide' }, el('p', { class: 'grand-emoji', 'aria-hidden': 'true' }, '✋'),
-      el('h1', { tabindex: '-1' }, `Cette tablette joue déjà pour le groupe ${sauve.groupe} (${D.groupes[sauve.groupe - 1]?.naam || ''}).`),
+      el('h1', { tabindex: '-1' }, `Cette tablette joue déjà pour le groupe ${sauve.groupe} (${D.groupes[sauve.groupe - 1]?.naam || ''}${sauve.court ? ', version courte' : ''}).`),
       el('p', {}, 'Demande à Meester Noé.')), boutonCle());
   }
   const v = Object.hasOwn(D.finale.berichten, p.get('v') || '') ? p.get('v') : D.groupes[groupe - 1].variante;
-  etat = sauve?.groupe === groupe ? sauve : { groupe, v, etape: 0, phase: 'jeu', sous: 0, vus: [], choix: {} };
+  etat = sauve?.groupe === groupe ? sauve : { groupe, v, court, etape: 0, phase: 'jeu', sous: 0, vus: [], choix: {} };
   ecrire(etat);
   afficher();
 }
@@ -37,7 +38,7 @@ function changer(modif) {
   ecrire(etat);
   afficher();
 }
-const cle = () => ETAPES[etat.etape];
+const cle = () => etapes(etat.court)[etat.etape];
 const donnees = () => etape(cle(), etat.v);
 
 // L'énigme est réussie (ou validée par un code de secours).
@@ -60,10 +61,10 @@ function ecran(...contenu) {
   main.querySelector('h1, h2')?.focus({ preventScroll: true });
 }
 function entete() {
-  const g = D.groupes[etat.groupe - 1];
+  const g = D.groupes[etat.groupe - 1], noms = etoilesJeu(etat.court);
   return el('header', { class: 'bandeau-noel' },
     el('div', { class: 'groupe' }, el('span', { class: 'image-groupe' }, image(g.beeld)), el('span', { lang: 'nl' }, g.naam)),
-    el('div', { class: 'progression' }, sapin(Math.min(6, Math.max(0, etat.etape - 1 + (etat.phase === 'ster' ? 1 : 0))), etat.etape > 0 || etat.phase === 'bravo', etat.phase === 'ster')));
+    el('div', { class: 'progression' }, sapin(Math.min(noms.length, Math.max(0, etat.etape - 1 + (etat.phase === 'ster' ? 1 : 0))), etat.etape > 0 || etat.phase === 'bravo', etat.phase === 'ster', noms)));
 }
 function titre(texte, nl = true) {
   return el('h1', { tabindex: '-1', lang: nl ? 'nl' : null }, texte);
@@ -85,7 +86,7 @@ function boutonCle() {
       if (code === D.pin) {
         fermer();
         // Le jeu repart au début pour le même groupe (ou pour celui de la carte scannée, écran « autre groupe »).
-        const oui = bouton('Oui, tout effacer', () => { effacer(); location.href = etat ? `./?groupe=${etat.groupe}&v=${etat.v}` : location.href; }, 'bouton-principal danger');
+        const oui = bouton('Oui, tout effacer', () => { effacer(); location.href = etat ? `./?groupe=${etat.groupe}&v=${etat.v}${etat.court ? '&court=1' : ''}` : location.href; }, 'bouton-principal danger');
         fenetre('Nouvelle classe', el('p', {}, 'Effacer la partie de cette tablette ? Le jeu recommence au début.'), oui);
         return true;
       }
@@ -352,18 +353,18 @@ function finale() {
   const f = D.finale;
   const aide = hulp(f.indices);
   const telefoon = etat.choix.lu
-    ? bulle(f.berichten[etat.v], 'telefoon')
+    ? bulle(bericht(etat.v, etat.court), 'telefoon')
     : el('div', { class: 'telefoon-noel' }, el('span', { class: 'grand-emoji', 'aria-hidden': 'true' }, '📞'),
       consigne('Le téléphone sonne !'), bouton('Lees het bericht', () => changer({ choix: { lu: true } })));
   return el('div', { class: 'deux-colonnes chiffres-noel' },
     el('div', {}, el('div', { class: 'kist-noel' }, image('kist', { secours: () => coffre(false) })), telefoon),
     el('div', {}, consigne('Trouvez le code du coffre.'),
-      cadenas({ antwoord: codeFinal(etat.v), chiffres: true, ok: () => setTimeout(gagne, 900), aide: aide.suivant, label: 'Code du coffre' }), aide));
+      cadenas({ antwoord: codeFinal(etat.v, etat.court), chiffres: true, ok: () => setTimeout(gagne, 900), aide: aide.suivant, label: 'Code du coffre' }), aide));
 }
 function ecranVictoire() {
   return [
     el('div', { class: 'victoire-noel' }, image('victoire', { secours: () => coffre(true) })),
-    el('div', { class: 'etoiles-fin-noel' }, ...ORDRE_ETOILES.map((n) => etoile(n, true, etat.v))),
+    el('div', { class: 'etoiles-fin-noel' }, ...etoilesJeu(etat.court).map((n) => etoile(n, true, etat.v))),
     bulle(D.finale.victoire, 'bravo'),
     bouton('Notre diplôme ➜', () => changer({ phase: 'diplome' })),
   ];
@@ -374,7 +375,7 @@ function ecranDiplome() {
     el('p', { class: 'surtitre', lang: 'nl' }, 'Diploma van de Kerstman'),
     el('div', { class: 'image-diplome-noel' }, image(g.beeld)),
     titre(g.naam),
-    el('div', { class: 'etoiles-fin-noel' }, ...ORDRE_ETOILES.map((n) => etoile(n, false))),
+    el('div', { class: 'etoiles-fin-noel' }, ...etoilesJeu(etat.court).map((n) => etoile(n, false))),
     el('p', { class: 'mot-secret-noel' }, 'Mot secret : ', el('strong', { lang: 'nl' }, D.motSecret)),
     el('p', { class: 'signature-noel', lang: 'nl' }, 'Meester Noé'),
     consigne(D.finale.diplome));

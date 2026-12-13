@@ -1,11 +1,14 @@
 // Pages à imprimer de l'escape game de Noël (cahier de l'escape game, §9). Une seule page HTML par feuille ;
 // <body data-page="…"> dit laquelle construire. Tout vient de ../donnees.js : rien à changer ici.
-import { el } from '../../js/outils.js?v=905108dd';
-import { DONNEES as D } from '../donnees.js?v=905108dd';
-import { etoile, svg, etape, getal, reponses } from '../commun.js?v=905108dd';
-import { cheminQR } from './qr.js?v=905108dd';
+import { el } from '../../js/outils.js?v=b86dbdaa';
+import { DONNEES as D } from '../donnees.js?v=b86dbdaa';
+import { etoile, svg, etape, getal, reponses, etapes, etoilesJeu, bericht } from '../commun.js?v=b86dbdaa';
+import { cheminQR } from './qr.js?v=b86dbdaa';
 
 const TRAIT = '#000';
+// Version courte (30 à 40 minutes, demandée le 2026-12-13) : « ?court=1 » à l'adresse de la page (qr, dossiers, solutions, sterrenkaart).
+const COURT = new URLSearchParams(location.search).get('court') === '1';
+const VERSION = COURT ? ' · version courte' : '';
 const erreurs = [];
 const mot = (id) => {
   if (!D.woorden[id]) erreurs.push(`Le mot « ${id} » manque dans la liste « woorden » de donnees.js.`);
@@ -64,12 +67,12 @@ function codeQR(nomCarte, adresse) {
   code.classList.add('qr-noel');
   return code;
 }
-const adresseGroupe = (g, i) => `${D.adresse}?groupe=${i + 1}&v=${g.variante}`;
+const adresseGroupe = (g, i) => `${D.adresse}?groupe=${i + 1}&v=${g.variante}${COURT ? '&court=1' : ''}`;
 function carteQR(nomCarte, adresse, image, detail) {
   return el('div', { class: 'carte-qr-noel' }, el('div', { class: 'carte-tete-noel' }, image, el('strong', { lang: 'nl' }, nomCarte)), codeQR(nomCarte, adresse), el('p', { class: 'petit-noel' }, detail));
 }
 function pageQR() {
-  const cartes = D.groupes.map((g, i) => carteQR(g.naam, adresseGroupe(g, i), dessin(g.beeld), `Groupe ${i + 1} · variante ${g.variante}`));
+  const cartes = D.groupes.map((g, i) => carteQR(g.naam, adresseGroupe(g, i), dessin(g.beeld), `Groupe ${i + 1} · variante ${g.variante}${VERSION}`));
   cartes.push(carteQR('RESET', `${D.adresse}reset.html`, el('span', { class: 'emoji-noel', 'aria-hidden': 'true' }, '🔄'), 'Carte de Meester Noé : remet la tablette à zéro.'));
   const feuilles = [];
   for (let i = 0; i < cartes.length; i += 8) {
@@ -84,11 +87,11 @@ function pageSterrenkaart(groupe, i) {
   const tete = i === undefined
     ? el('p', { class: 'ligne-noel' }, el('span', { lang: 'nl' }, 'Groep:'), el('span', { class: 'trait-noel', lang: 'nl' }, groupe?.naam || ''))
     : el('div', { class: 'tete-dossier-noel' }, el('div', { class: 'image-tete-noel' }, dessin(groupe.beeld)),
-      el('div', {}, el('p', { lang: 'nl' }, 'Van de Kerstman'), el('p', { class: 'nom-groupe-noel', lang: 'nl' }, groupe.naam), el('p', { class: 'petit-noel' }, `Groupe ${i + 1}`)),
+      el('div', {}, el('p', { lang: 'nl' }, 'Van de Kerstman'), el('p', { class: 'nom-groupe-noel', lang: 'nl' }, groupe.naam), el('p', { class: 'petit-noel' }, `Groupe ${i + 1}${VERSION}`)),
       el('div', { class: 'qr-tete-noel' }, codeQR(groupe.naam, adresseGroupe(groupe, i)), el('p', { class: 'petit-noel' }, 'Scannez ce code avec la tablette.')));
   return [feuille(tete, titre('Mijn sterrenkaart'),
     el('div', { class: 'brief-noel' }, lettre(), el('span', { class: 'nom-noel', lang: 'nl' }, 'brief'), caseVide('case pour le chiffre de la lettre')),
-    el('div', { class: 'etoiles-noel' }, ...Object.keys(D.sterren).map((n) => el('div', { class: 'etoile-noel' }, etoile(n, false), el('span', { class: 'nom-noel', lang: 'nl' }, n), caseVide(`case pour le chiffre de l'étoile ${n}`)))),
+    el('div', { class: 'etoiles-noel' }, ...etoilesJeu(COURT).map((n) => el('div', { class: 'etoile-noel' }, etoile(n, false), el('span', { class: 'nom-noel', lang: 'nl' }, n), caseVide(`case pour le chiffre de l'étoile ${n}`)))),
     el('h2', { lang: 'nl' }, 'De rollen'),
     el('ul', { class: 'roles-noel' }, ...D.rollen.lijst.map((r) => el('li', {}, el('span', { class: 'icone-noel', 'aria-hidden': 'true' }, r.icoon), el('strong', { lang: 'nl' }, r.nl), el('span', {}, r.fr)))))];
 }
@@ -171,8 +174,9 @@ function pageKaart() {
 // ---------- 8. Les dossiers des groupes (remplacent les enveloppes, décidé le 2026-12-11) ----------
 // Pour chaque groupe : sterrenkaart avec la couverture en haut (code QR du groupe), woordenboek, puis une feuille par « Opdracht N » :
 // 6 feuilles, un nombre pair pour le recto verso (demandé le 2026-12-13).
+// Version courte : seulement les feuilles de ses énigmes (4 feuilles : sterrenkaart, woordenboek, Opdracht 2 et 3).
 function pageDossiers() {
-  const pages = [[D.enigme2, pageCodeboek], [D.enigme3, pageLogique], [D.enigme5, pageWoordzoeker], [D.enigme6, pageKaart]].filter(([e]) => e.dossier).map(([, page]) => page);
+  const pages = [['enigme2', pageCodeboek], ['enigme3', pageLogique], ['enigme5', pageWoordzoeker], ['enigme6', pageKaart]].filter(([n]) => D[n].dossier && etapes(COURT).includes(n)).map(([, page]) => page);
   return D.groupes.flatMap((g, i) => [...pageSterrenkaart(g, i), ...pageWoordenboek(), ...pages.flatMap((page) => page(g))]);
 }
 
@@ -181,19 +185,19 @@ const tableau = (entetes, lignes) => el('table', { class: 'solutions-noel' }, el
 const FLECHES = { rechts: '→', onder: '↓', links: '←', boven: '↑' };
 // Chaque groupe a ses propres réponses (décidé le 2026-12-13) : une colonne par groupe.
 function pageSolutions() {
-  const groupes = D.groupes.map((g) => ({ g, r: reponses(g.variante) }));
+  const groupes = D.groupes.map((g) => ({ g, r: reponses(g.variante, COURT) }));
   groupes.forEach(({ g }) => chemin(g.variante)); // vérifie le chemin de chaque groupe sur le plan
   const ligne = (titreEtape, secours, cellule) => [el('span', {}, el('strong', { lang: 'nl' }, titreEtape), el('br'), `secours ${secours}`), ...groupes.map(cellule)];
   const etoileCase = (n, v) => (D[n].ster ? el('span', { class: 'petit-noel' }, el('br'), `${D[n].ster} = ${getal(D[n].ster, v)}`) : '');
   const lignes = [
     ligne('De brief', D.accueil.secours, () => D.accueil.antwoord),
-    ...['enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6'].map((n, k) => ligne(`${k + 1}. ${D[n].titel}`, D[n].secours, ({ g, r }) => el('span', {}, r[n], etoileCase(n, g.variante)))),
-    ligne(D.finale.titel, D.finale.secours, ({ g, r }) => el('span', {}, el('strong', { class: 'grand-noel' }, r.finale), el('br'), el('span', { class: 'petit-noel' }, D.finale.berichten[g.variante].sterren.join(', ')))),
+    ...etapes(COURT).slice(1, -1).map((n, k) => ligne(`${k + 1}. ${D[n].titel}`, D[n].secours, ({ g, r }) => el('span', {}, r[n], etoileCase(n, g.variante)))),
+    ligne(D.finale.titel, D.finale.secours, ({ g, r }) => el('span', {}, el('strong', { class: 'grand-noel' }, r.finale), el('br'), el('span', { class: 'petit-noel' }, bericht(g.variante, COURT).sterren.join(', ')))),
   ];
-  return [feuilleSimple(titre('Solutions (Meester Noé)', false),
+  return [feuilleSimple(titre(`Solutions (Meester Noé)${VERSION}`, false),
     el('div', { class: 'solutions-groupes-noel' }, tableau(['Étape', ...D.groupes.map((g, i) => el('span', { lang: 'nl' }, `${i + 1}. ${g.naam}`, el('br'), `variante ${g.variante}`))], lignes)),
     el('p', {}, `Mot secret du diplôme : `, el('strong', {}, D.motSecret), `. Page enseignant : maitre.html, code ${D.pin}.`),
-    el('p', { class: 'petit-noel' }, 'Énigme 2, mot 4 : on lit de droite à gauche. Énigme 6 : départ sur la slee en (1,1), on ne compte pas la case où l\'on est. Le code du coffre : 4 (la lettre), puis les étoiles citées au téléphone.'))];
+    el('p', { class: 'petit-noel' }, `Énigme 2, mot 4 : on lit de droite à gauche.${COURT ? '' : ' Énigme 6 : départ sur la slee en (1,1), on ne compte pas la case où l\'on est.'} Le code du coffre : 4 (la lettre), puis les étoiles citées au téléphone.`))];
 }
 
 // Énigme 6 : les cases d'arrêt du chemin d'une variante, depuis la slee en (1,1). Vérifie le plan : aucune maison sur le chemin, la bonne au bout.

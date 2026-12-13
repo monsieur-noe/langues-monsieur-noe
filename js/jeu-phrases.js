@@ -1,11 +1,11 @@
 // Jeu « Les phrases en désordre » (cahier 7.9) : les mots d'une phrase sont mélangés sur de gros boutons ;
 // l'enfant les touche un par un pour les ranger sur une ligne (toucher un mot de la ligne le renvoie en bas).
 // Phrase complète : son enregistrement à écouter pour vérifier ; si l'ordre n'est pas bon, on réessaie.
-import { el, muet } from './outils.js?v=905108dd';
-import { cheminSon } from './donnees.js?v=905108dd';
-import { melanger } from './exercices.js?v=905108dd';
-import { serieOrdre } from './ordre.js?v=905108dd';
-import { dessinPhrase } from './cartes.js?v=905108dd';
+import { el, muet } from './outils.js?v=b86dbdaa';
+import { cheminSon } from './donnees.js?v=b86dbdaa';
+import { melanger } from './exercices.js?v=b86dbdaa';
+import { serieOrdre } from './ordre.js?v=b86dbdaa';
+import { dessinPhrase } from './cartes.js?v=b86dbdaa';
 
 const MAX_MOTS = 5;
 const MAX_PHRASES = 6;

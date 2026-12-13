@@ -2,11 +2,11 @@
 // d'un autre chapitre (ligne « couleurs: kleuren » de chapitre.txt), et la phrase « De ____ is ____. »
 // (« The ____ is ____. » en anglais) à compléter : l'objet parmi 5 mots, la couleur parmi 5 mots. Seconde chance pour chaque trou.
 // Seuls les dessins SVG dont une partie est marquée class="teinte" peuvent être repeints.
-import { el, icone } from './outils.js?v=905108dd';
-import { creerLecteur } from './audio.js?v=905108dd';
-import { lireChapitre, chargerTexte, cheminChapitre, couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=905108dd';
-import { melanger, tirer, propositions, article, sansArticle, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=905108dd';
-import { avatar } from './avatar.js?v=905108dd';
+import { el, icone } from './outils.js?v=b86dbdaa';
+import { creerLecteur } from './audio.js?v=b86dbdaa';
+import { lireChapitre, chargerTexte, cheminChapitre, couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=b86dbdaa';
+import { melanger, tirer, propositions, article, sansArticle, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=b86dbdaa';
+import { avatar } from './avatar.js?v=b86dbdaa';
 
 const NOMBRE = 10;
 const CHOIX = 5;

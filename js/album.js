@@ -1,8 +1,8 @@
 // Album des boss (cahier §7.15) : chaque boss battu (normal, difficile, Expert) y entre avec son dessin, comme dans un
 // Pokédex. Gardé sur l'appareil seulement (clé `album`, comme le héros), jamais envoyé ; rien en mode classe.
 // Les boss pas encore battus s'y voient en ombre. Cadre bronze, argent ou or selon le niveau.
-import { el, icone, LANGUES } from './outils.js?v=905108dd';
-import { cheminChapitre, chargerTexte, lireChapitre, lireCatalogue } from './donnees.js?v=905108dd';
+import { el, icone, LANGUES } from './outils.js?v=b86dbdaa';
+import { cheminChapitre, chargerTexte, lireChapitre, lireCatalogue } from './donnees.js?v=b86dbdaa';
 
 const CLE = 'album';
 export const NIVEAUX = [
