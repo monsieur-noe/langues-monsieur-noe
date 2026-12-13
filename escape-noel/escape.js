@@ -1,9 +1,9 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe). La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=146af98d';
-import { DONNEES as D } from './donnees.js?v=146af98d';
-import { svg, lire, ecrire, effacer, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode } from './commun.js?v=146af98d';
-import { enfant } from './dessins.js?v=146af98d';
+import { el } from '../js/outils.js?v=111a160d';
+import { DONNEES as D } from './donnees.js?v=111a160d';
+import { svg, lire, ecrire, effacer, codeFinal, ORDRE_ETOILES, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=111a160d';
+import { enfant, renne, sapinBoules, coffre } from './dessins.js?v=111a160d';
 
 const ETAPES = ['accueil', 'enigme1', 'enigme2', 'enigme3', 'enigme4', 'enigme5', 'enigme6', 'finale'];
 const main = document.querySelector('main');
@@ -62,7 +62,7 @@ function entete() {
   const g = D.groupes[etat.groupe - 1];
   return el('header', { class: 'bandeau-noel' },
     el('div', { class: 'groupe' }, el('span', { class: 'image-groupe' }, image(g.beeld)), el('span', { lang: 'nl' }, g.naam)),
-    el('div', { class: 'progression' }, sapin(Math.min(6, Math.max(0, etat.etape - 1 + (etat.phase === 'ster' ? 1 : 0))), etat.etape > 0 || etat.phase === 'bravo')));
+    el('div', { class: 'progression' }, sapin(Math.min(6, Math.max(0, etat.etape - 1 + (etat.phase === 'ster' ? 1 : 0))), etat.etape > 0 || etat.phase === 'bravo', etat.phase === 'ster')));
 }
 function titre(texte, nl = true) {
   return el('h1', { tabindex: '-1', lang: nl ? 'nl' : null }, texte);
@@ -83,8 +83,9 @@ function boutonCle() {
     const fermer = fenetre('Code de l\'enseignant', saisieCode({ valider: (code) => {
       if (code === D.pin) {
         fermer();
-        const oui = bouton('Oui, tout effacer', () => { effacer(); location.href = './'; }, 'bouton-principal danger');
-        fenetre('Nouvelle classe', el('p', {}, 'Effacer la partie de cette tablette ? Les élèves recommencent au début en scannant leur carte.'), oui);
+        // Le jeu repart au début pour le même groupe (ou pour celui de la carte scannée, écran « autre groupe »).
+        const oui = bouton('Oui, tout effacer', () => { effacer(); location.href = etat ? `./?groupe=${etat.groupe}&v=${etat.v}` : location.href; }, 'bouton-principal danger');
+        fenetre('Nouvelle classe', el('p', {}, 'Effacer la partie de cette tablette ? Le jeu recommence au début.'), oui);
         return true;
       }
       if (!etat || !['rollen', 'dossier', 'enveloppe', 'jeu'].includes(etat.phase) || code !== donnees().secours) return false;
@@ -103,7 +104,9 @@ function afficher() {
   else if (phase === 'dossier' || phase === 'enveloppe') contenu = ecranDossier(); // « enveloppe » : partie commencée avant le 2026-12-11
   else if (phase === 'ster') contenu = ecranSter();
   else if (phase === 'bravo') contenu = ecranBravoBrief();
-  else contenu = (JEUX[cle()] || bientot)();
+  else if (phase === 'fin') contenu = ecranVictoire();
+  else if (phase === 'diplome') contenu = ecranDiplome();
+  else contenu = JEUX[cle()]();
   ecran(entete(), el('div', { class: `scene ${cle()} phase-${phase}` }, ...[].concat(contenu)), boutonCle());
 }
 
@@ -138,9 +141,6 @@ function ecranSter() {
     consigne(D.sterBericht.fr),
     bouton('Continuer ➜', suivante),
   ];
-}
-function bientot() {
-  return [titre('La suite arrive bientôt ✨', false), consigne('Montrez cet écran à Meester Noé.')];
 }
 
 // ---------- Étape 0 : la lettre ----------
@@ -268,6 +268,115 @@ function enigme3() {
   ];
 }
 
-const JEUX = { accueil, enigme1, enigme2, enigme3 };
+// Le mot trouvé en grand (ex. « NEGEN = 9! ») avec le bouton pour continuer.
+function bravoMot(texte, action, libelle = 'Continuer ➜') {
+  return el('div', { class: 'mot-trouve', 'aria-live': 'polite' }, el('p', { class: 'mot-grand', lang: 'nl' }, texte), bouton(libelle, action));
+}
+function croix(message, texte, nl = false) {
+  message.className = 'message-cadenas faux';
+  message.replaceChildren(el('span', { class: 'signe', 'aria-hidden': 'true' }, '✗'), ' ', el('span', { lang: nl ? 'nl' : null }, texte));
+}
+
+// ---------- Énigme 4 : le renne perdu ----------
+function enigme4() {
+  const e = D.enigme4;
+  const aide = hulp(e.indices);
+  const ecurie = el('div', { class: 'ecurie-noel' }, image('stal', { secours: () => el('span', { class: 'fond-stal-noel' }) }),
+    el('ul', { class: 'stalles-noel' }, ...e.stallen.map((s) => el('li', { class: 'stalle-noel' }, renne(s), el('strong', { lang: 'nl' }, s.label)))));
+  return el('div', { class: 'deux-colonnes chiffres-noel' },
+    el('div', {}, bulle(e.bericht, 'telefoon'), ecurie),
+    el('div', {}, consigne(e.consigne),
+      cadenas({ antwoord: e.antwoord, chiffres: true, ok: () => setTimeout(gagne, 900), aide: aide.suivant, label: 'Numéro de la stalle' }), aide));
+}
+
+// ---------- Énigme 5 : le mot mystère des mots mêlés (feuille du dossier) ----------
+function enigme5() {
+  const e = D.enigme5;
+  const aide = hulp(e.indices);
+  const zone = el('div', {});
+  zone.append(cadenas({ antwoord: e.antwoord, ok: () => setTimeout(() => zone.replaceChildren(bravoMot(e.bravo, gagne)), 700), aide: aide.suivant, label: 'Nombre mystère' }), aide);
+  return el('div', { class: 'deux-colonnes' },
+    el('div', {}, bulle(e.zoek, 'reflechit'), consigne(e.fr), el('p', { class: 'aide-geen', lang: 'nl' }, '→ ↓')),
+    zone);
+}
+
+// ---------- Énigme 6 : le chemin sur le plan, 4 mini-énigmes puis la maison ----------
+const SENS = { rechts: [0, 'vers la droite'], onder: [90, 'vers le bas'], links: [180, 'vers la gauche'], boven: [270, 'vers le haut'] };
+function pijl(richting) {
+  const [angle, nom] = SENS[richting];
+  return svg('0 0 100 100', `<polygon points="6,38 58,38 58,14 94,50 58,86 58,62 6,62" fill="#7c3aed" stroke="#13203b" stroke-width="5" stroke-linejoin="round" transform="rotate(${angle} 50 50)"/>`, nom);
+}
+function enigme6() {
+  const e = D.enigme6, i = etat.sous, n = e.etappes.length;
+  const aide = hulp(e.indices);
+  const route = el('ol', { class: 'route-noel', 'aria-label': 'Le chemin' }, ...e.etappes.map((x, k) => el('li', { class: k === i ? 'actuelle' : '' },
+    pijl(x.richting), el('strong', {}, k < i ? x.antwoord : '?'))));
+  const elfje = el('div', { class: 'mot-elfe' }, el('div', { class: 'tete-elfe' }, image('elf')), phrase(e.elfje, 'bulle-noel'));
+  if (i >= n) {
+    return el('div', { class: 'deux-colonnes chiffres-noel' },
+      el('div', {}, elfje, route, consigne('Suivez le chemin sur le plan.')),
+      el('div', {}, bulle(e.vraag, 'reflechit'),
+        cadenas({ antwoord: e.antwoord, chiffres: true, ok: () => setTimeout(gagne, 900), aide: aide.suivant, label: 'Numéro de la maison' }), aide));
+  }
+  const x = e.etappes[i];
+  const zone = el('div', {});
+  const trouve = () => zone.replaceChildren(el('div', { class: 'mot-trouve', 'aria-live': 'polite' },
+    el('div', { class: 'pijl-grand' }, pijl(x.richting), el('strong', { class: 'mot-grand' }, x.antwoord)),
+    consigne('Tracez ce chemin sur le plan.'),
+    bouton(i === n - 1 ? 'Continuer ➜' : 'Étape suivante ➜', () => changer({ sous: i + 1, choix: {} }))));
+  if (x.keuze && !etat.choix.wie) {
+    // D'abord deviner l'objet (choix par images), gardé au rechargement.
+    const message = el('p', { class: 'message-cadenas', 'aria-live': 'polite' });
+    const choix = el('div', { class: 'images' }, ...x.keuze.map((id) => {
+      const b = el('button', { type: 'button', class: 'carte-image choix-noel', 'aria-label': D.woorden[id].nl }, image(id));
+      b.addEventListener('click', () => (id === x.goed ? changer({ choix: { wie: true } }) : (croix(message, D.fout), secouer(b))));
+      return b;
+    }));
+    zone.append(bulle(x.vraag, 'reflechit'), consigne('Touchez la bonne image.'), choix, message, aide);
+  } else {
+    if (x.keuze) zone.append(el('p', { class: 'exemple-noel objet-trouve-noel', lang: 'nl' }, el('span', { class: 'mini' }, image(x.goed)), `${D.woorden[x.goed].nl}!`));
+    zone.append(bulle(x.vraag2 || x.vraag, 'reflechit'),
+      cadenas({ antwoord: x.antwoord, chiffres: true, ok: () => setTimeout(trouve, 700), aide: aide.suivant, label: `Étape ${i + 1}` }), aide);
+  }
+  return el('div', { class: 'deux-colonnes chiffres-noel' },
+    el('div', {}, elfje, el('div', { class: 'ligne-consigne' }, consigne('Trouvez le nombre.'), el('span', { class: 'compteur-noel', lang: 'nl' }, `Stap ${i + 1} / ${n}`)), route,
+      ...(x.sapin ? [el('div', { class: 'sapin-boules-noel' }, sapinBoules())] : [])),
+    zone);
+}
+
+// ---------- Finale : le coffre ----------
+function finale() {
+  const f = D.finale;
+  const aide = hulp(f.indices);
+  const telefoon = etat.choix.lu
+    ? bulle(f.berichten[etat.v], 'telefoon')
+    : el('div', { class: 'telefoon-noel' }, el('span', { class: 'grand-emoji', 'aria-hidden': 'true' }, '📞'),
+      consigne('Le téléphone sonne !'), bouton('Lees het bericht', () => changer({ choix: { lu: true } })));
+  return el('div', { class: 'deux-colonnes chiffres-noel' },
+    el('div', {}, el('div', { class: 'kist-noel' }, image('kist', { secours: () => coffre(false) })), telefoon),
+    el('div', {}, consigne('Trouvez le code du coffre.'),
+      cadenas({ antwoord: codeFinal(etat.v), chiffres: true, ok: () => setTimeout(gagne, 900), aide: aide.suivant, label: 'Code du coffre' }), aide));
+}
+function ecranVictoire() {
+  return [
+    el('div', { class: 'victoire-noel' }, image('victoire', { secours: () => coffre(true) })),
+    el('div', { class: 'etoiles-fin-noel' }, ...ORDRE_ETOILES.map((n) => etoile(n))),
+    bulle(D.finale.victoire, 'bravo'),
+    bouton('Notre diplôme ➜', () => changer({ phase: 'diplome' })),
+  ];
+}
+function ecranDiplome() {
+  const g = D.groupes[etat.groupe - 1];
+  return el('div', { class: 'diplome-noel' },
+    el('p', { class: 'surtitre', lang: 'nl' }, 'Diploma van de Kerstman'),
+    el('div', { class: 'image-diplome-noel' }, image(g.beeld)),
+    titre(g.naam),
+    el('div', { class: 'etoiles-fin-noel' }, ...ORDRE_ETOILES.map((n) => etoile(n, false))),
+    el('p', { class: 'mot-secret-noel' }, 'Mot secret : ', el('strong', { lang: 'nl' }, D.motSecret)),
+    el('p', { class: 'signature-noel', lang: 'nl' }, 'Meester Noé'),
+    consigne(D.finale.diplome));
+}
+
+const JEUX = { accueil, enigme1, enigme2, enigme3, enigme4, enigme5, enigme6, finale };
 
 demarrer();

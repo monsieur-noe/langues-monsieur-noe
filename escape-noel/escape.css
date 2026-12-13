@@ -110,6 +110,7 @@
 .deux-colonnes > * { min-width: 0; }
 @media (orientation: landscape) and (min-width: 900px) {
   .deux-colonnes { grid-template-columns: 1fr minmax(38.5rem, 1fr); align-items: start; } /* 38.5rem : 10 touches de 56 px au moins */
+  .deux-colonnes.chiffres-noel { grid-template-columns: 3fr minmax(24rem, 2fr); } /* clavier à chiffres : 5 touches par ligne */
 }
 .ligne-consigne { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .compteur-noel { padding: .3rem .9rem; font-size: 1.5rem; font-weight: 700; background: #fff; border: 2px solid var(--encre); border-radius: 2rem; }
@@ -161,6 +162,49 @@
 .cadeau[aria-pressed="true"]::after { content: "✓"; position: absolute; right: -.4rem; top: -.4rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; font-size: 1rem; font-weight: 700; color: #fff; background: #15803d; border-radius: 50%; }
 .enigme3 .bouton-principal { width: 100%; }
 
+/* ---------- Énigme 4 : l'écurie ---------- */
+.ecurie-noel { position: relative; margin: .6rem 0; padding: .5rem; border: 3px solid var(--encre); border-radius: 1.2rem; overflow: hidden; }
+.ecurie-noel > .dessin-noel, .fond-stal-noel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fond-stal-noel { background: repeating-linear-gradient(90deg, #c08a4e 0 2.2rem, #a8733d 2.2rem 2.4rem); }
+.stalles-noel { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.stalle-noel { padding: .3rem .2rem; text-align: center; background: rgba(255, 255, 255, .9); border: 3px solid var(--encre); border-radius: 1rem; }
+.stalle-noel svg { display: block; width: 100%; max-height: 8rem; }
+.stalle-noel strong { display: block; font-size: 1.4rem; }
+
+/* ---------- Énigme 6 : le chemin ---------- */
+.route-noel { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; padding: 0; }
+.route-noel li { display: flex; align-items: center; gap: .2rem; padding: .25rem .6rem; font-size: 1.75rem; font-weight: 700; background: #fff; border: 3px solid var(--trait); border-radius: 1rem; }
+.route-noel li.actuelle { border: 4px solid var(--encre); background: #fff7d6; }
+.route-noel svg { width: 2.75rem; height: 2.75rem; }
+.pijl-grand { display: flex; align-items: center; justify-content: center; gap: .8rem; }
+.pijl-grand svg { width: 6rem; height: 6rem; }
+.sapin-boules-noel svg { display: block; width: min(15rem, 60%); height: auto; margin: .4rem auto; }
+.choix-noel { padding: 0; background: #fff; cursor: pointer; }
+/* En portrait, tout tient sans défiler jusqu'au clavier. */
+@media (orientation: portrait) {
+  .stalle-noel svg { max-height: 6rem; }
+  .sapin-boules-noel svg { width: min(11rem, 40%); }
+}
+.objet-trouve-noel { justify-content: center; }
+
+/* ---------- Finale : le coffre, la victoire, le diplôme ---------- */
+.telefoon-noel { text-align: center; }
+.telefoon-noel .grand-emoji { margin: .3rem 0 0; font-size: 4rem; }
+.kist-noel { width: min(18rem, 70%); margin: .5rem auto; }
+.kist-noel svg, .victoire-noel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.victoire-noel { width: min(22rem, 70vw); margin: 2.5rem auto .5rem; }
+.victoire-noel .couvercle-noel { transform-box: fill-box; transform-origin: 0% 100%; transform: rotate(-30deg); }
+.etoiles-fin-noel { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+.etoiles-fin-noel svg { width: 3.5rem; height: 3.5rem; }
+.phase-fin, .phase-diplome { text-align: center; }
+.phase-fin .bulle-kerstman { max-width: 42rem; margin: .5rem auto; text-align: left; }
+.diplome-noel { max-width: 40rem; margin: 1rem auto; padding: 1.2rem 1.5rem; background: #fff; border: 8px double var(--or); border-radius: 1.5rem; }
+.image-diplome-noel { width: 6rem; height: 6rem; margin: 0 auto; }
+.image-diplome-noel .emoji { font-size: 4.5rem; }
+.mot-secret-noel { font-size: 1.75rem; }
+.mot-secret-noel strong { letter-spacing: .15em; color: var(--houx); }
+.signature-noel { display: inline-block; margin-top: 1rem; padding-top: .3rem; border-top: 2px solid var(--encre); font-size: 1.75rem; font-style: italic; }
+
 /* ---------- Page enseignant ---------- */
 .maitre { padding-top: 1rem; }
 .solutions { width: 100%; border-collapse: collapse; background: #fff; font-size: 1.25rem; }
@@ -173,6 +217,47 @@
 @media (prefers-reduced-motion: no-preference) {
   .scene { animation: arrive-noel .3s var(--ease) both; }
   @keyframes arrive-noel { from { opacity: 0; transform: translateY(8px); } }
+  /* Le coffre s'ouvre doucement, puis les cadeaux apparaissent. */
+  .victoire-noel .couvercle-noel { animation: ouvre-noel 1.6s ease-out .3s both; }
+  .victoire-noel .tresor-noel { animation: tresor-noel .8s ease-out 1.4s both; }
+  @keyframes ouvre-noel { from { transform: rotate(0); } }
+  @keyframes tresor-noel { from { opacity: 0; transform: translateY(24px); } }
+
+  /* Petites animations, dans l'esprit du site (css/style.css) : courtes, une seule fois, jamais en boucle. */
+  /* Étoile gagnée : elle arrive en grandissant ; celle du sapin du bandeau s'allume juste après. */
+  .phase-ster .grande-etoile svg { animation: allume-noel .8s var(--ease) both; }
+  .progression .neuve-noel { transform-box: fill-box; transform-origin: center; animation: allume-noel .7s var(--ease) .5s both; }
+  @keyframes allume-noel { 0% { transform: scale(.15); opacity: 0; } 50% { transform: scale(1.25); opacity: 1; } 75% { transform: scale(.95) rotate(-5deg); } 100% { transform: none; } }
+  /* Cadenas : la case qu'on remplit grossit un instant ; une erreur le secoue doucement (la croix reste). */
+  .case.neuve-noel { animation: pousse-noel .25s var(--ease); }
+  .secoue-noel { animation: secoue-noel .4s ease-out; }
+  .message-cadenas.juste .signe { animation: pousse-noel .35s var(--ease); }
+  .message-cadenas.faux .signe { animation: fondu-noel .25s ease-out; }
+  @keyframes pousse-noel { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: none; } }
+  @keyframes secoue-noel { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+  @keyframes fondu-noel { from { opacity: 0; } }
+  /* Atelier : la coche de l'objet touché pousse, son nom arrive. */
+  .objet.actif .coche { animation: pousse-noel .35s var(--ease); }
+  .nom-objet strong, .indice { animation: arrive-noel .3s var(--ease) both; }
+  /* Mot trouvé : l'image et le mot grossissent une fois. */
+  .mot-trouve .carte-image.grande, .mot-trouve .pijl-grand svg { animation: pousse-noel .4s var(--ease) both; }
+  .mot-trouve .mot-grand { animation: grossit-noel .6s var(--ease) .15s; }
+  @keyframes grossit-noel { 50% { transform: scale(1.12); } }
+  /* Cadeau choisi : la petite coche pousse. */
+  .cadeau[aria-pressed="true"]::after { animation: pousse-noel .3s var(--ease); }
+  /* Dossier : il arrive en se redressant, puis son numéro pousse. */
+  .dossier-noel { animation: dossier-noel .5s var(--ease) both; }
+  .dossier-noel strong { animation: pousse-noel .35s var(--ease) .4s both; }
+  @keyframes dossier-noel { from { opacity: 0; transform: rotate(-8deg) scale(.8); } }
+  /* Victoire et diplôme : les 6 étoiles s'allument l'une après l'autre ; le diplôme arrive doucement. */
+  .etoiles-fin-noel svg { animation: allume-noel .6s var(--ease) both; }
+  .etoiles-fin-noel svg:nth-child(2) { animation-delay: .15s; }
+  .etoiles-fin-noel svg:nth-child(3) { animation-delay: .3s; }
+  .etoiles-fin-noel svg:nth-child(4) { animation-delay: .45s; }
+  .etoiles-fin-noel svg:nth-child(5) { animation-delay: .6s; }
+  .etoiles-fin-noel svg:nth-child(6) { animation-delay: .75s; }
+  .diplome-noel { animation: diplome-noel .5s var(--ease) both; }
+  @keyframes diplome-noel { from { opacity: 0; transform: scale(.94); } }
 }
 @media (prefers-reduced-motion: reduce) {
   .objet, .touche, .bouton-principal { transition: none; }

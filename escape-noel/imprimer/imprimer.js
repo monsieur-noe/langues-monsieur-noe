@@ -3,7 +3,7 @@
 import { el } from '../../js/outils.js?v=7265656f';
 import { DONNEES as D } from '../donnees.js?v=7265656f';
 import { etoile, svg, codeFinal } from '../commun.js?v=7265656f';
-import { cheminQR } from './qr.js?v=146af98d';
+import { cheminQR } from './qr.js?v=111a160d';
 
 const TRAIT = '#000';
 const erreurs = [];
@@ -13,11 +13,13 @@ const mot = (id) => {
 };
 const nom = (id) => mot(id).nl.split(' ').pop(); // « de ster » → « ster »
 
+// Emoji qui sortent en carré noir dans le PDF (vu le 2026-12-11) : version en traits noirs.
+const EMOJI_PAPIER = { '✂️': '✂︎' };
 // Image Gemini (../images/<id>.png), sinon le dessin provisoire.
 function dessin(id) {
   const w = mot(id);
   const img = el('img', { src: `../images/${id}.png`, alt: w.nl, class: 'dessin-noel' });
-  img.addEventListener('error', () => img.replaceWith(el('span', { class: 'emoji-noel', role: 'img', 'aria-label': w.nl }, w.emoji)), { once: true });
+  img.addEventListener('error', () => img.replaceWith(el('span', { class: 'emoji-noel', role: 'img', 'aria-label': w.nl }, EMOJI_PAPIER[w.emoji] || w.emoji)), { once: true });
   return img;
 }
 const caseVide = (label) => el('span', { class: 'case-noel', role: 'img', 'aria-label': label });

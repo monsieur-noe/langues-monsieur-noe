@@ -1,6 +1,6 @@
 // Briques communes de l'escape game de Noël : sauvegarde, images, cadenas, indices, étoiles, sapin. Aucun son (décidé le 2026-12-11).
-import { el } from '../js/outils.js?v=146af98d';
-import { DONNEES as D } from './donnees.js?v=146af98d';
+import { el } from '../js/outils.js?v=111a160d';
+import { DONNEES as D } from './donnees.js?v=111a160d';
 
 // ---------- Sauvegarde sur la tablette (une seule clé, aucune donnée personnelle) ----------
 export const CLE = 'escapeNoel2026';
@@ -60,12 +60,12 @@ export function etoile(nom, avecChiffre = true) {
 
 // ---------- Barre de progression : un sapin, la lettre et 6 emplacements d'étoiles ----------
 export const ORDRE_ETOILES = ['groen', 'geel', 'rood', 'blauw', 'oranje', 'paars'];
-// faites = nombre d'étoiles gagnées ; avecLettre = la lettre est trouvée.
-export function sapin(faites, avecLettre) {
+// faites = nombre d'étoiles gagnées ; avecLettre = la lettre est trouvée ; neuve = la dernière étoile vient d'être gagnée (elle s'allume).
+export function sapin(faites, avecLettre, neuve = false) {
   const places = [[50, 30], [38, 52], [62, 52], [30, 74], [50, 76], [70, 74]];
   const etoiles = ORDRE_ETOILES.map((n, i) => {
     const [x, y] = places[i], gagne = faites > i;
-    return `<polygon points="${pointsEtoile(x, y, 9)}" fill="${gagne ? D.sterren[n].kleur : '#fff'}" stroke="#13203b" stroke-width="2" ${gagne ? '' : 'stroke-dasharray="3 2"'}/>`;
+    return `<polygon ${neuve && i === faites - 1 ? 'class="neuve-noel" ' : ''}points="${pointsEtoile(x, y, 9)}" fill="${gagne ? D.sterren[n].kleur : '#fff'}" stroke="#13203b" stroke-width="2" ${gagne ? '' : 'stroke-dasharray="3 2"'}/>`;
   }).join('');
   const lettre = avecLettre
     ? '<rect x="80" y="84" width="17" height="12" rx="2" fill="#fff" stroke="#13203b" stroke-width="2"/><path d="M80 85l8.5 6 8.5-6" fill="none" stroke="#13203b" stroke-width="2"/>'
@@ -90,6 +90,13 @@ export function hulp(indices) {
   return boite;
 }
 
+// Petite secousse (erreur) : la classe est retirée puis remise pour rejouer l'animation à chaque erreur.
+export function secouer(x) {
+  x.classList.remove('secoue-noel');
+  void x.offsetWidth;
+  x.classList.add('secoue-noel');
+}
+
 // ---------- Cadenas à lettres ou à chiffres, avec clavier maison ----------
 // ok() est appelé quand la réponse est juste. Après 3 essais ratés, il propose un indice (aide()).
 export function cadenas({ antwoord, chiffres = false, ok, aide, label = 'Code' }) {
@@ -106,6 +113,7 @@ export function cadenas({ antwoord, chiffres = false, ok, aide, label = 'Code' }
   const taper = (c) => {
     if (saisie.length >= n) return;
     saisie += c; message.replaceChildren(); message.className = 'message-cadenas'; dessiner();
+    cases.children[saisie.length - 1].classList.add('neuve-noel'); // seule la case qu'on vient de remplir grossit
   };
   const effacer1 = () => { saisie = saisie.slice(0, -1); message.replaceChildren(); dessiner(); };
   const valider = () => {
@@ -120,6 +128,7 @@ export function cadenas({ antwoord, chiffres = false, ok, aide, label = 'Code' }
     rates++;
     message.className = 'message-cadenas faux';
     message.replaceChildren(el('span', { class: 'signe', 'aria-hidden': 'true' }, '✗'), ` ${D.fout}`);
+    secouer(cases);
     if (aide && rates % 3 === 0) demande.hidden = false;
   };
   const touches = (chiffres ? '1234567890' : 'AZERTYUIOPQSDFGHJKLMWXCVBN').split('').map((c) => { // lettres : clavier AZERTY, 3 rangées

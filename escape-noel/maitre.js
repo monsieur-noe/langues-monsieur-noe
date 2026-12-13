@@ -1,7 +1,7 @@
 // Page enseignant de l'escape game : solutions, codes, remise à zéro, mode d'emploi. Protégée par un simple code PIN.
-import { el } from '../js/outils.js?v=146af98d';
-import { DONNEES as D } from './donnees.js?v=146af98d';
-import { saisieCode, effacer, lire, codeFinal, etoile } from './commun.js?v=146af98d';
+import { el } from '../js/outils.js?v=111a160d';
+import { DONNEES as D } from './donnees.js?v=111a160d';
+import { saisieCode, effacer, lire, codeFinal, etoile } from './commun.js?v=111a160d';
 
 const main = document.querySelector('main');
 
@@ -55,7 +55,7 @@ function page() {
     el('h2', {}, 'Codes finaux'), codes,
     el('p', {}, 'Mot secret du diplôme : ', el('strong', {}, D.motSecret)),
     el('h2', {}, 'Pages à imprimer'),
-    el('p', {}, 'Bientôt : cartes QR, sterrenkaart, woordenboek, codeboek, grille logique, woordzoeker, plan, un dossier par groupe.'),
+    el('p', {}, el('a', { href: 'imprimer/index.html' }, 'Toutes les pages à imprimer'), ' : cartes QR, dossiers des groupes, fiche solutions.'),
     el('h2', {}, 'Le jour J'),
     el('ol', { class: 'mode-emploi' }, ...[
       'Avant la classe : scannez la carte RESET sur chaque tablette.',
