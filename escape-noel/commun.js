@@ -1,6 +1,6 @@
 // Briques communes de l'escape game de Noël : sauvegarde, images, cadenas, indices, étoiles, sapin. Aucun son (décidé le 2026-12-11).
-import { el } from '../js/outils.js?v=b86dbdaa';
-import { DONNEES as D } from './donnees.js?v=b86dbdaa';
+import { el } from '../js/outils.js?v=fd4f8c8d';
+import { DONNEES as D } from './donnees.js?v=fd4f8c8d';
 
 // ---------- Sauvegarde sur la tablette (une seule clé, aucune donnée personnelle) ----------
 export const CLE = 'escapeNoel2026';
@@ -81,7 +81,7 @@ export function svg(viewBox, html, label) {
   s.innerHTML = html; // dessins écrits ici, jamais de texte venu d'ailleurs
   return s;
 }
-const pointsEtoile = (cx, cy, r) => Array.from({ length: 10 }, (_, i) => {
+export const pointsEtoile = (cx, cy, r) => Array.from({ length: 10 }, (_, i) => {
   const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r;
   return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`;
 }).join(' ');
@@ -110,13 +110,14 @@ export function sapin(faites, avecLettre, neuve = false, noms = ORDRE_ETOILES) {
 }
 
 // ---------- Indices : « Hulp van de Kerstman », 2 indices puis « Vraag het aan meester Noé! » ----------
-export function hulp(indices) {
+// textes : version anglaise P6 (bouton et dernier message dans une autre langue).
+export function hulp(indices, { knopTekst = D.hulpKnop, op = D.hulpOp, lang = 'nl' } = {}) {
   let vus = 0;
   const zone = el('div', { class: 'indices', 'aria-live': 'polite' });
-  const knop = el('button', { type: 'button', class: 'bouton-hulp' }, el('span', { 'aria-hidden': 'true' }, '💡 '), el('span', { lang: 'nl' }, D.hulpKnop));
+  const knop = el('button', { type: 'button', class: 'bouton-hulp' }, el('span', { 'aria-hidden': 'true' }, '💡 '), el('span', { lang }, knopTekst));
   const suivant = () => {
     if (vus < indices.length) zone.append(el('p', { class: 'indice' }, `💡 ${indices[vus++]}`));
-    else if (!zone.querySelector('.fin-indices')) zone.append(el('p', { class: 'indice fin-indices', lang: 'nl' }, `🙋 ${D.hulpOp}`));
+    else if (!zone.querySelector('.fin-indices')) zone.append(el('p', { class: 'indice fin-indices', lang }, `🙋 ${op}`));
     zone.lastElementChild.scrollIntoView?.({ block: 'nearest' });
   };
   knop.addEventListener('click', suivant);

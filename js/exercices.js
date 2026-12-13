@@ -1,15 +1,15 @@
 // Rubriques « Je m'entraîne » et « Je vérifie » : un seul moteur d'exercices à choix, cinq variantes (cahier 7.4),
 // puis les dictées en bas de « Je m'entraîne » (cahier 7.4 bis). Rien n'est enregistré.
-import { el, icone, muet, parametre } from './outils.js?v=b86dbdaa';
-import { creerLecteur, arreter } from './audio.js?v=b86dbdaa';
-import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=b86dbdaa';
-import { positionReponse, cheminSon } from './donnees.js?v=b86dbdaa';
-import { avatar, chargerAvatar } from './avatar.js?v=b86dbdaa';
-import { serieOrdre } from './ordre.js?v=b86dbdaa';
-import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=b86dbdaa';
-import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=b86dbdaa';
-import { preparerVoitures, lancerVoitures } from './voitures.js?v=b86dbdaa';
-import { allumerFlamme } from './flammes.js?v=b86dbdaa';
+import { el, icone, muet, parametre } from './outils.js?v=fd4f8c8d';
+import { creerLecteur, arreter } from './audio.js?v=fd4f8c8d';
+import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=fd4f8c8d';
+import { positionReponse, cheminSon } from './donnees.js?v=fd4f8c8d';
+import { avatar, chargerAvatar } from './avatar.js?v=fd4f8c8d';
+import { serieOrdre } from './ordre.js?v=fd4f8c8d';
+import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=fd4f8c8d';
+import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=fd4f8c8d';
+import { preparerVoitures, lancerVoitures } from './voitures.js?v=fd4f8c8d';
+import { allumerFlamme } from './flammes.js?v=fd4f8c8d';
 
 // Consigne de chaque variante : pictogramme + phrase de 8 mots au plus.
 // Le nom sert aussi au fichier de consigne sonore facultatif : contenu/<langue>/consignes/<nom>.m4a

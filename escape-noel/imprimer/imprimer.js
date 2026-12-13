@@ -1,14 +1,17 @@
 // Pages à imprimer de l'escape game de Noël (cahier de l'escape game, §9). Une seule page HTML par feuille ;
 // <body data-page="…"> dit laquelle construire. Tout vient de ../donnees.js : rien à changer ici.
-import { el } from '../../js/outils.js?v=b86dbdaa';
-import { DONNEES as D } from '../donnees.js?v=b86dbdaa';
-import { etoile, svg, etape, getal, reponses, etapes, etoilesJeu, bericht } from '../commun.js?v=b86dbdaa';
-import { cheminQR } from './qr.js?v=b86dbdaa';
+import { el } from '../../js/outils.js?v=fd4f8c8d';
+import { DONNEES as D } from '../donnees.js?v=fd4f8c8d';
+import { etoile, svg, etape, getal, reponses, etapes, etoilesJeu, bericht, objetsAtelier } from '../commun.js?v=fd4f8c8d';
+import { enfant, renne, sapinBoules, coffre } from '../dessins.js?v=fd4f8c8d';
+import { cheminQR } from './qr.js?v=fd4f8c8d';
+import { TRAIT, caseVide, feuilleSimple, feuille, titre, fleche } from './decor.js?v=fd4f8c8d';
 
-const TRAIT = '#000';
 // Version courte (30 à 40 minutes, demandée le 2026-12-13) : « ?court=1 » à l'adresse de la page (qr, dossiers, solutions, sterrenkaart).
 const COURT = new URLSearchParams(location.search).get('court') === '1';
-const VERSION = COURT ? ' · version courte' : '';
+// Version papier, sans tablette (demandée le 2026-12-13) : « ?papier=1 » (dossiers, solutions). Version longue ; Meester Noé vérifie chaque réponse.
+const PAPIER = !COURT && new URLSearchParams(location.search).get('papier') === '1';
+const VERSION = COURT ? ' · version courte' : PAPIER ? ' · version papier' : '';
 const erreurs = [];
 const mot = (id) => {
   if (!D.woorden[id]) erreurs.push(`Le mot « ${id} » manque dans la liste « woorden » de donnees.js.`);
@@ -25,39 +28,19 @@ function dessin(id) {
   img.addEventListener('error', () => img.replaceWith(el('span', { class: 'emoji-noel', role: 'img', 'aria-label': w.nl }, EMOJI_PAPIER[w.emoji] || w.emoji)), { once: true });
   return img;
 }
-const caseVide = (label) => el('span', { class: 'case-noel', role: 'img', 'aria-label': label });
-const feuilleSimple = (...enfants) => el('section', { class: 'feuille-noel' }, ...enfants); // cartes QR et solutions : sans décor
-// Feuille des élèves : cadre de Noël, houx dans les coins, et petits dessins à colorier dans la place qui reste en bas (décor ajouté le 2026-12-13).
-let numero = 0;
-const feuille = (...enfants) => el('section', { class: 'feuille-noel fete-noel' },
-  ...['hg', 'hd', 'bg', 'bd'].map((c) => { const h = houx(); h.classList.add('coin-noel', c); return h; }),
-  ...enfants, el('div', { class: 'bas-noel' }, coloriage(numero++)));
-const titre = (texte, nl = true) => el('h1', { lang: nl ? 'nl' : 'fr' }, flocon(), el('span', {}, texte), flocon());
 // Onglet « Opdracht N » en haut d'une feuille du dossier (« dossier: N » dans donnees.js).
 const opdracht = (e) => (e.dossier ? el('p', { class: 'opdracht-noel', lang: 'nl' }, `Opdracht ${e.dossier}`) : '');
+// Version papier : « Opdracht N » et le nom du groupe en haut de chaque feuille (chaque groupe a ses réponses : ne pas mélanger).
+const tetePapier = (n, groupe) => el('div', { class: 'ligne-opdracht-noel' }, n ? el('p', { class: 'opdracht-noel', lang: 'nl' }, `Opdracht ${n}`) : el('span'), el('span', { lang: 'nl' }, groupe.naam));
+// Cases où le groupe écrit sa réponse (une par lettre ou chiffre), à montrer à Meester Noé.
+const reponse = (n, texte = 'Antwoord:') => el('p', { class: 'reponse-papier-noel' }, el('strong', { lang: 'nl' }, texte), ...Array.from({ length: n }, () => caseVide('case à remplir')));
+const parole = (texte, qui = 'kerstman') => el('div', { class: 'parole-papier-noel' }, el('span', { class: 'qui-papier-noel' }, dessin(qui)), el('p', { lang: 'nl' }, texte));
 
 // ---------- Petits dessins (traits noirs, lisibles en noir et blanc) ----------
-const fleche = (sens) => svg('0 0 60 40', `<path d="M4 20h40M30 6l16 14-16 14" fill="none" stroke="${TRAIT}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="rotate(${{ rechts: 0, onder: 90, links: 180, boven: 270 }[sens]} 30 20)"/>`, { rechts: 'vers la droite', onder: 'vers le bas', links: 'vers la gauche', boven: 'vers le haut' }[sens]);
 const huis = (n) => svg('0 0 100 100', `<path d="M6 40L50 6l44 34" fill="#fff" stroke="${TRAIT}" stroke-width="6" stroke-linejoin="round"/><rect x="14" y="38" width="72" height="56" fill="#fff" stroke="${TRAIT}" stroke-width="6"/><rect x="28" y="44" width="44" height="50" fill="#fff" stroke="${TRAIT}" stroke-width="5"/><text x="50" y="86" text-anchor="middle" font-size="44" font-weight="700" fill="${TRAIT}">${n}</text>`, `maison ${n}`);
 const sapinDecor = () => svg('0 0 100 100', `<path d="M50 8L80 70H20z" fill="#fff" stroke="${TRAIT}" stroke-width="6" stroke-linejoin="round"/><path d="M28 52h44M36 34h28" stroke="${TRAIT}" stroke-width="4"/><rect x="43" y="70" width="14" height="18" fill="#fff" stroke="${TRAIT}" stroke-width="5"/>`, 'sapin');
 const lettre = () => svg('0 0 100 70', `<rect x="6" y="6" width="88" height="58" rx="6" fill="#fff" stroke="${TRAIT}" stroke-width="6"/><path d="M8 10l42 30 42-30" fill="none" stroke="${TRAIT}" stroke-width="6" stroke-linejoin="round"/>`, 'la lettre');
-// Décor (traits noirs, fond blanc : à colorier) : houx des coins, flocons du titre, dessins du bas.
-// Le houx est tourné pour que ses baies se posent sur le coin du cadre et ses feuilles longent les deux bords.
-const houx = () => svg('0 0 60 60', `<g transform="rotate(135 30 30)"><path d="M30 30C22 10 8 14 4 8c2 8-2 12 2 16-4 2-2 8 4 8 2 4 8 4 10 0 4 2 8-2 10-2z" fill="#fff" stroke="${TRAIT}" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 30C50 22 46 8 52 4c-8 2-12-2-16 2-2-4-8-2-8 4-4 2-4 8 0 10-2 4 2 8 2 10z" fill="#fff" stroke="${TRAIT}" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 30 10 14M30 30 46 10" stroke="${TRAIT}" stroke-width="1.6"/><circle cx="31" cy="35" r="5" fill="#fff" stroke="${TRAIT}" stroke-width="2.6"/><circle cx="39" cy="38" r="5" fill="#fff" stroke="${TRAIT}" stroke-width="2.6"/><circle cx="33" cy="44" r="5" fill="#fff" stroke="${TRAIT}" stroke-width="2.6"/></g>`);
-const flocon = () => { const f = svg('0 0 24 24', `<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 3 3-3M9 20.5l3-3 3 3M3.5 10l3.5 2-3.5 2M20.5 10 17 12l3.5 2" fill="none" stroke="${TRAIT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`); f.classList.add('flocon-titre-noel'); return f; };
-const C = `fill="#fff" stroke="${TRAIT}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
-const DECOR = {
-  sapin: `<path d="M50 6 74 44H62L84 78H66L90 112H10l24-34H16l22-34H26z" ${C}/><rect x="42" y="112" width="16" height="14" ${C}/><path d="M34 60q16 8 32-4M26 94q24 10 48-4" ${C} fill="none"/><circle cx="44" cy="40" r="4" ${C}/><circle cx="60" cy="72" r="4" ${C}/><circle cx="36" cy="100" r="4" ${C}/><circle cx="68" cy="102" r="4" ${C}/><path d="M50 0l3 6h6l-5 4 2 6-6-4-6 4 2-6-5-4h6z" ${C}/>`,
-  cadeau: `<rect x="14" y="58" width="72" height="62" ${C}/><rect x="8" y="42" width="84" height="18" ${C}/><path d="M50 42v78" ${C}/><path d="M50 42C40 22 22 24 28 36c4 6 14 6 22 6zM50 42c10-20 28-18 22-6-4 6-14 6-22 6z" ${C}/><circle cx="30" cy="84" r="5" ${C}/><circle cx="70" cy="100" r="5" ${C}/>`,
-  bonhomme: `<circle cx="50" cy="96" r="28" ${C}/><circle cx="50" cy="50" r="20" ${C}/><path d="M30 6h40l-4 20H34z" ${C}/><path d="M24 26h52" ${C}/><circle cx="43" cy="46" r="2.5" fill="${TRAIT}"/><circle cx="57" cy="46" r="2.5" fill="${TRAIT}"/><path d="M50 52l14 4-14 2z" ${C}/><path d="M32 66q18 8 36 0v8q-18 8-36 0z" ${C}/><circle cx="50" cy="88" r="3" fill="${TRAIT}"/><circle cx="50" cy="102" r="3" fill="${TRAIT}"/><path d="M24 86 6 72M76 86l18-14" ${C}/>`,
-  etoile: `<path d="M50 14l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" ${C}/><circle cx="50" cy="50" r="8" ${C}/>`,
-  bougie: `<rect x="36" y="50" width="28" height="64" rx="3" ${C}/><path d="M36 64l28-10M36 82l28-10M36 100l28-10" ${C}/><path d="M50 50v-8" ${C}/><path d="M50 18c8 10 8 20 0 24-8-4-8-14 0-24z" ${C}/><path d="M22 118h56" ${C}/><path d="M24 118q-8-10 4-14M76 118q8-10-4-14" ${C} fill="none"/>`,
-  cloche: `<path d="M50 30c-16 0-24 14-24 30v24l-8 12h64l-8-12V60c0-16-8-30-24-30z" ${C}/><circle cx="50" cy="104" r="7" ${C}/><path d="M42 30q8-14 16 0" ${C} fill="none"/><path d="M34 26 22 14l-6 10zM66 26l12-12 6 10z" ${C}/>`,
-  boule: `<circle cx="50" cy="74" r="34" ${C}/><rect x="42" y="30" width="16" height="12" ${C}/><path d="M50 30q-8-14 0-20q8 6 0 20" ${C} fill="none"/><path d="M18 66q32 16 64 0M20 88q30 12 60 0" ${C} fill="none"/>`,
-};
-// Une rangée de 5 dessins, qui change d'une feuille à l'autre.
-const NOMS_DECOR = Object.keys(DECOR);
-const coloriage = (n) => svg('0 0 560 130', Array.from({ length: 5 }, (_, i) => `<g transform="translate(${i * 112 + 6} 2)">${DECOR[NOMS_DECOR[(n + i * 3) % NOMS_DECOR.length]]}</g>`).join(''));
+// Décor des feuilles (cadre, houx, flocons, coloriage) : decor.js, commun avec la version P5-P6.
 
 // ---------- 1. Cartes QR (8 par feuille A4) ----------
 function codeQR(nomCarte, adresse) {
@@ -82,18 +65,20 @@ function pageQR() {
 }
 
 // ---------- 2. Mijn sterrenkaart ----------
+// Version papier : le rôle de la tablette devient celui qui va montrer la réponse à Meester Noé.
+const ROL_PAPIER = { icoon: '🏃', nl: 'De boodschapper', fr: 'montre la réponse à Meester Noé' };
 // Dans un dossier (`i` = numéro du groupe - 1), elle sert aussi de couverture : image, nom et code QR du groupe en haut (6 feuilles par dossier, demandé le 2026-12-13).
 function pageSterrenkaart(groupe, i) {
   const tete = i === undefined
     ? el('p', { class: 'ligne-noel' }, el('span', { lang: 'nl' }, 'Groep:'), el('span', { class: 'trait-noel', lang: 'nl' }, groupe?.naam || ''))
     : el('div', { class: 'tete-dossier-noel' }, el('div', { class: 'image-tete-noel' }, dessin(groupe.beeld)),
       el('div', {}, el('p', { lang: 'nl' }, 'Van de Kerstman'), el('p', { class: 'nom-groupe-noel', lang: 'nl' }, groupe.naam), el('p', { class: 'petit-noel' }, `Groupe ${i + 1}${VERSION}`)),
-      el('div', { class: 'qr-tete-noel' }, codeQR(groupe.naam, adresseGroupe(groupe, i)), el('p', { class: 'petit-noel' }, 'Scannez ce code avec la tablette.')));
+      PAPIER ? '' : el('div', { class: 'qr-tete-noel' }, codeQR(groupe.naam, adresseGroupe(groupe, i)), el('p', { class: 'petit-noel' }, 'Scannez ce code avec la tablette.')));
   return [feuille(tete, titre('Mijn sterrenkaart'),
     el('div', { class: 'brief-noel' }, lettre(), el('span', { class: 'nom-noel', lang: 'nl' }, 'brief'), caseVide('case pour le chiffre de la lettre')),
     el('div', { class: 'etoiles-noel' }, ...etoilesJeu(COURT).map((n) => el('div', { class: 'etoile-noel' }, etoile(n, false), el('span', { class: 'nom-noel', lang: 'nl' }, n), caseVide(`case pour le chiffre de l'étoile ${n}`)))),
     el('h2', { lang: 'nl' }, 'De rollen'),
-    el('ul', { class: 'roles-noel' }, ...D.rollen.lijst.map((r) => el('li', {}, el('span', { class: 'icone-noel', 'aria-hidden': 'true' }, r.icoon), el('strong', { lang: 'nl' }, r.nl), el('span', {}, r.fr)))))];
+    el('ul', { class: 'roles-noel' }, ...(PAPIER ? [ROL_PAPIER, ...D.rollen.lijst.slice(1)] : D.rollen.lijst).map((r) => el('li', {},el('span', { class: 'icone-noel', 'aria-hidden': 'true' }, r.icoon), el('strong', { lang: 'nl' }, r.nl), el('span', {}, r.fr)))))];
 }
 
 // ---------- 3. Het woordenboek : les 12 objets de l'atelier + celui qui manque + les mots du woordzoeker, par ordre alphabétique ----------
@@ -122,13 +107,16 @@ function pageCodeboek() {
 }
 
 // ---------- 5. Grille logique : prénoms en lignes, cadeaux en colonnes, sans portraits ----------
-function pageLogique() {
-  const e = D.enigme3;
-  return [feuille(opdracht(e), titre(e.titel),
+// Version papier : les indices du groupe au-dessus de la grille et le portrait de chaque enfant (sur la tablette, ils sont à l'écran).
+function pageLogique(groupe) {
+  const papier = PAPIER && groupe;
+  const e = papier ? etape('enigme3', groupe.variante) : D.enigme3;
+  return [feuille(papier ? tetePapier(3, groupe) : opdracht(e), titre(e.titel),
+    papier ? el('ol', { class: 'aanwijzingen-papier-noel' }, ...e.aanwijzingen.map((a) => el('li', { lang: 'nl' }, a.nl))) : '',
     el('p', { class: 'consigne-noel legende-noel' }, el('span', { lang: 'nl' }, '✓ = ja'), el('span', { lang: 'nl' }, e.geen)),
-    el('table', { class: 'logique-noel' },
+    el('table', { class: `logique-noel${papier ? ' papier-noel' : ''}` },
       el('thead', {}, el('tr', {}, el('td', {}), ...e.cadeaus.map((id) => el('th', { scope: 'col' }, dessin(id), el('span', { lang: 'nl' }, nom(id)))))),
-      el('tbody', {}, ...e.kinderen.map((k) => el('tr', {}, el('th', { scope: 'row', lang: 'nl' }, k.naam), ...e.cadeaus.map(() => el('td', {})))))))];
+      el('tbody', {}, ...e.kinderen.map((k) => el('tr', {}, el('th', { scope: 'row', lang: 'nl' }, papier ? enfant(k.kenmerk, k.naam) : '', k.naam), ...e.cadeaus.map(() => el('td', {})))))))];
 }
 
 // ---------- 6. De woordzoeker : la grille exacte + les mots en images, un tiret par lettre ----------
@@ -171,11 +159,63 @@ function pageKaart() {
       el('tbody', {}, ...nums.map((r) => el('tr', {}, el('th', { scope: 'row' }, String(r)), ...nums.map((c) => el('td', {}, ...contenu(r, c))))))))];
 }
 
+// ---------- 7 bis. Version papier (sans tablette, demandée le 2026-12-13) : ce que la tablette montrait, sur une feuille par étape ----------
+const FLECHE_ROUGE = () => svg('0 0 300 70', '<polygon points="6,35 72,4 72,22 294,22 294,48 72,48 72,66" fill="#b91c1c" stroke="#000" stroke-width="5" stroke-linejoin="round"/>', 'Grande flèche vers la gauche');
+function pageBrief(groupe) {
+  const a = D.accueil;
+  const neutre = { label: '', neus: 'rood', sjaal: 'geen', bel: 'nee' };
+  return [feuille(tetePapier(0, groupe), titre('De brief van de Kerstman'), parole(a.hallo.nl),
+    el('div', { class: 'attelage-papier-noel' }, ...Array.from({ length: 4 }, () => renne(neutre)), el('span', {}, dessin('slee'))),
+    parole(a.vraag.nl), reponse(1))];
+}
+function pageAtelier(groupe) {
+  const e = etape('enigme1', groupe.variante);
+  return [feuille(tetePapier(1, groupe), titre(e.titel),
+    el('div', { class: 'atelier-papier-noel' }, ...objetsAtelier(groupe.variante).map((o) => el('span', {}, dessin(o.id)))),
+    parole(e.ontbreekt.nl), el('p', { class: 'consigne-noel petit-noel' }, 'Cochez dans le woordenboek chaque objet que vous voyez ici.'), reponse(e.antwoord.length))];
+}
+function pageCodeElf(groupe) {
+  const e = etape('enigme2', groupe.variante);
+  return [feuille(tetePapier(2, groupe), titre(e.titel), parole(e.elf.nl, 'elf'),
+    el('p', { class: 'exemple-noel', lang: 'nl' }, el('span', { class: 'mini-papier-noel' }, dessin(e.voorbeeld)), `${e.voorbeeld} → `, el('strong', { class: 'grand-noel' }, e.voorbeeld[0].toUpperCase())),
+    el('ol', { class: 'rangees-papier-noel' }, ...e.mots.map((m) => el('li', {},
+      m.pijl ? el('div', { class: 'fleche-papier-noel' }, FLECHE_ROUGE()) : '',
+      el('div', { class: 'images-papier-noel' }, ...m.beelden.map((id) => el('span', {}, dessin(id)))),
+      reponse(m.antwoord.length, '')))))];
+}
+function pageEcurie(groupe) {
+  const e = etape('enigme4', groupe.variante);
+  return [feuille(tetePapier(4, groupe), titre(e.titel), parole(e.bericht.nl),
+    el('ul', { class: 'stalles-papier-noel' }, ...e.stallen.map((s) => el('li', {}, renne(s), el('strong', { lang: 'nl' }, s.label)))),
+    reponse(1, 'Stal:'))];
+}
+function pageWeg(groupe) {
+  const e = etape('enigme6', groupe.variante);
+  return [feuille(tetePapier(6, groupe), titre('De weg van het elfje'), parole(e.elfje.nl, 'elf'),
+    el('ol', { class: 'etapes-papier-noel' }, ...e.etappes.map((x, k) => el('li', {},
+      el('strong', { class: 'stap-papier-noel', lang: 'nl' }, `Stap ${k + 1}`),
+      el('div', {}, el('p', { lang: 'nl' }, x.vraag.nl),
+        x.keuze ? el('div', { class: 'images-papier-noel' }, ...x.keuze.map((id) => el('span', {}, dessin(id)))) : '',
+        x.keuze ? el('p', { class: 'petit-noel' }, 'Entourez la bonne image.') : '',
+        x.vraag2 ? el('p', { lang: 'nl' }, x.vraag2.nl) : ''),
+      x.sapin ? el('span', { class: 'sapin-papier-noel' }, sapinBoules()) : '',
+      el('span', { class: 'fleche-etape-noel' }, fleche(x.richting)), caseVide('case pour le nombre')))),
+    el('p', { class: 'consigne-noel petit-noel' }, 'Tracez chaque étape sur le plan (Opdracht 6).'),
+    parole(e.vraag.nl), reponse(1, 'Huis:'))];
+}
+function pageKist(groupe) {
+  return [feuille(tetePapier(0, groupe), titre(D.finale.titel), el('div', { class: 'kist-papier-noel' }, coffre(false)),
+    el('p', { class: 'consigne-noel' }, '📞 Le téléphone sonne !'), parole(bericht(groupe.variante).nl), reponse(4, 'Code:'))];
+}
+// Dossier papier d'un groupe : 12 feuilles, dans l'ordre du jeu. Meester Noé garde les feuilles 3 à 12 et donne la suivante après chaque bonne réponse.
+const PAGES_PAPIER = [pageSterrenkaart, pageWoordenboek, pageBrief, pageAtelier, pageCodeboek, pageCodeElf, pageLogique, pageEcurie, pageWoordzoeker, pageKaart, pageWeg, pageKist];
+
 // ---------- 8. Les dossiers des groupes (remplacent les enveloppes, décidé le 2026-12-11) ----------
 // Pour chaque groupe : sterrenkaart avec la couverture en haut (code QR du groupe), woordenboek, puis une feuille par « Opdracht N » :
 // 6 feuilles, un nombre pair pour le recto verso (demandé le 2026-12-13).
 // Version courte : seulement les feuilles de ses énigmes (4 feuilles : sterrenkaart, woordenboek, Opdracht 2 et 3).
 function pageDossiers() {
+  if (PAPIER) return D.groupes.flatMap((g, i) => PAGES_PAPIER.flatMap((page) => page(g, i)));
   const pages = [['enigme2', pageCodeboek], ['enigme3', pageLogique], ['enigme5', pageWoordzoeker], ['enigme6', pageKaart]].filter(([n]) => D[n].dossier && etapes(COURT).includes(n)).map(([, page]) => page);
   return D.groupes.flatMap((g, i) => [...pageSterrenkaart(g, i), ...pageWoordenboek(), ...pages.flatMap((page) => page(g))]);
 }
@@ -187,7 +227,7 @@ const FLECHES = { rechts: '→', onder: '↓', links: '←', boven: '↑' };
 function pageSolutions() {
   const groupes = D.groupes.map((g) => ({ g, r: reponses(g.variante, COURT) }));
   groupes.forEach(({ g }) => chemin(g.variante)); // vérifie le chemin de chaque groupe sur le plan
-  const ligne = (titreEtape, secours, cellule) => [el('span', {}, el('strong', { lang: 'nl' }, titreEtape), el('br'), `secours ${secours}`), ...groupes.map(cellule)];
+  const ligne = (titreEtape, secours, cellule) => [el('span', {}, el('strong', { lang: 'nl' }, titreEtape), ...(PAPIER ? [] : [el('br'), `secours ${secours}`])), ...groupes.map(cellule)];
   const etoileCase = (n, v) => (D[n].ster ? el('span', { class: 'petit-noel' }, el('br'), `${D[n].ster} = ${getal(D[n].ster, v)}`) : '');
   const lignes = [
     ligne('De brief', D.accueil.secours, () => D.accueil.antwoord),
@@ -196,7 +236,9 @@ function pageSolutions() {
   ];
   return [feuilleSimple(titre(`Solutions (Meester Noé)${VERSION}`, false),
     el('div', { class: 'solutions-groupes-noel' }, tableau(['Étape', ...D.groupes.map((g, i) => el('span', { lang: 'nl' }, `${i + 1}. ${g.naam}`, el('br'), `variante ${g.variante}`))], lignes)),
-    el('p', {}, `Mot secret du diplôme : `, el('strong', {}, D.motSecret), `. Page enseignant : maitre.html, code ${D.pin}.`),
+    PAPIER
+      ? el('p', {}, 'Version papier : le groupe vous montre sa réponse. Juste : dites le chiffre de l\'étoile (le groupe l\'écrit sur sa sterrenkaart) et donnez la feuille suivante. Fausse : « Pas encore. Essayez encore ! » Ordre des feuilles : brief, 1, 2 (codeboek puis les images), 3, 4, 5, 6 (plan puis les étapes), coffre.')
+      : el('p', {}, `Mot secret du diplôme : `, el('strong', {}, D.motSecret), `. Page enseignant : maitre.html, code ${D.pin}.`),
     el('p', { class: 'petit-noel' }, `Énigme 2, mot 4 : on lit de droite à gauche.${COURT ? '' : ' Énigme 6 : départ sur la slee en (1,1), on ne compte pas la case où l\'on est.'} Le code du coffre : 4 (la lettre), puis les étoiles citées au téléphone.`))];
 }
 

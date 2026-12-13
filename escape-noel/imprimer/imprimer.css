@@ -145,6 +145,111 @@
 .solutions-groupes-noel + p + p { margin-top: 2mm; }
 .solutions-noel + p + p { margin-top: 2mm; }
 
+/* Version papier, sans tablette (2026-12-13) */
+.parole-papier-noel { display: flex; align-items: center; gap: 4mm; margin: 0 6mm 4mm; padding: 3mm 4mm; border: .5mm solid #000; border-radius: 5mm; font-size: 17pt; line-height: 1.3; }
+.qui-papier-noel { flex: none; width: 18mm; height: 18mm; }
+.qui-papier-noel .emoji-noel { font-size: 40pt; }
+.reponse-papier-noel { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2mm; margin: 3mm 0; font-size: 18pt; }
+.reponse-papier-noel strong { margin-right: 2mm; }
+.reponse-papier-noel .case-noel { width: 13mm; height: 15mm; }
+.attelage-papier-noel { display: flex; justify-content: center; align-items: flex-end; gap: 2mm; margin-bottom: 4mm; }
+.attelage-papier-noel > svg { width: 30mm; }
+.attelage-papier-noel > span { width: 34mm; height: 34mm; }
+.attelage-papier-noel .emoji-noel { font-size: 76pt; }
+.atelier-papier-noel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 0 4mm 5mm; padding: 4mm; border: .8mm solid #000; border-radius: 4mm; }
+.atelier-papier-noel > span { height: 30mm; }
+.atelier-papier-noel .emoji-noel { font-size: 66pt; }
+.mini-papier-noel { width: 14mm; height: 14mm; }
+.mini-papier-noel .emoji-noel { font-size: 32pt; }
+.rangees-papier-noel { display: grid; gap: 2mm; padding-left: 10mm; font-size: 18pt; font-weight: 700; }
+.rangees-papier-noel li { padding: 1.5mm 3mm; border: .4mm solid #000; border-radius: 3mm; }
+.rangees-papier-noel .reponse-papier-noel { margin: 1mm 0 0; }
+.images-papier-noel { display: flex; justify-content: center; gap: 3mm; }
+.images-papier-noel > span { width: 20mm; height: 20mm; border: .4mm solid #000; border-radius: 2mm; }
+.images-papier-noel .emoji-noel { font-size: 40pt; }
+.fleche-papier-noel { display: flex; justify-content: center; }
+.fleche-papier-noel svg { width: 60mm; }
+.aanwijzingen-papier-noel { margin: 0 6mm 3mm 14mm; font-size: 15pt; line-height: 1.35; }
+.logique-noel.papier-noel thead th { height: 34mm; }
+.logique-noel.papier-noel thead th > :first-child { width: 22mm; height: 22mm; font-size: 42pt; }
+.logique-noel.papier-noel tbody tr { height: 27mm; }
+.logique-noel.papier-noel tbody th svg { display: block; width: 18mm; height: 18mm; margin: 0 auto; }
+.logique-noel.papier-noel tbody th { font-size: 15pt; }
+.stalles-papier-noel { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-bottom: 3mm; }
+.stalles-papier-noel li { display: flex; flex-direction: column; align-items: center; padding: 2mm; border: .6mm solid #000; border-radius: 3mm; background: #f3e3c8; font-size: 18pt; }
+.stalles-papier-noel svg { width: 34mm; }
+.etapes-papier-noel { list-style: none; padding: 0; display: grid; gap: 3mm; margin: 0 4mm 3mm; }
+.etapes-papier-noel li { display: flex; align-items: center; gap: 4mm; padding: 2mm 3mm; border: .4mm solid #000; border-radius: 3mm; font-size: 16pt; }
+.etapes-papier-noel li > div { flex: 1; }
+.etapes-papier-noel .images-papier-noel { justify-content: flex-start; margin-top: 1mm; }
+.etapes-papier-noel .images-papier-noel > span { width: 16mm; height: 16mm; }
+.etapes-papier-noel .images-papier-noel .emoji-noel { font-size: 32pt; }
+.stap-papier-noel { white-space: nowrap; }
+.sapin-papier-noel svg { width: 30mm; height: 37mm; }
+.fleche-etape-noel svg { width: 14mm; }
+.kist-papier-noel { display: flex; justify-content: center; margin-bottom: 4mm; }
+.kist-papier-noel svg { width: 60mm; }
+
+/* Version P5-P6 (papier, 2026-12-13) */
+.case-num-p56 { position: relative; }
+.case-num-p56 small { position: absolute; top: .3mm; left: 1mm; font-size: 9pt; font-weight: 700; }
+.ligne-p56 { margin: 3mm 10mm; }
+.theme-p56 h2 { margin: 2mm 0 1.5mm; font-size: 15pt; border-bottom: .4mm solid #000; }
+.glossaire-p56 { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .4mm 6mm; font-size: 11pt; line-height: 1.12; }
+.glossaire-p56 li { display: grid; grid-template-columns: 6mm auto 1fr; gap: 2mm; align-items: baseline; }
+.glossaire-p56 li > span:last-child { color: #333; }
+.emoji-glossaire-p56 { font-size: 11pt; }
+.lettre-p56 { margin: 0 8mm 5mm; padding: 6mm 8mm; border: .6mm solid #000; border-radius: 2mm; font-size: 17pt; line-height: 1.5; background: #fffbea; }
+.lettre-p56 p { margin-bottom: 2mm; }
+.signature-p56 { text-align: right; font-style: italic; font-weight: 700; }
+.alphabet-p56 { display: grid; grid-template-columns: repeat(26, 1fr); margin: 0 2mm 5mm; border: .5mm solid #000; }
+.alphabet-p56 span { padding: 1.5mm 0; text-align: center; font-size: 13pt; font-weight: 700; border: .2mm solid #000; }
+.sleutel-p56 { display: flex; align-items: center; justify-content: center; gap: 2mm; margin-bottom: 4mm; font-size: 16pt; }
+.message-p56 { display: flex; flex-wrap: wrap; justify-content: center; gap: 3mm 8mm; margin: 0 4mm; }
+.mot-code-p56 { display: flex; gap: 1mm; }
+.mot-code-p56 > span { display: flex; flex-direction: column; align-items: center; font-size: 18pt; }
+.mot-code-p56 .case-noel { width: 10mm; height: 12mm; }
+.logique-p56 { margin: 0 auto 2mm; border-collapse: collapse; }
+.logique-p56 th, .logique-p56 td { border: .4mm solid #000; width: 10mm; height: 10mm; font-size: 12pt; padding: 0 1.5mm; }
+.logique-p56 tbody th { text-align: left; width: auto; }
+.logique-p56 thead td { border: 0; }
+.vertical-p56 { writing-mode: vertical-rl; transform: rotate(180deg); height: 30mm !important; text-align: left; }
+.separe-p56 { border-left-width: 1.2mm !important; }
+.separe-haut-p56 > * { border-top-width: 1.2mm !important; }
+.logique-p56 .sans-p56 { border: 0; }
+.aanwijzingen-papier-noel + .legende-noel { margin-bottom: 2mm; }
+.dingen-p56 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm 4mm; margin: 0 4mm 4mm; }
+.ding-p56 { position: relative; display: flex; flex-direction: column; align-items: center; padding: 3mm 1mm 2mm; border: .5mm solid #000; border-radius: 2mm; font-size: 13pt; }
+.ding-p56 .emoji-noel { font-size: 34pt; }
+.lettre-ding-p56 { position: absolute; top: 1mm; left: 2mm; font-size: 18pt; }
+.zinnen-ding-p56 { margin: 0 6mm 3mm 14mm; font-size: 15pt; }
+.zinnen-ding-p56 li { display: flex; align-items: center; justify-content: space-between; gap: 3mm; margin-bottom: 2mm; }
+.zinnen-ding-p56 .case-noel { flex: none; width: 11mm; height: 11mm; }
+.carte-p56 { display: flex; align-items: center; justify-content: center; gap: 4mm; margin-bottom: 3mm; }
+.kaart-p56 { border-collapse: collapse; }
+.kaart-p56 td { width: 22mm; height: 17mm; border: .4mm solid #000; text-align: center; vertical-align: middle; font-size: 9.5pt; font-weight: 700; line-height: 1.1; padding: .5mm; }
+.mer-p56 { background: #dbeafe; }
+.pays-p56 { background: #dcfce7; }
+.pool-p56 { background: #fff; }
+.pool-p56 > :first-child { width: 9mm; height: 9mm; margin: 0 auto; }
+.pool-p56 .emoji-noel { font-size: 18pt; }
+.rose-p56 { display: flex; flex-direction: column; align-items: center; font-size: 11pt; font-weight: 700; }
+.rose-p56 div { display: flex; align-items: center; gap: 1mm; }
+.rose-p56 svg { width: 18mm; }
+.etappes-p56 { margin: 0 6mm 1mm 16mm; font-size: 16pt; line-height: 1.4; }
+.anagrammes-p56 { margin: 0 6mm 2mm 14mm; font-size: 16pt; }
+.anagrammes-p56 li { display: flex; align-items: center; justify-content: space-between; gap: 4mm; }
+.anagrammes-p56 .reponse-papier-noel { margin: 1.5mm 0; }
+.melange-p56 { font-size: 18pt; letter-spacing: .05em; }
+.somme-p56 { display: flex; align-items: center; justify-content: center; gap: 3mm; margin-bottom: 4mm; }
+.objet-p56 { width: 20mm; height: 20mm; border: .4mm solid #000; border-radius: 3mm; }
+.objet-p56 .emoji-noel { font-size: 40pt; }
+.op-p56 { font-size: 26pt; font-weight: 700; }
+.separe-somme-p56 { margin: 2mm 30mm 5mm; border: 0; border-top: .6mm dashed #000; }
+.indices-p56 { font-size: 11.5pt; line-height: 1.35; }
+.indices-p56 dt { margin-top: 3mm; font-weight: 700; }
+.indices-p56 dd { margin-left: 6mm; }
+
 /* Liste des pages (index.html) */
 .liste-noel { box-sizing: border-box; max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem; background: #fff; border-radius: 1rem; }
 .liste-noel h1 { margin-bottom: 1rem; }

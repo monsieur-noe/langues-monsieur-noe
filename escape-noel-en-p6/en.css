@@ -1,0 +1,60 @@
+/* Version anglaise P6 de l'escape game : seulement ce qui n'existe pas dans ../escape-noel/escape.css. */
+
+/* The letter */
+.lettre-en { padding: 1rem 1.3rem; background: #fffdf5; border: 3px solid var(--encre); border-radius: 1rem; box-shadow: var(--ombre); font-size: 1.5rem; }
+.lettre-en p { margin: .5rem 0; }
+.signature-en { text-align: right; font-style: italic; font-weight: 700; }
+
+/* Riddle 1 : alphabet et message codé */
+.alphabet-en { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 2px; margin: .6rem 0; }
+.alphabet-en span { display: grid; place-items: center; min-height: 2.4rem; font-size: 1.25rem; font-weight: 700; background: #fff; border: 2px solid var(--trait); border-radius: .4rem; }
+.message-en { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+.mot-code-en { max-width: 100%; overflow-wrap: anywhere; padding: .3rem .7rem; text-align: center; background: #fff; border: 3px solid var(--trait); border-radius: .8rem; }
+.mot-code-en.actuel { border-color: var(--encre); background: #fff7d6; }
+.mot-code-en strong, .code-actuel-en { display: block; font-size: 1.6rem; letter-spacing: .15em; }
+.mot-code-en span { display: block; font-size: 1.25rem; color: var(--gris); }
+.cle-en { font-size: 1.4rem; font-weight: 700; text-align: center; }
+.code-actuel-en { text-align: center; font-size: 2.25rem; font-weight: 700; }
+
+/* Riddle 2 : un pays et un cadeau par lutin */
+.ligne-elf-en .enfant { width: 4.5rem; }
+.emoji-elf-en { display: block; font-size: 2.5rem; line-height: 1; }
+.choix-elf-en { flex: 1; display: grid; gap: .35rem; min-width: 0; }
+.cadeau.pays-choix-en { height: auto; min-height: 3.5rem; font: inherit; font-size: 1.25rem; font-weight: 700; color: var(--encre); overflow-wrap: anywhere; }
+
+/* Riddle 3 : l'intrus */
+.intrus-en { padding-left: 2rem; font-size: 1.5rem; font-weight: 700; }
+.intrus-en li { margin: .5rem 0; }
+.intrus-en span { display: inline-block; margin: .15rem .25rem; padding: .25rem .7rem; background: #fff; border: 2px solid var(--trait); border-radius: .7rem; }
+
+/* Riddle 4 : la carte */
+.carte-en { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: center; }
+.carte-en { margin: .6rem 0; }
+.kaart-en { border-collapse: collapse; background: #dbeafe; flex: 1 1 20rem; width: 100%; max-width: 60rem; table-layout: fixed; } /* cases égales : on compte des cases */
+.kaart-en td { height: 3.6rem; padding: 2px; border: 2px solid #93c5fd; text-align: center; vertical-align: middle; font-size: 1.25rem; font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; hyphens: auto; }
+.kaart-en .pays-en { background: #fef9c3; border-color: var(--encre); }
+.kaart-en .pays-en.trouve { background: #bbf7d0; outline: 4px solid #15803d; outline-offset: -4px; }
+.kaart-en .pool-en { background: #fff; border-color: var(--encre); }
+.kaart-en .pool-en .emoji { font-size: 1.6rem; height: auto; }
+.pays-carte-en { width: 100%; min-height: 3.5rem; padding: 0; font: inherit; color: var(--encre); background: transparent; border: 0; cursor: pointer; overflow-wrap: anywhere; hyphens: auto; }
+.rose-en { display: grid; justify-items: center; gap: .2rem; font-size: 1.25rem; font-weight: 700; }
+.rose-en > div { display: flex; align-items: center; gap: .3rem; }
+.rose-en svg { width: 4.5rem; height: 4.5rem; }
+.etappes-en { font-size: 1.5rem; font-weight: 700; padding-left: 2rem; }
+
+/* Riddle 5 : les mots mélangés */
+.anagrammes-en { padding-left: 2rem; }
+.anagrammes-en li { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: .4rem 0; font-size: 1.25rem; }
+.melange-en { min-width: 10rem; font-size: 1.6rem; letter-spacing: .1em; }
+.cases-en { display: inline-flex; gap: 3px; }
+.cases-en span { width: 2rem; height: 2.4rem; display: grid; place-items: center; background: #fff; border: 2px solid var(--trait); border-radius: .3rem; }
+.cases-en .num-en { background: #fff7d6; border-color: var(--encre); font-size: 1.25rem; font-weight: 700; }
+
+/* Riddle 6 : les sommes */
+.somme-en { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; font-size: 2rem; font-weight: 700; }
+.objet-en { font-size: 2.6rem; line-height: 1; }
+.resultat-en { min-width: 3rem; text-align: center; }
+.sommes-en hr { border: 0; border-top: 3px dashed var(--trait); }
+
+/* L'exemple du code secret passe à la ligne sur téléphone. */
+.en-p6 .exemple-noel { flex-wrap: wrap; }
