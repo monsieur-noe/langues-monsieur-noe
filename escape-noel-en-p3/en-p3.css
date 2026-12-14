@@ -1,0 +1,17 @@
+/* Escape game anglais P3 : ce qui s'ajoute à ../escape-noel/escape.css (2026-12-14). */
+
+/* Pas de fondu entre les pages ici : dans Safari simulé (iPad), il faisait planter l'onglet au changement de page (vu en P6). */
+@view-transition { navigation: none; }
+
+/* Pages à imprimer : l'adresse courte ne se coupe qu'après un « / » (imprimer.js). */
+.sans-coupure { white-space: nowrap; }
+
+/* Écran sans carte QR : les 6 boutons de groupe. Sans width: 100 %, la grille dépasse sur un petit écran. */
+.choix-groupe-en {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 44rem;
+  margin: 1rem auto;
+}

@@ -58,3 +58,7 @@
 
 /* L'exemple du code secret passe à la ligne sur téléphone. */
 .en-p6 .exemple-noel { flex-wrap: wrap; }
+/* Choix du groupe sans carte QR. */
+.choix-groupe-en { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; width: 100%; max-width: 44rem; margin: 1rem auto; }
+/* Pas de fondu entre deux pages ici : dans Safari simulé, il faisait planter la page au changement de groupe. */
+@view-transition { navigation: none; }

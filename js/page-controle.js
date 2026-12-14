@@ -1,11 +1,11 @@
 // Page de contrôle de l'enseignant : relit le catalogue et chaque chapitre avec le même code que le site,
 // puis dit, chapitre par chapitre, ce qui va (✔), ce qui est à vérifier (⚠) et ce qui est à corriger (✖). Cahier 7.6.
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser, lireFetes, lireMotsDecembre } from './donnees.js?v=48dc71c8';
-import { chercherFichiers, cheminImage } from './cartes.js?v=48dc71c8';
-import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=48dc71c8';
-import { creerLecteur } from './audio.js?v=48dc71c8';import { themeDuJour, THEMES, SAISONS } from './saisons.js?v=48dc71c8';
-import { el } from './outils.js?v=48dc71c8';
-import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=48dc71c8';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser, lireFetes, lireMotsDecembre } from './donnees.js?v=a1820ede';
+import { chercherFichiers, cheminImage } from './cartes.js?v=a1820ede';
+import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=a1820ede';
+import { creerLecteur } from './audio.js?v=a1820ede';import { themeDuJour, THEMES, SAISONS } from './saisons.js?v=a1820ede';
+import { el } from './outils.js?v=a1820ede';
+import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=a1820ede';
 
 const RACINE = '../'; // la page est dans controle/, le contenu à côté
 

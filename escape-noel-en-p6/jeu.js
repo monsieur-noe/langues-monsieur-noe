@@ -1,11 +1,11 @@
 // Escape game de Noël en anglais, P6, sur tablette « Santa's Big Riddle » : le déroulé du jeu.
 // Adresse : escape-noel-en-p6/?groupe=3 (carte QR du groupe). La progression reste sur la tablette (clé escapeNoelEnP6).
-import { el } from '../js/outils.js?v=48dc71c8';
-import { neige } from '../js/neige.js?v=48dc71c8';
-import { EN } from './donnees.js?v=48dc71c8';
-import { lire, ecrire, effacer, ETAPES, ETOILES, etape, getal, codeFinal, etoile, image, parle, cesar, ABC, carte, etapesVol, somme, sommes } from './commun-en.js?v=48dc71c8';
-import { sapin, hulp as hulpNl, cadenas, fenetre, saisieCode, secouer } from '../escape-noel/commun.js?v=48dc71c8';
-import { coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=48dc71c8';
+import { el } from '../js/outils.js?v=a1820ede';
+import { neige } from '../js/neige.js?v=a1820ede';
+import { EN } from './donnees.js?v=a1820ede';
+import { lire, ecrire, effacer, ETAPES, ETOILES, etape, getal, codeFinal, etoile, image, parle, cesar, ABC, carte, etapesVol, somme, sommes } from './commun-en.js?v=a1820ede';
+import { sapin, hulp as hulpNl, cadenas, fenetre, saisieCode, secouer } from '../escape-noel/commun.js?v=a1820ede';
+import { coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=a1820ede';
 
 const main = document.querySelector('main');
 let etat = null;
@@ -18,7 +18,10 @@ function demarrer() {
   const sauve = lire();
   if (!groupe) {
     if (sauve?.groupe) { etat = sauve; return afficher(); }
-    return ecran(el('div', { class: 'accueil-vide' }, el('p', { class: 'grand-emoji', 'aria-hidden': 'true' }, '📷'), el('h1', { tabindex: '-1' }, 'Scanne la carte de ton groupe')));
+    // Sans carte QR : le groupe se choisit à l'écran.
+    return ecran(el('div', { class: 'accueil-vide' }, el('p', { class: 'grand-emoji', 'aria-hidden': 'true' }, '📷'),
+      el('h1', { tabindex: '-1' }, 'Scanne la carte de ton groupe'), el('p', {}, 'Pas de carte ? Touche ton groupe :'),
+      el('div', { class: 'choix-groupe-en' }, ...EN.groupes.map((g, i) => bouton(el('span', { lang: 'en' }, `${g.emoji} ${g.naam}`), () => { location.href = `./?groupe=${i + 1}`; })))));
   }
   if (sauve?.groupe && sauve.groupe !== groupe) {
     return ecran(el('div', { class: 'accueil-vide' }, el('p', { class: 'grand-emoji', 'aria-hidden': 'true' }, '✋'),
@@ -82,7 +85,7 @@ function boutonCle() {
     const fermer = fenetre('Code de l\'enseignant', saisieCode({ valider: (code) => {
       if (code === EN.pin) {
         fermer();
-        const oui = bouton('Oui, tout effacer', () => { effacer(); location.href = etat ? `./?groupe=${etat.groupe}` : location.href; }, 'bouton-principal danger');
+        const oui = bouton('Oui, tout effacer', () => { effacer(); location.href = etat ? './' : location.href; }, 'bouton-principal danger');
         fenetre('Nouvelle classe', el('p', {}, 'Effacer la partie de cette tablette ? Le jeu recommence au début.'), oui);
         return true;
       }

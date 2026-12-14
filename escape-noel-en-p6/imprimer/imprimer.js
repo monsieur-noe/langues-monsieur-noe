@@ -1,12 +1,12 @@
 // Escape game de Noël en anglais, P6 (tablette) : les pages à imprimer.
 // <body data-page="qr"> : cartes QR ; « dossiers » : star card, glossaire (2 feuilles) et brouillon de chaque groupe ;
 // « solutions » : la fiche de Mr Noé (solutions et indices). Tout vient de ../donnees.js.
-import { el } from '../../js/outils.js?v=48dc71c8';
-import { EN } from '../donnees.js?v=48dc71c8';
-import { ETAPES, ETOILES, etoile, getal, reponses, etape } from '../commun-en.js?v=48dc71c8';
-import { svg } from '../../escape-noel/commun.js?v=48dc71c8';
-import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=48dc71c8';
-import { TRAIT, caseVide, feuilleSimple, feuille, titre } from '../../escape-noel/imprimer/decor.js?v=48dc71c8';
+import { el } from '../../js/outils.js?v=a1820ede';
+import { EN } from '../donnees.js?v=a1820ede';
+import { ETAPES, ETOILES, etoile, getal, reponses, etape } from '../commun-en.js?v=a1820ede';
+import { svg } from '../../escape-noel/commun.js?v=a1820ede';
+import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=a1820ede';
+import { TRAIT, caseVide, feuilleSimple, feuille, titre } from '../../escape-noel/imprimer/decor.js?v=a1820ede';
 
 // Image du groupe : image Gemini de la version néerlandaise, sinon l'emoji.
 function dessin(g) {
@@ -30,14 +30,19 @@ const carteQR = (nom, adresse, image, detail) => el('div', { class: 'carte-qr-no
 function pageQR() {
   const cartes = EN.groupes.map((g, i) => carteQR(g.naam, adresseGroupe(i), dessin(g), `Groupe ${i + 1} · anglais P6`));
   cartes.push(carteQR('RESET', `${EN.adresse}reset.html`, el('span', { class: 'emoji-noel', 'aria-hidden': 'true' }, '🔄'), 'Carte de Mr Noé : remet la partie anglaise à zéro.'));
-  return [feuilleSimple(el('p', { class: 'consigne-noel' }, 'Découpez le long des pointillés. Gardez la carte RESET sur vous.'), el('div', { class: 'grille-qr-noel' }, ...cartes))];
+  return [feuilleSimple(el('p', { class: 'consigne-noel' }, 'Découpez le long des pointillés. Gardez la carte RESET sur vous.'), sansQR(), el('div', { class: 'grille-qr-noel' }, ...cartes))];
 }
+
+// Secours sans code QR : l'adresse courte montre 6 boutons de groupe (jeu.js).
+const courte = EN.adresse.replace('https://', '');
+const sansQR = (g) => el('p', { class: 'petit-noel' }, 'Pas de code QR ? Dans Chrome, tapez ', el('strong', {}, courte), ' puis touchez ', el('strong', { lang: 'en' }, g ? g.naam : 'le bouton du groupe'), '.');
 
 // ---------- My star card (couverture du dossier, avec le code QR du groupe) ----------
 function pageStarCard(g, i) {
   return [feuille(el('div', { class: 'tete-dossier-noel' }, el('div', { class: 'image-tete-noel' }, dessin(g)),
     el('div', {}, el('p', { lang: 'en' }, 'From Santa'), el('p', { class: 'nom-groupe-noel', lang: 'en' }, g.naam), el('p', { class: 'petit-noel' }, `Groupe ${i + 1} · anglais P6`)),
     el('div', { class: 'qr-tete-noel' }, codeQR(g.naam, adresseGroupe(i)), el('p', { class: 'petit-noel' }, 'Scannez ce code avec la tablette.'))),
+  sansQR(g),
   titre('My star card'),
   el('div', { class: 'brief-noel' }, lettre(), el('span', { class: 'nom-noel', lang: 'en' }, 'letter'), caseVide('case pour le nombre de la lettre')),
   el('div', { class: 'etoiles-noel' }, ...ETOILES.map((n, k) => el('div', { class: 'etoile-noel' }, etoile(n, false), el('span', { class: 'nom-noel', lang: 'en' }, EN.kleuren[n]), el('span', { class: 'petit-noel', lang: 'en' }, `riddle ${k + 1}`), caseVide(`case pour le chiffre de l'étoile ${EN.kleuren[n]}`)))),

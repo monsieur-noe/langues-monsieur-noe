@@ -149,6 +149,9 @@
 .exemple-noel .mini .emoji { font-size: 2.2rem; }
 .exemple-noel mark { padding: 0 .5rem; background: var(--or); border-radius: .4rem; color: var(--encre); }
 .rangee-images { margin: .8rem 0; text-align: center; }
+/* Les images d'un mot restent sur une seule ligne (sinon, lu de droite à gauche, ZES devenait faux : 2026-12-14). */
+.rangee-images .images { flex-wrap: nowrap; }
+.rangee-images .carte-image { flex: 0 1 auto; min-width: 0; }
 .fleche-noel svg { display: block; width: min(24rem, 80%); height: auto; margin: 0 auto .4rem; }
 .images { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
 .carte-image { width: clamp(4.5rem, 14vw, 7.5rem); aspect-ratio: 1; display: grid; place-items: center; background: #fff; border: 3px solid var(--encre); border-radius: 1rem; overflow: hidden; }

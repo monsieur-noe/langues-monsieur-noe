@@ -1,7 +1,44 @@
 // Décor commun des feuilles à imprimer de l'escape game (P3-P4 et P5-P6) : cadre de Noël, houx des coins,
 // flocons du titre, dessins à colorier en bas, cases à remplir. Traits noirs, fond blanc : lisible en noir et blanc.
-import { el } from '../../js/outils.js?v=48dc71c8';
-import { svg } from '../commun.js?v=48dc71c8';
+import { el } from '../../js/outils.js?v=a1820ede';
+import { svg } from '../commun.js?v=a1820ede';
+
+// Émojis en couleur à l'impression (2026-12-14) : imprimés comme police, ils sortaient en noir sur l'imprimante.
+// Chaque émoji est redessiné dans un petit canvas (une image, toujours en couleur) ; l'émoji reste dans le canvas
+// comme texte de secours (lecteurs d'écran, tests qui lisent le texte).
+// (?!︎) : un signe voulu en noir (✂︎ des pointillés) reste du texte.
+const EMOJI = /\p{Extended_Pictographic}(?!︎)(?:️|⃣|\p{Emoji_Modifier}|‍\p{Extended_Pictographic}️?)*|[\u{1F1E6}-\u{1F1FF}]{2}/gu;
+const POLICE = '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
+function dessinEmoji(e, parent) {
+  const taille = Math.min(512, Math.ceil(parseFloat(getComputedStyle(parent).fontSize) * 1.25 * 4)); // 4 fois : net à l'impression
+  const c = el('canvas', { class: 'emoji-couleur', width: taille, height: taille }, e);
+  const ctx = c.getContext('2d');
+  ctx.font = `${taille / 1.25}px ${POLICE}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(/️/.test(e) ? e : e + '️', taille / 2, taille / 2 + taille * 0.04);
+  return c;
+}
+function colorerEmojis(racine) {
+  const vus = [];
+  const tw = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
+    const p = n.parentElement;
+    return !p || p.closest('canvas, svg, script, style, title') || !n.data.match(EMOJI) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+  } });
+  while (tw.nextNode()) vus.push(tw.currentNode);
+  for (const n of vus) {
+    const morceaux = [];
+    let fin = 0;
+    for (const m of n.data.matchAll(EMOJI)) {
+      if (m.index > fin) morceaux.push(n.data.slice(fin, m.index));
+      morceaux.push(dessinEmoji(m[0], n.parentElement));
+      fin = m.index + m[0].length;
+    }
+    if (fin < n.data.length) morceaux.push(n.data.slice(fin));
+    n.replaceWith(...morceaux);
+  }
+}
+new MutationObserver(() => colorerEmojis(document.body)).observe(document.body, { childList: true, subtree: true, characterData: true });
 
 export const TRAIT = '#000';
 export const caseVide = (label) => el('span', { class: 'case-noel', role: 'img', 'aria-label': label });
