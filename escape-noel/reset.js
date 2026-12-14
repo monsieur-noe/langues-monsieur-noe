@@ -1,5 +1,5 @@
 // Carte QR « RESET » : efface la partie de cette tablette.
-import { effacer, lire } from './commun.js?v=8ee171ed';
+import { effacer, lire } from './commun.js?v=a1820ede';
 
 effacer();
 document.getElementById('etat').textContent = lire() ? 'La remise à zéro n\'a pas marché.' : 'Tablette prête ✓';

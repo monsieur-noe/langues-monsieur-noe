@@ -1,10 +1,10 @@
 // Escape game de Noël en anglais, P3 « Santa's Challenge » : le déroulé du jeu (copie de escape-noel/escape.js, 2026-12-14).
 // Adresse : escape-noel-en-p3/?groupe=3&v=C (carte QR du groupe) ; version longue seulement. La progression reste sur la tablette (clé escapeNoelEnP3).
-import { el } from '../js/outils.js?v=8ee171ed';
-import { neige } from '../js/neige.js?v=8ee171ed';
-import { DONNEES as D } from './donnees.js?v=8ee171ed';
-import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, nomEtoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=8ee171ed';
-import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=8ee171ed';
+import { el } from '../js/outils.js?v=a1820ede';
+import { neige } from '../js/neige.js?v=a1820ede';
+import { DONNEES as D } from './donnees.js?v=a1820ede';
+import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, nomEtoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=a1820ede';
+import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=a1820ede';
 
 const main = document.querySelector('main');
 let etat = null;

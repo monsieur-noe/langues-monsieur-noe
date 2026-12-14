@@ -1,10 +1,10 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe) ; version courte : …&court=1. La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=8ee171ed';
-import { neige } from '../js/neige.js?v=8ee171ed';
-import { DONNEES as D } from './donnees.js?v=8ee171ed';
-import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=8ee171ed';
-import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=8ee171ed';
+import { el } from '../js/outils.js?v=a1820ede';
+import { neige } from '../js/neige.js?v=a1820ede';
+import { DONNEES as D } from './donnees.js?v=a1820ede';
+import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=a1820ede';
+import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=a1820ede';
 
 const main = document.querySelector('main');
 let etat = null;

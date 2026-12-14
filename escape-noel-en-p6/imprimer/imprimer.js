@@ -1,12 +1,12 @@
 // Escape game de Noël en anglais, P6 (tablette) : les pages à imprimer.
 // <body data-page="qr"> : cartes QR ; « dossiers » : star card, glossaire (2 feuilles) et brouillon de chaque groupe ;
 // « solutions » : la fiche de Mr Noé (solutions et indices). Tout vient de ../donnees.js.
-import { el } from '../../js/outils.js?v=8ee171ed';
-import { EN } from '../donnees.js?v=8ee171ed';
-import { ETAPES, ETOILES, etoile, getal, reponses, etape } from '../commun-en.js?v=8ee171ed';
-import { svg } from '../../escape-noel/commun.js?v=8ee171ed';
-import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=8ee171ed';
-import { TRAIT, caseVide, feuilleSimple, feuille, titre } from '../../escape-noel/imprimer/decor.js?v=8ee171ed';
+import { el } from '../../js/outils.js?v=a1820ede';
+import { EN } from '../donnees.js?v=a1820ede';
+import { ETAPES, ETOILES, etoile, getal, reponses, etape } from '../commun-en.js?v=a1820ede';
+import { svg } from '../../escape-noel/commun.js?v=a1820ede';
+import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=a1820ede';
+import { TRAIT, caseVide, feuilleSimple, feuille, titre } from '../../escape-noel/imprimer/decor.js?v=a1820ede';
 
 // Image du groupe : image Gemini de la version néerlandaise, sinon l'emoji.
 function dessin(g) {
