@@ -1,11 +1,11 @@
 // « Hoe laat is het? » (v1.77, demande de l'enseignant du 2026-11-14) : l'horloge à aiguilles dessinée par le site
 // et ses trois exercices de « Je m'entraîne » (section [heures] du chapitre) : lire l'horloge, écouter et choisir
 // l'horloge, placer les aiguilles. Les sons sont collés : het-is + morceau des minutes + heure (+ uur-pile).
-import { el, icone, muet } from './outils.js?v=a1820ede';
-import { creerLecteur } from './audio.js?v=a1820ede';
-import { cheminSon } from './donnees.js?v=a1820ede';
-import { avatar } from './avatar.js?v=a1820ede';
-import { melanger, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=a1820ede';
+import { el, icone, muet } from './outils.js?v=b254143b';
+import { creerLecteur } from './audio.js?v=b254143b';
+import { cheminSon } from './donnees.js?v=b254143b';
+import { avatar } from './avatar.js?v=b254143b';
+import { melanger, bilanEntraine, serieARepasser, compteur, bravo } from './exercices.js?v=b254143b';
 
 // ---------- Logique (testée dans tests/horloge.test.js) ----------
 

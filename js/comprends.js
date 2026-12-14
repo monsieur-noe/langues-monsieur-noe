@@ -1,8 +1,8 @@
 // Rubrique « Je comprends » (v1.65, chapitres de grammaire) : l'explication de la section [explication],
 // avant « Je découvre ». Titres, petits textes, tableaux, exemples à écouter et astuces.
-import { el, icone } from './outils.js?v=a1820ede';
-import { fichiersPresents, cheminSon } from './donnees.js?v=a1820ede';
-import { creerLecteur } from './audio.js?v=a1820ede';
+import { el, icone } from './outils.js?v=b254143b';
+import { fichiersPresents, cheminSon } from './donnees.js?v=b254143b';
+import { creerLecteur } from './audio.js?v=b254143b';
 
 // Mots mis en couleur (ligne « en_couleur: am, is, are ») : une couleur par mot de la liste ;
 // « -ing » colore tout mot qui finit ainsi ; « open/close/run » : plusieurs mots d'une même couleur.

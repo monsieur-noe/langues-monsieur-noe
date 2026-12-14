@@ -2,13 +2,13 @@
 // les lettres du mot, mélangées, sont de gros boutons à toucher dans le bon ordre. Au-delà de 8 lettres,
 // des morceaux de mot remplacent les lettres. Version difficile : 2 lettres (ou morceaux) en trop.
 // Version sans son (?muet=1) : l'indice seul, jamais le mot écrit (c'est la réponse), pas de haut-parleur.
-import { el, icone, muet } from './outils.js?v=a1820ede';
-import { cheminSon } from './donnees.js?v=a1820ede';
-import { creerLecteur, arreter } from './audio.js?v=a1820ede';
-import { visuel } from './cartes.js?v=a1820ede';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=a1820ede';
-import { desordre } from './ordre.js?v=a1820ede';
-import { avatar } from './avatar.js?v=a1820ede';
+import { el, icone, muet } from './outils.js?v=b254143b';
+import { cheminSon } from './donnees.js?v=b254143b';
+import { creerLecteur, arreter } from './audio.js?v=b254143b';
+import { visuel } from './cartes.js?v=b254143b';
+import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=b254143b';
+import { desordre } from './ordre.js?v=b254143b';
+import { avatar } from './avatar.js?v=b254143b';
 
 const MANCHES = 6;
 const LONG = 8; // au-delà, des morceaux au lieu des lettres
@@ -122,7 +122,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-mot-en-pieces.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mot-en-pieces.css?v=a1820ede' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mot-en-pieces.css?v=b254143b' }));
   }
 }
 

@@ -3,13 +3,13 @@
 // À chaque manche, chacun choisit d'abord en secret son action (attaque, bouclier, soin, force : l'idée des intentions
 // du combat de boss, inspirées de Fluyo) ; puis la même question des deux côtés : le premier qui touche la bonne réponse
 // fait son action. Celui qui fait tomber l'autre à 0 cœur gagne. Décor, musique et questions : ceux du combat de boss.
-import { el, icone } from './outils.js?v=a1820ede';
-import { arreter, creerLecteur } from './audio.js?v=a1820ede';
-import { cheminSon } from './donnees.js?v=a1820ede';
-import { jouer, arreterMusique } from './musique.js?v=a1820ede';
-import { disponibles, question, fete } from './exercices.js?v=a1820ede';
-import oie, { planOie } from './jeu-oie.js?v=a1820ede';
-import { boutonMusiqueCombat, decorer, coeurs, bouger, POP, SECOUE } from './jeu-boss.js?v=a1820ede';
+import { el, icone } from './outils.js?v=b254143b';
+import { arreter, creerLecteur } from './audio.js?v=b254143b';
+import { cheminSon } from './donnees.js?v=b254143b';
+import { jouer, arreterMusique } from './musique.js?v=b254143b';
+import { disponibles, question, fete } from './exercices.js?v=b254143b';
+import oie, { planOie } from './jeu-oie.js?v=b254143b';
+import { boutonMusiqueCombat, decorer, coeurs, bouger, POP, SECOUE } from './jeu-boss.js?v=b254143b';
 
 // 5 cœurs chacun ; au bout de 20 questions, celui qui a le plus de cœurs gagne (sinon, égalité).
 export const DUEL = { coeurs: 5, limite: 20 };
