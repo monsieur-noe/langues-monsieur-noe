@@ -3,12 +3,12 @@
 // en fondu (une demi-seconde, une seule fois) : l'enfant choisit le mot qui manque parmi 3 (P3) ou 4 mots.
 // Leurres : des mots du chapitre absents de la manche (choixDessins). Essais sans limite ; après deux erreurs, la bonne réponse est entourée.
 // Version sans son (?muet=1) : les mots restent écrits, aucun haut-parleur.
-import { el, icone, muet } from './outils.js?v=b254143b';
-import { cheminSon } from './donnees.js?v=b254143b';
-import { creerLecteur, arreter } from './audio.js?v=b254143b';
-import { visuel } from './cartes.js?v=b254143b';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=b254143b';
-import { avatar } from './avatar.js?v=b254143b';
+import { el, icone, muet } from './outils.js?v=8ee171ed';
+import { cheminSon } from './donnees.js?v=8ee171ed';
+import { creerLecteur, arreter } from './audio.js?v=8ee171ed';
+import { visuel } from './cartes.js?v=8ee171ed';
+import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=8ee171ed';
+import { avatar } from './avatar.js?v=8ee171ed';
 
 const DESSINS = 5;
 const MANCHES = 6;
@@ -63,7 +63,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-dessin-disparu.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-dessin-disparu.css?v=b254143b' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-dessin-disparu.css?v=8ee171ed' }));
   }
 }
 

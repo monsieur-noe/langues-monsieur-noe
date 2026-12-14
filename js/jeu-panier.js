@@ -2,13 +2,13 @@
 // un étal de 9 dessins ; l'enfant touche les dessins de la liste pour remplir son panier, dans n'importe quel ordre.
 // Avec son : la liste part au toucher du bouton « Écoute » (jamais seule, cahier 9), mots joués à la suite par un seul lecteur.
 // Sans son (cahier 7.10) : la liste est écrite en gras et reste visible ; « Cacher la liste » rend le jeu plus difficile.
-import { el, icone, muet } from './outils.js?v=b254143b';
-import { cheminSon } from './donnees.js?v=b254143b';
-import { creerLecteur, arreter } from './audio.js?v=b254143b';
-import { visuel } from './cartes.js?v=b254143b';
-import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=b254143b';
-import { avatar } from './avatar.js?v=b254143b';
-import { motsDuLoto } from './jeu-loto.js?v=b254143b';
+import { el, icone, muet } from './outils.js?v=8ee171ed';
+import { cheminSon } from './donnees.js?v=8ee171ed';
+import { creerLecteur, arreter } from './audio.js?v=8ee171ed';
+import { visuel } from './cartes.js?v=8ee171ed';
+import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=8ee171ed';
+import { avatar } from './avatar.js?v=8ee171ed';
+import { motsDuLoto } from './jeu-loto.js?v=8ee171ed';
 
 export const MANCHES = [2, 2, 3, 3, 4, 4];
 const ETAL = 9;
@@ -81,7 +81,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-panier.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-panier.css?v=b254143b' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-panier.css?v=8ee171ed' }));
   }
 }
 
