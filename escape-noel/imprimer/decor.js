@@ -1,7 +1,7 @@
 // Décor commun des feuilles à imprimer de l'escape game (P3-P4 et P5-P6) : cadre de Noël, houx des coins,
 // flocons du titre, dessins à colorier en bas, cases à remplir. Traits noirs, fond blanc : lisible en noir et blanc.
-import { el } from '../../js/outils.js?v=fd4f8c8d';
-import { svg } from '../commun.js?v=fd4f8c8d';
+import { el } from '../../js/outils.js?v=48dc71c8';
+import { svg } from '../commun.js?v=48dc71c8';
 
 export const TRAIT = '#000';
 export const caseVide = (label) => el('span', { class: 'case-noel', role: 'img', 'aria-label': label });

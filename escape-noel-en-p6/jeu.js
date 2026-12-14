@@ -1,11 +1,11 @@
 // Escape game de Noël en anglais, P6, sur tablette « Santa's Big Riddle » : le déroulé du jeu.
 // Adresse : escape-noel-en-p6/?groupe=3 (carte QR du groupe). La progression reste sur la tablette (clé escapeNoelEnP6).
-import { el } from '../js/outils.js?v=fd4f8c8d';
-import { neige } from '../js/neige.js?v=fd4f8c8d';
-import { EN } from './donnees.js?v=fd4f8c8d';
-import { lire, ecrire, effacer, ETAPES, ETOILES, etape, getal, codeFinal, etoile, image, parle, cesar, ABC, carte, etapesVol, somme, sommes } from './commun-en.js?v=fd4f8c8d';
-import { sapin, hulp as hulpNl, cadenas, fenetre, saisieCode, secouer } from '../escape-noel/commun.js?v=fd4f8c8d';
-import { coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=fd4f8c8d';
+import { el } from '../js/outils.js?v=48dc71c8';
+import { neige } from '../js/neige.js?v=48dc71c8';
+import { EN } from './donnees.js?v=48dc71c8';
+import { lire, ecrire, effacer, ETAPES, ETOILES, etape, getal, codeFinal, etoile, image, parle, cesar, ABC, carte, etapesVol, somme, sommes } from './commun-en.js?v=48dc71c8';
+import { sapin, hulp as hulpNl, cadenas, fenetre, saisieCode, secouer } from '../escape-noel/commun.js?v=48dc71c8';
+import { coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=48dc71c8';
 
 const main = document.querySelector('main');
 let etat = null;

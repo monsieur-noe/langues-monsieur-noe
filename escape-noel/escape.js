@@ -1,10 +1,10 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe) ; version courte : …&court=1. La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=fd4f8c8d';
-import { neige } from '../js/neige.js?v=fd4f8c8d';
-import { DONNEES as D } from './donnees.js?v=fd4f8c8d';
-import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=fd4f8c8d';
-import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=fd4f8c8d';
+import { el } from '../js/outils.js?v=48dc71c8';
+import { neige } from '../js/neige.js?v=48dc71c8';
+import { DONNEES as D } from './donnees.js?v=48dc71c8';
+import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=48dc71c8';
+import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=48dc71c8';
 
 const main = document.querySelector('main');
 let etat = null;
@@ -85,9 +85,14 @@ function boutonCle() {
     const fermer = fenetre('Code de l\'enseignant', saisieCode({ valider: (code) => {
       if (code === D.pin) {
         fermer();
-        // Le jeu repart au début pour le même groupe (ou pour celui de la carte scannée, écran « autre groupe »).
-        const oui = bouton('Oui, tout effacer', () => { effacer(); location.href = etat ? `./?groupe=${etat.groupe}&v=${etat.v}${etat.court ? '&court=1' : ''}` : location.href; }, 'bouton-principal danger');
-        fenetre('Nouvelle classe', el('p', {}, 'Effacer la partie de cette tablette ? Le jeu recommence au début.'), oui);
+        // Le jeu repart au début pour le même groupe (ou pour celui de la carte scannée, écran « autre groupe »),
+        // en version longue ou courte au choix (demandé le 2026-12-14 : changer la version d'une tablette déjà commencée).
+        const p = new URLSearchParams(location.search);
+        const g = etat ? etat.groupe : p.get('groupe'), v = etat ? etat.v : p.get('v');
+        const relancer = (court) => { effacer(); location.href = `./?groupe=${g}${v ? `&v=${v}` : ''}${court ? '&court=1' : ''}`; };
+        fenetre('Nouvelle classe', el('p', {}, 'Effacer la partie de cette tablette ? Le jeu recommence au début.'),
+          bouton('Version longue', () => relancer(false), 'bouton-principal danger'),
+          bouton('Version courte', () => relancer(true), 'bouton-principal danger'));
         return true;
       }
       if (!etat || !['rollen', 'dossier', 'enveloppe', 'jeu'].includes(etat.phase) || code !== donnees().secours) return false;
