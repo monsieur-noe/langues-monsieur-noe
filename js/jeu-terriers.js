@@ -4,12 +4,12 @@
 // Néerlandais seulement (décision de l'enseignant du 2026-11-08) ; seulement dans les chapitres qui ont
 // au moins un nom en « de » et un en « het » ; les autres noms de l'année complètent la grille.
 // Version sans son (cahier 7.10) : les mots sont déjà écrits, seul le son au toucher disparaît.
-import { el, icone, muet } from './outils.js?v=a1820ede';
-import { cheminSon, chargerTexte, lireCatalogue, lireChapitre, cheminChapitre } from './donnees.js?v=a1820ede';
-import { creerLecteur, arreter } from './audio.js?v=a1820ede';
-import { chercherFichiers } from './cartes.js?v=a1820ede';
-import { melanger, article, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=a1820ede';
-import { avatar } from './avatar.js?v=a1820ede';
+import { el, icone, muet } from './outils.js?v=119da8d7';
+import { cheminSon, chargerTexte, lireCatalogue, lireChapitre, cheminChapitre } from './donnees.js?v=119da8d7';
+import { creerLecteur, arreter } from './audio.js?v=119da8d7';
+import { chercherFichiers } from './cartes.js?v=119da8d7';
+import { melanger, article, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=119da8d7';
+import { avatar } from './avatar.js?v=119da8d7';
 
 export const MANCHES = 5;
 export const TERRIERS = 9;
@@ -132,7 +132,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-terriers.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-terriers.css?v=a1820ede' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-terriers.css?v=119da8d7' }));
   }
 }
 

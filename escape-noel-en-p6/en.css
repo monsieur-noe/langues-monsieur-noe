@@ -4,6 +4,9 @@
 .lettre-en { padding: 1rem 1.3rem; background: #fffdf5; border: 3px solid var(--encre); border-radius: 1rem; box-shadow: var(--ombre); font-size: 1.5rem; }
 .lettre-en p { margin: .5rem 0; }
 .signature-en { text-align: right; font-style: italic; font-weight: 700; }
+/* Le salut et la signature à part : le nombre caché n'est que dans les phrases encadrées. */
+.salut-en, .signature-en { font-size: 1.25rem; font-style: italic; color: var(--gris); }
+.phrases-en { padding: .1rem 0 .1rem .9rem; border-left: 5px solid var(--encre); }
 
 /* Riddle 1 : alphabet et message codé */
 .alphabet-en { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 2px; margin: .6rem 0; }
@@ -16,11 +19,9 @@
 .cle-en { font-size: 1.4rem; font-weight: 700; text-align: center; }
 .code-actuel-en { text-align: center; font-size: 2.25rem; font-weight: 700; }
 
-/* Riddle 2 : un pays et un cadeau par lutin */
-.ligne-elf-en .enfant { width: 4.5rem; }
-.emoji-elf-en { display: block; font-size: 2.5rem; line-height: 1; }
-.choix-elf-en { flex: 1; display: grid; gap: .35rem; min-width: 0; }
-.cadeau.pays-choix-en { height: auto; min-height: 3.5rem; font: inherit; font-size: 1.25rem; font-weight: 700; color: var(--encre); overflow-wrap: anywhere; }
+/* Riddle 2 : la lettre dans le miroir (le bloc entier est retourné, comme dans un vrai miroir) */
+.cadre-miroir-en { margin: .6rem 0; padding: 1rem 1.3rem; background: #eef6ff; border: 3px solid var(--encre); border-radius: 1rem; box-shadow: var(--ombre); }
+.miroir-en { margin: 0; transform: scaleX(-1); font-size: 2rem; font-weight: 700; letter-spacing: .08em; line-height: 1.5; text-align: left; overflow-wrap: anywhere; }
 
 /* Riddle 3 : l'intrus */
 .intrus-en { padding-left: 2rem; font-size: 1.5rem; font-weight: 700; }
@@ -30,8 +31,9 @@
 /* Riddle 4 : la carte */
 .carte-en { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: center; }
 .carte-en { margin: .6rem 0; }
-.kaart-en { border-collapse: collapse; background: #dbeafe; flex: 1 1 20rem; width: 100%; max-width: 60rem; table-layout: fixed; } /* cases égales : on compte des cases */
+.kaart-en { border-collapse: collapse; background: #dbeafe; flex: 1 1 100%; /* rose des vents dessous : des cases assez larges pour les noms */ width: 100%; max-width: 60rem; table-layout: fixed; } /* cases égales : on compte des cases */
 .kaart-en td { height: 3.6rem; padding: 2px; border: 2px solid #93c5fd; text-align: center; vertical-align: middle; font-size: 1.25rem; font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; hyphens: auto; }
+@media (orientation: landscape) and (min-width: 900px) { .kaart-en { flex-basis: 20rem; } } /* paysage : rose à côté, visible sans défiler */
 .kaart-en .pays-en { background: #fef9c3; border-color: var(--encre); }
 .kaart-en .pays-en.trouve { background: #bbf7d0; outline: 4px solid #15803d; outline-offset: -4px; }
 .kaart-en .pool-en { background: #fff; border-color: var(--encre); }

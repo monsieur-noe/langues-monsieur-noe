@@ -75,7 +75,7 @@ export const EN = {
       E: { getal: 4, zinnen: ['From the North Pole, hello children!', 'Oh no, my chest of presents is locked.', 'Under the snow? In the sleigh? Where is the code?', 'Riddles! The elves hid the code in six riddles.'] },
       F: { getal: 8, zinnen: ['Elves are funny, but today they are naughty!', 'In six riddles, they hid the code of my chest.', 'Good children can find it.', 'Help me, please!', 'Thank you!'] },
     },
-    indices: ['La lettre cache un nombre écrit en anglais.', 'Lisez seulement la première lettre de chaque phrase, de haut en bas.'],
+    indices: ['La lettre cache un nombre écrit en anglais.', 'Lisez seulement la première lettre de chaque phrase encadrée, de haut en bas (sans « Dear children » ni « Santa »).'],
   },
 
   // ---------- Riddle 1 : le code secret (chaque lettre est décalée dans l'alphabet) ----------
@@ -84,7 +84,7 @@ export const EN = {
     titel: 'The elf\'s secret code',
     secours: '7111',
     ster: 'groen',
-    uitleg: 'Every letter moves a few places in the alphabet. After Z, go back to A.',
+    uitleg: 'I moved every letter a few places in the alphabet. To read my message, move every letter back. Before A comes Z.',
     voorbeeld: { key: 1, message: 'HELLO' }, // à l'écran : IFMMP → HELLO
     varianten: {
       A: { vraag: 'How many legs does a reindeer have?', key: 4, message: 'MERRY CHRISTMAS' },
@@ -97,32 +97,23 @@ export const EN = {
     indices: ['D\'abord la clé (key) : la réponse à la question est un nombre.', 'Reculez chaque lettre de ce nombre de places dans l\'alphabet (avant A, on revient à Z).'],
   },
 
-  // ---------- Riddle 2 : 4 lutins, 4 pays, 4 cadeaux (grille de logique sur la feuille de brouillon) ----------
-  // solution : lutin → [pays, cadeau]. Une seule solution pour chaque groupe (vérifié par le test).
+  // ---------- Riddle 2 : la lettre dans le miroir (remplace la grille des lutins, trop difficile : 2026-12-16) ----------
+  // L'écran montre « message » en écriture miroir ; les élèves le recopient à l'endroit sur le brouillon, puis répondent.
   riddle2: {
-    titel: 'Who goes where?',
+    titel: 'The mirror message',
     secours: '7222',
     ster: 'geel',
-    elves: ['Pip', 'Lou', 'Ben', 'Fay'],
-    countries: ['Belgium', 'France', 'Spain', 'Germany'],
-    presents: ['train', 'ball', 'book', 'bike'],
-    emoji: { train: '🚂', ball: '⚽', book: '📖', bike: '🚲' },
-    vraag: 'Where does every elf go? What does every elf bring?',
+    uitleg: 'I wrote my message in a mirror! Write it on your scrap paper.',
+    vraag: 'What is the answer to my question?',
     varianten: {
-      A: { clues: ['The bike does not go to Spain.', 'Lou brings the bike.', 'Ben does not go to Spain.', 'The elf who goes to Germany brings the ball.', 'Fay does not bring the train.', 'Lou does not go to France.', 'Pip does not bring the train.', 'Fay does not go to Spain.'],
-        solution: { Pip: ['Spain', 'book'], Lou: ['Belgium', 'bike'], Ben: ['France', 'train'], Fay: ['Germany', 'ball'] } },
-      B: { clues: ['Ben does not go to France.', 'Ben does not go to Spain.', 'The train does not go to Germany.', 'The elf who goes to France brings the bike.', 'The train does not go to Spain.', 'The book does not go to Spain.', 'Pip brings the book.', 'Fay does not bring the bike.'],
-        solution: { Pip: ['Germany', 'book'], Lou: ['France', 'bike'], Ben: ['Belgium', 'train'], Fay: ['Spain', 'ball'] } },
-      C: { clues: ['Pip goes to Belgium.', 'Ben does not bring the train.', 'The book does not go to France.', 'Pip brings the ball.', 'Lou brings the book.', 'The book does not go to Spain.', 'The bike does not go to Spain.'],
-        solution: { Pip: ['Belgium', 'ball'], Lou: ['Germany', 'book'], Ben: ['France', 'bike'], Fay: ['Spain', 'train'] } },
-      D: { clues: ['Ben does not bring the book.', 'Pip does not bring the book.', 'Lou brings the ball.', 'The train does not go to France.', 'Pip does not bring the train.', 'Ben does not go to Belgium.', 'The elf who goes to Germany brings the book.', 'The ball does not go to Belgium.'],
-        solution: { Pip: ['Belgium', 'bike'], Lou: ['France', 'ball'], Ben: ['Spain', 'train'], Fay: ['Germany', 'book'] } },
-      E: { clues: ['Lou goes to France.', 'The elf who goes to France brings the ball.', 'The bike does not go to Spain.', 'Fay does not bring the book.', 'The elf who goes to Germany brings the book.', 'Pip brings the train.'],
-        solution: { Pip: ['Spain', 'train'], Lou: ['France', 'ball'], Ben: ['Germany', 'book'], Fay: ['Belgium', 'bike'] } },
-      F: { clues: ['The elf who goes to France brings the ball.', 'Fay goes to Germany.', 'Ben goes to France.', 'The elf who goes to Germany brings the bike.', 'Lou brings the train.', 'Pip does not go to Belgium.'],
-        solution: { Pip: ['Spain', 'book'], Lou: ['Belgium', 'train'], Ben: ['France', 'ball'], Fay: ['Germany', 'bike'] } },
+      A: { message: 'HO HO HO! WHAT COLOUR IS AN ELEPHANT?', answer: 'GREY' },
+      B: { message: 'HO HO HO! HOW MANY LEGS DOES A BIRD HAVE?', answer: 'TWO' },
+      C: { message: 'HO HO HO! WHAT COLOUR IS THE SNOW?', answer: 'WHITE' },
+      D: { message: 'HO HO HO! HOW MANY FINGERS ARE ON TWO HANDS?', answer: 'TEN' },
+      E: { message: 'HO HO HO! WHAT COLOUR IS A PIG?', answer: 'PINK' },
+      F: { message: 'HO HO HO! HOW MANY LEGS DOES A HORSE HAVE?', answer: 'FOUR' },
     },
-    indices: ['Utilisez la grille de la feuille de brouillon : ✓ = oui, ✗ = non. Une ✓ dans une case = des ✗ dans toute sa ligne et sa colonne.', 'Utilisez les deux grilles ensemble : ce que vous savez du pays vous aide pour le cadeau.'],
+    indices: ['Le message est écrit dans un miroir : lisez chaque mot de droite à gauche. Recopiez-le à l\'endroit sur votre brouillon.', 'C\'est une question : répondez en anglais, en un mot (le glossaire aide).'],
   },
 
   // ---------- Riddle 3 : l'intrus (remplace les horloges, pas encore vues : décidé le 2026-12-13) ----------
@@ -178,9 +169,10 @@ export const EN = {
     start: [1, 4],
     countries: {
       'the United Kingdom': { plek: [2, 2], nom: 'UK', language: 'ENGLISH' },
-      'the Netherlands': { plek: [3, 4], nom: 'Netherlands', language: 'DUTCH' },
-      Belgium: { plek: [4, 4], nom: 'Belgium', language: '' },
-      Germany: { plek: [4, 5], nom: 'Germany', language: 'GERMAN' },
+      // ­ : coupure possible (« Nether- / lands ») au lieu d'une coupure au hasard dans une case étroite.
+      'the Netherlands': { plek: [3, 4], nom: 'Nether­lands', language: 'DUTCH' },
+      Belgium: { plek: [4, 4], nom: 'Bel­gium', language: '' },
+      Germany: { plek: [4, 5], nom: 'Ger­many', language: 'GERMAN' },
       France: { plek: [5, 3], nom: 'France', language: 'FRENCH' },
       Spain: { plek: [6, 2], nom: 'Spain', language: 'SPANISH' },
       China: { plek: [3, 7], nom: 'China', language: 'CHINESE' },
@@ -300,12 +292,12 @@ export const EN = {
     { thema: 'Other words', woorden: [
       ['the riddle', 'l\'énigme', ''], ['the code', 'le code', ''], ['secret', 'secret', ''], ['to hide (hid)', 'cacher (a caché)', ''], ['locked', 'fermé à clé', ''],
       ['the help', 'l\'aide', ''], ['to help', 'aider', ''], ['to need', 'avoir besoin de', ''], ['to find', 'trouver', ''], ['to open', 'ouvrir', ''], ['to bring', 'apporter', ''], ['to go (goes)', 'aller (va)', ''],
-      ['to give', 'donner', ''], ['to write', 'écrire', ''], ['to take', 'prendre', ''], ['to touch', 'toucher', ''], ['to speak', 'parler', ''], ['to move', 'bouger, se déplacer', ''], ['to mix up (mixed up)', 'mélanger (mélangé)', ''],
+      ['to give', 'donner', ''], ['to write (wrote)', 'écrire (a écrit)', ''], ['to have (has)', 'avoir (a)', ''], ['to take', 'prendre', ''], ['to touch', 'toucher', ''], ['to speak', 'parler', ''], ['to move', 'bouger, se déplacer', ''], ['to mix up (mixed up)', 'mélanger (mélangé)', ''],
       ['to sleep (sleeping)', 'dormir (en train de dormir)', ''], ['to laugh (laughing)', 'rire (en train de rire)', ''], ['the problem', 'le problème', ''], ['the danger', 'le danger', ''], ['the news', 'les nouvelles', ''],
-      ['the word', 'le mot', ''], ['the line', 'la ligne', ''], ['the place', 'la place', ''], ['the answer', 'la réponse', ''], ['the odd one out', 'l\'intrus', ''], ['the first letter', 'la première lettre', ''],
+      ['the word', 'le mot', ''], ['the line', 'la ligne', ''], ['the place', 'la place', ''], ['the answer', 'la réponse', ''], ['the question', 'la question', ''], ['the mirror', 'le miroir', '🪞'], ['the scrap paper', 'le brouillon', ''], ['the odd one out', 'l\'intrus', ''], ['the first letter', 'la première lettre', ''],
       ['how many', 'combien', ''], ['what', 'quoi, quel', ''], ['where', 'où', ''], ['who', 'qui', ''], ['every', 'chaque', ''], ['only', 'seulement', ''], ['first', 'd\'abord', ''], ['then', 'puis', ''], ['after', 'après', ''], ['back', 'en arrière, de retour', ''], ['a few', 'quelques', ''],
       ['good', 'bon, sage', ''], ['bad', 'mauvais', ''], ['big', 'grand', ''], ['funny', 'drôle', ''], ['naughty', 'coquin', ''], ['happy', 'heureux', ''], ['hot', 'chaud', ''], ['today', 'aujourd\'hui', ''], ['the day (days)', 'le jour (les jours)', ''], ['the week', 'la semaine', ''], ['very', 'très', ''], ['with', 'avec', ''], ['this year', 'cette année', ''],
-      ['no', 'pas de, non', ''], ['not (does not, can\'t)', 'ne… pas (ne… pas, ne peut pas)', ''], ['please', 's\'il te plaît', ''], ['thank you', 'merci', ''], ['in', 'dans', ''], ['under', 'sous', ''], ['on', 'sur', ''], ['people', 'les gens', ''],
+      ['a, an', 'un, une', ''], ['before', 'avant', ''], ['no', 'pas de, non', ''], ['not (does not, can\'t)', 'ne… pas (ne… pas, ne peut pas)', ''], ['please', 's\'il te plaît', ''], ['thank you', 'merci', ''], ['in', 'dans', ''], ['under', 'sous', ''], ['on', 'sur', ''], ['people', 'les gens', ''],
     ] },
   ],
 };

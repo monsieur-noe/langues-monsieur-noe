@@ -225,6 +225,10 @@
 .lettre-ding-p56 { position: absolute; top: 1mm; left: 2mm; font-size: 18pt; }
 .zinnen-ding-p56 { margin: 0 6mm 3mm 14mm; font-size: 15pt; }
 .zinnen-ding-p56 li { display: flex; align-items: center; justify-content: space-between; gap: 3mm; margin-bottom: 2mm; }
+/* Brouillon anglais P6 : cases des lettres des riddles 3 et 5, sur une ligne. */
+.cases-brouillon-en { display: flex; align-items: center; gap: 1.5mm; margin: 0 0 3mm; font-size: 14pt; }
+.cases-brouillon-en strong:not(:first-child) { margin-left: 6mm; }
+.cases-brouillon-en .case-noel { width: 10mm; height: 11mm; border-width: .6mm; }
 .zinnen-ding-p56 .case-noel { flex: none; width: 11mm; height: 11mm; }
 .carte-p56 { display: flex; align-items: center; justify-content: center; gap: 4mm; margin-bottom: 3mm; }
 .kaart-p56 { border-collapse: collapse; }

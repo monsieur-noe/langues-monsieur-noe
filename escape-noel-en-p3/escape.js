@@ -1,10 +1,10 @@
 // Escape game de Noël en anglais, P3 « Santa's Challenge » : le déroulé du jeu (copie de escape-noel/escape.js, 2026-12-14).
 // Adresse : escape-noel-en-p3/?groupe=3&v=C (carte QR du groupe) ; version longue seulement. La progression reste sur la tablette (clé escapeNoelEnP3).
-import { el } from '../js/outils.js?v=a1820ede';
-import { neige } from '../js/neige.js?v=a1820ede';
-import { DONNEES as D } from './donnees.js?v=a1820ede';
-import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, nomEtoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=a1820ede';
-import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=a1820ede';
+import { el } from '../js/outils.js?v=119da8d7';
+import { neige } from '../js/neige.js?v=119da8d7';
+import { DONNEES as D } from './donnees.js?v=119da8d7';
+import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, nomEtoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=119da8d7';
+import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=119da8d7';
 
 const main = document.querySelector('main');
 let etat = null;
@@ -323,7 +323,7 @@ function enigme6() {
   const elfje = el('div', { class: 'mot-elfe' }, el('div', { class: 'tete-elfe' }, image('elf')), phrase(e.elfje, 'bulle-noel'));
   if (i >= n) {
     return el('div', { class: 'deux-colonnes chiffres-noel' },
-      el('div', {}, elfje, route, consigne('Suivez le chemin sur le plan.')),
+      el('div', {}, elfje, route, consigne('Suivez le chemin sur le plan. On passe sur les sapins et les maisons.')),
       el('div', {}, bulle(e.vraag, 'reflechit'),
         cadenas({ antwoord: e.antwoord, chiffres: true, ok: () => setTimeout(gagne, 900), aide: aide.suivant, label: 'Numéro de la maison' }), aide));
   }
@@ -343,7 +343,7 @@ function enigme6() {
     }));
     zone.append(bulle(x.vraag, 'reflechit'), consigne('Touchez la bonne image.'), choix, message, aide);
   } else {
-    if (x.keuze) zone.append(el('p', { class: 'exemple-noel objet-trouve-noel', lang: 'en' }, el('span', { class: 'mini' }, image(x.goed)), `${D.woorden[x.goed].en}!`));
+    if (x.keuze) zone.append(el('p', { class: 'exemple-noel objet-trouve-noel', lang: 'en' }, el('span', { class: 'mini' }, image(x.goed)), `${D.woorden[x.goed].en.replace(/^the /, '')}!`)); // « bell! » et non « the bell! » : on compte les lettres du nom
     zone.append(bulle(x.vraag2 || x.vraag, 'reflechit'),
       cadenas({ antwoord: x.antwoord, chiffres: true, ok: () => setTimeout(trouve, 700), aide: aide.suivant, label: `Étape ${i + 1}` }), aide);
   }

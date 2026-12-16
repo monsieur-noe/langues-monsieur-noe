@@ -1,9 +1,9 @@
 // Briques de la version anglaise P6 : sauvegarde (sa propre clé), étapes, solutions, étoiles, bulles en anglais.
 // Le reste (cadenas, indices, fenêtre, sapin) vient de ../escape-noel/commun.js.
-import { el } from '../js/outils.js?v=a1820ede';
-import { EN } from './donnees.js?v=a1820ede';
-import { svg, pointsEtoile } from '../escape-noel/commun.js?v=a1820ede';
-import { DONNEES as D } from '../escape-noel/donnees.js?v=a1820ede';
+import { el } from '../js/outils.js?v=119da8d7';
+import { EN } from './donnees.js?v=119da8d7';
+import { svg, pointsEtoile } from '../escape-noel/commun.js?v=119da8d7';
+import { DONNEES as D } from '../escape-noel/donnees.js?v=119da8d7';
 
 // ---------- Sauvegarde sur la tablette : clé à part, pour ne jamais gêner la version néerlandaise ----------
 export const CLE = 'escapeNoelEnP6';
@@ -31,7 +31,7 @@ export function reponses(v) {
   return {
     letter: String(e('letter').getal),
     riddle1: `key ${e('riddle1').key} · ${e('riddle1').message}`,
-    riddle2: Object.entries(e('riddle2').solution).map(([elf, [c, p]]) => `${elf} ${c} ${p}`).join(' · '),
+    riddle2: `${e('riddle2').message} · ${e('riddle2').answer}`,
     riddle3: e('riddle3').woord,
     riddle4: `${r4.country} · ${EN.riddle4.countries[r4.country].language}`,
     riddle5: e('riddle5').answer,

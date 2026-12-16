@@ -1,12 +1,12 @@
 // Escape game de Noël en anglais, P6 (tablette) : les pages à imprimer.
 // <body data-page="qr"> : cartes QR ; « dossiers » : star card, glossaire (2 feuilles) et brouillon de chaque groupe ;
 // « solutions » : la fiche de Mr Noé (solutions et indices). Tout vient de ../donnees.js.
-import { el } from '../../js/outils.js?v=a1820ede';
-import { EN } from '../donnees.js?v=a1820ede';
-import { ETAPES, ETOILES, etoile, getal, reponses, etape } from '../commun-en.js?v=a1820ede';
-import { svg } from '../../escape-noel/commun.js?v=a1820ede';
-import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=a1820ede';
-import { TRAIT, caseVide, feuilleSimple, feuille, titre } from '../../escape-noel/imprimer/decor.js?v=a1820ede';
+import { el } from '../../js/outils.js?v=119da8d7';
+import { EN } from '../donnees.js?v=119da8d7';
+import { ETAPES, ETOILES, etoile, getal, reponses, etape } from '../commun-en.js?v=119da8d7';
+import { svg } from '../../escape-noel/commun.js?v=119da8d7';
+import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=119da8d7';
+import { TRAIT, caseVide, feuilleSimple, feuille, titre } from '../../escape-noel/imprimer/decor.js?v=119da8d7';
 
 // Image du groupe : image Gemini de la version néerlandaise, sinon l'emoji.
 function dessin(g) {
@@ -57,15 +57,14 @@ function pageGlossary() {
   return [[0, 3], [3, 5], [5]].map(([a, b], k) => feuille(titre(`The glossary (${k + 1})`), ...EN.glossary.slice(a, b).map(theme)));
 }
 
-// ---------- Scrap paper (1 feuille) : la grille de logique (riddle 2) et la carte (riddle 4), pour le crayon ----------
+// ---------- Scrap paper (1 feuille) : des lignes pour recopier la lettre dans le miroir (riddle 2) et la carte (riddle 4) ----------
 function pageBrouillon(g) {
-  const r = EN.riddle2;
-  const vide = (n) => Array.from({ length: n }, () => el('td', {}));
-  const th = (t, cls = '') => el('th', { scope: 'col', lang: 'en', class: cls }, t);
-  const grille = el('table', { class: 'logique-p56' },
-    el('thead', {}, el('tr', {}, el('td', {}), ...r.countries.map((l) => th(l, 'vertical-p56')), ...r.presents.map((c, k) => th(c, `vertical-p56${k ? '' : ' separe-p56'}`)))),
-    el('tbody', {}, ...r.elves.map((e) => el('tr', {}, el('th', { scope: 'row', lang: 'en' }, e), ...vide(4), ...vide(4).map((td, k) => { if (!k) td.classList.add('separe-p56'); return td; }))),
-      ...r.presents.map((c, k) => el('tr', { class: k ? '' : 'separe-haut-p56' }, el('th', { scope: 'row', lang: 'en' }, c), ...vide(4), el('td', { class: 'sans-p56', colspan: '4' })))));
+  const ligne = (texte) => el('div', { class: 'ligne-noel' }, el('span', { lang: 'en' }, texte), el('span', { class: 'trait-noel' }));
+  const miroir = [el('p', { class: 'consigne-noel petit-noel' }, 'Recopiez le message de la tablette à l\'endroit.'),
+    ligne(''), ligne(''), ligne(''), ligne('The answer:')];
+  // Riddles 3 et 5 : des cases pour noter les lettres trouvées (4 intrus, 6 anagrammes).
+  const cases = (n, texte) => [el('strong', { lang: 'en' }, texte), ...Array.from({ length: n }, (_, k) => caseVide(`${texte} lettre ${k + 1}`))];
+  const lettres = el('div', { class: 'cases-brouillon-en' }, ...cases(4, 'Riddle 3:'), ...cases(6, 'Riddle 5:'));
   const c = EN.riddle4;
   const pays = new Map(Object.values(c.countries).map((x) => [x.plek.join(','), x.nom]));
   const cellule = (a, b) => {
@@ -74,7 +73,7 @@ function pageBrouillon(g) {
     return n ? el('td', { class: 'pays-p56' }, el('span', { lang: 'en' }, n)) : el('td', { class: 'mer-p56' });
   };
   const rose = svg('0 0 100 100', `<path d="M50 6l8 36-8 8-8-8zM50 94l-8-36 8-8 8 8zM94 50l-36 8-8-8 8-8zM6 50l36-8 8 8-8 8z" fill="#fff" stroke="${TRAIT}" stroke-width="3" stroke-linejoin="round"/>`, 'Rose des vents');
-  return [feuille(tete('Scrap paper', g), el('h2', { lang: 'en' }, 'Riddle 2: who goes where? (✓ = yes, ✗ = no)'), grille,
+  return [feuille(tete('Scrap paper', g), el('h2', { lang: 'en' }, 'Riddle 2: the mirror message'), ...miroir, lettres,
     el('h2', { lang: 'en' }, 'Riddle 4: the map'),
     el('div', { class: 'carte-p56' },
       el('table', { class: 'kaart-p56', 'aria-label': 'Carte : 6 rangées, 7 colonnes' }, el('tbody', {}, ...[1, 2, 3, 4, 5, 6].map((a) => el('tr', {}, ...[1, 2, 3, 4, 5, 6, 7].map((b) => cellule(a, b)))))),
@@ -92,7 +91,7 @@ function pageSolutions() {
       ...EN.groupes.map((g, i) => el('td', {}, n === 'chest' ? el('strong', { class: 'grand-noel' }, sol[i][n]) : sol[i][n], el('br'), n === 'chest' ? el('span', { class: 'petit-noel' }, etape('chest', g.variante).sterren.map((s) => EN.kleuren[s]).join(', ')) : etoileDe(n, g.variante)))))));
   const indices = ETAPES.map((n) => [EN[n].titel, EN[n].indices, EN[n].secours]);
   return [feuilleSimple(titre('Solutions anglais P6 (Mr Noé)', false), el('div', { class: 'solutions-groupes-noel' }, table),
-    el('p', {}, 'La tablette vérifie chaque réponse elle-même et donne l\'étoile. Riddle 2 : le groupe choisit, pour chaque lutin, son pays et son cadeau. Riddle 4 : le groupe touche le pays sur la carte, puis écrit la langue. Mot secret du diplôme : ', el('strong', {}, EN.motSecret), '.')),
+    el('p', {}, 'La tablette vérifie chaque réponse elle-même et donne l\'étoile. Riddle 2 : le groupe recopie le message à l\'endroit sur le brouillon, puis écrit la réponse à la question. Riddle 4 : le groupe touche le pays sur la carte, puis écrit la langue. Mot secret du diplôme : ', el('strong', {}, EN.motSecret), '.')),
   feuilleSimple(titre('Indices et codes de secours (Mr Noé)', false),
     el('p', {}, `Les mêmes pour tous les groupes. Les deux indices sont aussi sur la tablette (bouton « ${EN.hulpKnop} »). Groupe vraiment bloqué : bouton 🔑 de la tablette, puis le code de secours de l'étape.`),
     el('dl', { class: 'indices-p56' }, ...indices.flatMap(([t, ind, s]) => [el('dt', { lang: 'en' }, `${t} (secours ${s})`), ...ind.map((x, k) => el('dd', {}, `${k + 1}. ${x}`))])))];

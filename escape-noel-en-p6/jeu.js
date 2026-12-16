@@ -1,11 +1,11 @@
 // Escape game de Noël en anglais, P6, sur tablette « Santa's Big Riddle » : le déroulé du jeu.
 // Adresse : escape-noel-en-p6/?groupe=3 (carte QR du groupe). La progression reste sur la tablette (clé escapeNoelEnP6).
-import { el } from '../js/outils.js?v=a1820ede';
-import { neige } from '../js/neige.js?v=a1820ede';
-import { EN } from './donnees.js?v=a1820ede';
-import { lire, ecrire, effacer, ETAPES, ETOILES, etape, getal, codeFinal, etoile, image, parle, cesar, ABC, carte, etapesVol, somme, sommes } from './commun-en.js?v=a1820ede';
-import { sapin, hulp as hulpNl, cadenas, fenetre, saisieCode, secouer } from '../escape-noel/commun.js?v=a1820ede';
-import { coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=a1820ede';
+import { el } from '../js/outils.js?v=119da8d7';
+import { neige } from '../js/neige.js?v=119da8d7';
+import { EN } from './donnees.js?v=119da8d7';
+import { lire, ecrire, effacer, ETAPES, ETOILES, etape, getal, codeFinal, etoile, image, parle, cesar, ABC, carte, etapesVol, somme, sommes } from './commun-en.js?v=119da8d7';
+import { sapin, hulp as hulpNl, cadenas, fenetre, saisieCode, secouer } from '../escape-noel/commun.js?v=119da8d7';
+import { coffre, guirlande, solNeige } from '../escape-noel/dessins.js?v=119da8d7';
 
 const main = document.querySelector('main');
 let etat = null;
@@ -139,7 +139,7 @@ function ecranSter() {
 function letter() {
   const e = donnees(), aide = hulp(e.indices);
   return [titre(e.titel), el('div', { class: 'deux-colonnes' },
-    el('div', {}, el('div', { class: 'lettre-en', lang: 'en' }, el('p', {}, 'Dear children,'), ...e.zinnen.map((z) => el('p', {}, z)), el('p', { class: 'signature-en' }, 'Santa'))),
+    el('div', {}, el('div', { class: 'lettre-en', lang: 'en' }, el('p', { class: 'salut-en' }, 'Dear children,'), el('div', { class: 'phrases-en' }, ...e.zinnen.map((z) => el('p', {}, z))), el('p', { class: 'signature-en' }, 'Santa'))),
     el('div', {}, parle(e.vraag, 'reflechit'), el('div', { class: 'cadre-noel' }, verrou(String(e.getal), 'Nombre secret', aide, gagne, true), aide)))];
 }
 function ecranBravoLetter() {
@@ -171,38 +171,13 @@ function riddle1() {
   return el('div', { class: 'deux-colonnes' }, gauche, el('div', {}, ...droite));
 }
 
-// ---------- Riddle 2 : qui va où ? (grille sur le brouillon, réponse complète à l'écran) ----------
+// ---------- Riddle 2 : la lettre dans le miroir (recopiée à l'endroit sur le brouillon, puis la réponse) ----------
 function riddle2() {
-  const e = donnees(), aide = hulp(e.indices), choix = etat.choix;
-  const message = el('p', { class: 'message-cadenas', 'aria-live': 'polite' });
-  let rates = 0;
-  const demande = el('button', { type: 'button', class: 'bouton-indice', hidden: '' }, '💡 Besoin d\'un indice ?');
-  demande.addEventListener('click', () => { demande.hidden = true; aide.suivant(); });
-  const rangee = (elf, k, liste, contenu) => el('div', { class: 'cadeaux' }, ...liste.map((x) => {
-    const b = el('button', { type: 'button', class: `cadeau${k ? '' : ' pays-choix-en'}`, lang: 'en', 'aria-pressed': String(choix[elf]?.[k] === x), 'aria-label': `${elf} : ${x}` }, contenu(x));
-    b.addEventListener('click', () => {
-      choix[elf] = Object.assign(['', ''], choix[elf]);
-      choix[elf][k] = x;
-      ecrire(etat);
-      b.parentElement.querySelectorAll('.cadeau').forEach((y) => y.setAttribute('aria-pressed', String(y === b)));
-      message.replaceChildren();
-    });
-    return b;
-  }));
-  const lignes = e.elves.map((elf) => el('div', { class: 'ligne-enfant ligne-elf-en', role: 'group', 'aria-label': elf },
-    el('div', { class: 'enfant' }, el('span', { class: 'emoji-elf-en', 'aria-hidden': 'true' }, '🧝'), el('strong', { lang: 'en' }, elf)),
-    el('div', { class: 'choix-elf-en' }, rangee(elf, 0, e.countries, (x) => x), rangee(elf, 1, e.presents, (x) => el('span', { class: 'emoji', 'aria-hidden': 'true' }, e.emoji[x])))));
-  const verifier = bouton('✓ Vérifier', () => {
-    if (e.elves.some((x) => !choix[x]?.[0] || !choix[x]?.[1])) { message.className = 'message-cadenas'; message.textContent = 'Choisissez un pays et un cadeau pour chaque lutin.'; return; }
-    if (e.elves.every((x) => choix[x][0] === e.solution[x][0] && choix[x][1] === e.solution[x][1])) { juste(message); return setTimeout(gagne, 900); }
-    croix(message);
-    secouer(verifier);
-    if (++rates % 3 === 0) demande.hidden = false;
-  });
+  const e = donnees(), aide = hulp(e.indices);
   return el('div', { class: 'deux-colonnes' },
-    el('div', {}, consigne('Lisez les indices. Remplissez la grille de votre brouillon.'),
-      el('ol', { class: 'aanwijzingen', lang: 'en' }, ...e.clues.map((a) => el('li', {}, a)))),
-    el('div', {}, parle(e.vraag, 'reflechit'), ...lignes, verifier, message, demande, aide));
+    el('div', {}, parle(e.uitleg, 'elf'),
+      el('div', { class: 'cadre-miroir-en' }, el('p', { class: 'miroir-en', lang: 'en', role: 'img', 'aria-label': 'Message écrit dans un miroir' }, e.message))),
+    el('div', {}, consigne('Recopiez le message à l\'endroit, puis répondez.'), parle(e.vraag, 'reflechit'), verrou(e.answer, 'Réponse', aide), aide));
 }
 
 // ---------- Riddle 3 : l'intrus ----------

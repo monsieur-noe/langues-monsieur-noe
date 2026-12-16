@@ -1,11 +1,11 @@
 // Pages à imprimer de l'escape game anglais P3 (copie de escape-noel/imprimer/imprimer.js, 2026-12-14 ; version longue seulement). Une seule page HTML par feuille ;
 // <body data-page="…"> dit laquelle construire. Tout vient de ../donnees.js : rien à changer ici.
-import { el } from '../../js/outils.js?v=a1820ede';
-import { DONNEES as D } from '../donnees.js?v=a1820ede';
-import { etoile, svg, etape, getal, reponses, etapes, etoilesJeu, bericht, objetsAtelier } from '../commun.js?v=a1820ede';
-import { enfant, renne, sapinBoules, coffre } from '../../escape-noel/dessins.js?v=a1820ede';
-import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=a1820ede';
-import { TRAIT, caseVide, feuilleSimple, feuille, titre, fleche } from '../../escape-noel/imprimer/decor.js?v=a1820ede';
+import { el } from '../../js/outils.js?v=119da8d7';
+import { DONNEES as D } from '../donnees.js?v=119da8d7';
+import { etoile, svg, etape, getal, reponses, etapes, etoilesJeu, bericht, objetsAtelier } from '../commun.js?v=119da8d7';
+import { enfant, renne, sapinBoules, coffre } from '../../escape-noel/dessins.js?v=119da8d7';
+import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=119da8d7';
+import { TRAIT, caseVide, feuilleSimple, feuille, titre, fleche } from '../../escape-noel/imprimer/decor.js?v=119da8d7';
 
 // Version courte (30 à 40 minutes, demandée le 2026-12-13) : « ?court=1 » à l'adresse de la page (qr, dossiers, solutions, sterrenkaart).
 const COURT = new URLSearchParams(location.search).get('court') === '1';
@@ -158,6 +158,7 @@ function pageKaart() {
     el('p', { lang: 'en' }, el('strong', {}, D.textes.voorbeeld)), fleche('rechts'), el('strong', { class: 'grand-noel' }, '2'),
     el('div', { class: 'bande-noel' }, el('span', {}, dessin('sleigh')), el('span', {}, el('span', { 'aria-hidden': 'true' }, '👣'), el('small', {}, '1')), el('span', {}, el('span', { 'aria-hidden': 'true' }, '👣'), el('small', {}, '2'))));
   return [feuille(opdracht(e), titre(D.textes.kaart), exemple,
+    el('p', { class: 'consigne-noel petit-noel' }, 'On passe sur les sapins et les maisons.'),
     el('table', { class: 'kaart-noel', 'aria-label': 'Plan du village, 6 rangées et 6 colonnes' },
       el('thead', {}, el('tr', {}, el('td', {}), ...nums.map((c) => el('th', { scope: 'col' }, String(c))))),
       el('tbody', {}, ...nums.map((r) => el('tr', {}, el('th', { scope: 'row' }, String(r)), ...nums.map((c) => el('td', {}, ...contenu(r, c))))))))];
