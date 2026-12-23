@@ -1,0 +1,9 @@
+# Mission de la semaine (cahier 7.20). Une ligne par mission :
+#   langue | année | chapitre | rubrique | dernier jour (facultatif)
+# Les trois premières colonnes se recopient de catalogue.txt.
+# Rubriques : Je découvre, Je m'entraîne, Je vérifie, Je joue (Je comprends : seulement les chapitres qui ont cette rubrique).
+# Après le dernier jour, la mission disparaît toute seule. Sans date, elle reste jusqu'à ce que tu enlèves la ligne.
+# Aucune ligne : rien ne s'affiche sur l'accueil. Plusieurs lignes : plusieurs missions (une par année, par exemple).
+#
+# Exemple (enlève le # au début pour l'activer) :
+# nl | p3 | kleuren | Je vérifie | 15/1/2027

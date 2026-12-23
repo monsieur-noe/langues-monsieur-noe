@@ -1,10 +1,12 @@
 // Flammes de régularité (v1.88, demande de l'enseignant du 2026-11-18) : terminer « Je vérifie » ou un jeu allume
 // la flamme du jour. Samedi et dimanche peuvent en allumer une, mais ne cassent jamais la série. Un jour de semaine
 // manqué se rattrape jusqu'au jour de semaine suivant compris, en finissant deux chapitres différents le même jour.
+// Vacances et jours fériés (contenu/vacances.txt) : comme le week-end (décision du 2026-11-21, faite le 2026-12-23).
 // Seule mémoire du site (cahier §2 et §10) : gardée sur l'appareil, jamais envoyée. Navigateur qui refuse : rien ne s'affiche.
-import { el, icone, parametre } from './outils.js?v=119da8d7';
-import { fete } from './exercices.js?v=119da8d7'; // pluie d'étoiles des paliers
-import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=119da8d7'; // récompenses du héros (§7.12)
+import { el, icone, parametre } from './outils.js?v=6eb07def';
+import { fete } from './exercices.js?v=6eb07def'; // pluie d'étoiles des paliers
+import { chargerTexte, lireVacances } from './donnees.js?v=6eb07def';
+import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=6eb07def'; // récompenses du héros (§7.12)
 
 const CLE = 'flammes';
 const JOURS = ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'];
@@ -33,11 +35,19 @@ export const franchi = (avant, apres) => PALIERS.findLast((p) => p.n > 1 && p.n 
 export const jour = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const date = (j) => { const [a, m, d] = j.split('-').map(Number); return new Date(a, m - 1, d); };
-const decaler = (j, n) => { const d = date(j); d.setDate(d.getDate() + n); return jour(d); };
-const enSemaine = (j) => date(j).getDay() % 6 !== 0; // dimanche 0, samedi 6
-function prochainJourDeSemaine(j) {
+export const decaler = (j, n) => { const d = date(j); d.setDate(d.getDate() + n); return jour(d); };
+
+// Jours sans école : [premier, dernier] en texte. null : fichier pas lu (coupure) ; aucun jour n'est alors oublié (voir noter).
+let conges = null;
+export function poserVacances(liste) { conges = liste && liste.map((v) => [jour(v.du), jour(v.au)]); }
+export async function chargerVacances() {
+  try { poserVacances(lireVacances(await chargerTexte('contenu/vacances.txt')).vacances); } catch { poserVacances(null); }
+}
+const enVacances = (j) => (conges || []).some(([du, au]) => du <= j && j <= au);
+const jourDeClasse = (j) => date(j).getDay() % 6 !== 0 && !enVacances(j); // dimanche 0, samedi 6
+function prochainJourDeClasse(j) {
   let s = decaler(j, 1);
-  while (!enSemaine(s)) s = decaler(s, 1);
+  while (!jourDeClasse(s)) s = decaler(s, 1);
   return s;
 }
 
@@ -49,8 +59,8 @@ export function serie(jours, auj) {
   let n = 0, avant = 0, aSauver = null, debut = auj;
   for (let j = allumes.has(auj) ? auj : decaler(auj, -1); j >= plusAncien; j = decaler(j, -1)) {
     if (allumes.has(j)) { n++; debut = j; if (aSauver) avant++; }
-    else if (enSemaine(j)) {
-      if (aSauver || auj > prochainJourDeSemaine(j)) break; // deuxième manque, ou rattrapage trop tard
+    else if (jourDeClasse(j)) {
+      if (aSauver || auj > prochainJourDeClasse(j)) break; // deuxième manque, ou rattrapage trop tard
       aSauver = j;
     }
   }
@@ -69,7 +79,20 @@ export function noter(etat, auj, chapitre) {
   const apres = serie([...jours], auj);
   // Seule la série en cours est gardée : les jours d'avant une cassure ne servent plus. Le record, lui, reste (v1.89).
   const record = Math.max(etat.record || 0, apres.n);
-  return { etat: { jours: [...jours].filter((j) => j >= apres.debut).sort(), date: auj, chapitres, record }, allumee, sauvee, avant: avant.n, apres: apres.n };
+  // « vacances: 1 » seulement si le fichier est lu : sinon, la réparation (voir reparer) n'a pas encore pu se faire.
+  return { etat: { jours: [...jours].filter((j) => !conges || j >= apres.debut).sort(), date: auj, chapitres, record, vacances: conges || etat.vacances ? 1 : 0 }, allumee, sauvee, avant: avant.n, apres: apres.n };
+}
+
+// Séries cassées par les vacances de Noël 2026, avant que le site les connaisse (demande de l'enseignant du 2026-12-23).
+// L'ancien code a effacé les jours d'avant la coupure ; il reste le record. Un carnet écrit par l'ancien code (sans
+// « vacances: 1 ») qui commence entre le 21/12 et le 8/1 retrouve donc une série de la longueur du record, avant les vacances.
+// shortcut: le record peut dépasser la série perdue (l'élève y gagne) ; à enlever après l'été 2027.
+export function reparer(etat) {
+  const debut = etat.jours.reduce((a, b) => (a < b ? a : b), '9999');
+  if (etat.vacances || !conges || debut < '2026-12-21' || debut > '2027-01-08' || etat.record <= etat.jours.length) return etat;
+  const rendus = [];
+  for (let j = '2026-12-18'; rendus.length < etat.record; j = decaler(j, -1)) if (jourDeClasse(j)) rendus.unshift(j);
+  return { ...etat, jours: [...rendus, ...etat.jours] };
 }
 
 // Lecture prudente : le carnet du navigateur peut être bloqué, vide ou abîmé.
@@ -78,8 +101,8 @@ function lire() {
     const e = JSON.parse(localStorage.getItem(CLE));
     const ok = (j) => typeof j === 'string' && /^\d{4}-\d\d-\d\d$/.test(j);
     if (e && Array.isArray(e.jours)) {
-      return { jours: e.jours.filter(ok), date: ok(e.date) ? e.date : '', chapitres: Array.isArray(e.chapitres) ? e.chapitres.filter((c) => typeof c === 'string') : [],
-        record: Number.isInteger(e.record) && e.record > 0 ? e.record : 0 };
+      return reparer({ vacances: e.vacances === 1, jours: e.jours.filter(ok), date: ok(e.date) ? e.date : '', chapitres: Array.isArray(e.chapitres) ? e.chapitres.filter((c) => typeof c === 'string') : [],
+        record: Number.isInteger(e.record) && e.record > 0 ? e.record : 0 });
     }
     return { jours: [], date: '', chapitres: [], record: 0 };
   } catch {
@@ -118,13 +141,16 @@ function semaine(etat, auj, aSauver) {
 // Rattrapage expliqué à l'enfant (v1.90) : quel jour, comment, jusqu'à quand, où il en est ; « Comment faire ? » se déplie.
 const NOMS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const nomDu = (j) => NOMS[date(j).getDay()];
+// « lundi », ou « 4 janvier » quand les vacances séparent les deux jours de plus d'une semaine.
+const loin = (a, b) => Math.abs(date(a) - date(b)) > 6.5 * 864e5;
+const leJour = (j) => date(j).toLocaleDateString('fr-BE', { day: 'numeric', month: 'long' });
 function sauvetage(aSauver, auj, faits) {
-  const limite = prochainJourDeSemaine(aSauver);
-  const nom = nomDu(aSauver);
+  const limite = prochainJourDeClasse(aSauver);
+  const nom = loin(aSauver, auj) ? `le ${leJour(aSauver)}` : nomDu(aSauver);
   return el('div', { class: 'sauvetage' },
     el('p', {}, `${nom[0].toUpperCase()}${nom.slice(1)}, ta flamme s'est reposée.`),
     el('p', { class: 'progres' }, 'Sauve ta série : finis 2 chapitres différents.'),
-    el('p', { class: 'consigne-flammes' }, el('span', {}, limite === auj ? 'Aujourd\'hui seulement' : `Jusqu'à ${nomDu(limite)}`),
+    el('p', { class: 'consigne-flammes' }, el('span', {}, limite === auj ? 'Aujourd\'hui seulement' : loin(auj, limite) ? `Jusqu'au ${leJour(limite)}` : `Jusqu'à ${nomDu(limite)}`),
       el('span', { class: 'progres' }, `${Math.min(faits, 2)} chapitre sur 2`)),
     el('details', { class: 'comment-faire' },
       el('summary', {}, 'Comment faire ?'),
@@ -139,7 +165,8 @@ export function encadreFlammes(auj = jour()) {
   const { n, aSauver } = serie(etat.jours, auj);
   const faits = etat.date === auj ? etat.chapitres.length : 0;
   const titre = n ? jours(n) : etat.jours.length ? 'Rallume ta flamme !' : 'Allume ta première flamme !';
-  const consigne = etat.jours.includes(auj) ? 'Ta flamme du jour brille !' : 'Finis un jeu ou « Je vérifie ».';
+  const consigne = etat.jours.includes(auj) ? 'Ta flamme du jour brille !'
+    : n && enVacances(auj) ? 'C\'est congé : ta série est protégée !' : 'Finis un jeu ou « Je vérifie ».';
   const suivant = n && !aSauver && prochain(n); // pendant un rattrapage, on ne parle que du rattrapage
   const reste = suivant && suivant.n - n;
   // Replié (v1.91, demande de l'enseignant : trop long) : seul le nombre de jours se voit ; le reste au toucher.
@@ -205,15 +232,16 @@ const COFFRE = '<svg viewBox="0 0 100 90" aria-hidden="true" focusable="false"><
   + '<path d="M22 22 Q36 16 50 16" fill="none" stroke="#e0a066" stroke-width="3"/></g></g></svg>';
 
 // Fin de « Je vérifie » ou d'un jeu : la flamme du jour s'allume (animation) ; encadré à placer dans le bilan.
-export function allumerFlamme(auj = jour()) {
+// `chapitre` : ce qui compte pour le rattrapage (« Mes mots à revoir » passe le sien, §7.19).
+export function allumerFlamme(auj = jour(), chapitre = parametre('chapitre') && [parametre('langue'), parametre('annee'), parametre('chapitre')].join('/')) {
   const etat = lire();
-  const chapitre = [parametre('langue'), parametre('annee'), parametre('chapitre')].join('/');
-  if (!etat || !parametre('chapitre')) return '';
+  if (!etat || !chapitre) return '';
   const { etat: neuf, allumee, sauvee, avant, apres: n } = noter(etat, auj, chapitre);
   if (!ecrire(neuf)) return '';
   const { aSauver } = serie(neuf.jours, auj);
   // Flamme déjà allumée aujourd'hui, rien de neuf : pas d'encadré dans le bilan, l'accueil la montre (demande du 2026-11-26).
-  if (!allumee && !sauvee && !aSauver) return '';
+  // Sauf si le record vient de monter (série rendue par reparer) : la récompense du héros se montre une seule fois, ici.
+  if (!allumee && !sauvee && !aSauver && neuf.record <= etat.record) return '';
   const atteint = franchi(avant, n); // palier du jour : son nom en titre, et la pluie d'étoiles
   const titre = atteint ? atteint.fete : sauvee ? 'Ta série est sauvée !' : allumee ? 'Ta flamme du jour brille !' : 'Ta flamme brille déjà aujourd\'hui.';
   // Rattrapage en cours : un bouton ramène à la liste des chapitres de l'année, pour en choisir un autre (v1.90).

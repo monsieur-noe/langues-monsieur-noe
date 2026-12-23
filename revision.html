@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Mes mots à revoir · Les langues avec Monsieur Noé</title>
+  <link rel="stylesheet" href="css/style.css?v=6eb07def">
+  <link rel="preload" href="polices/LettresNoe-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="polices/LettresNoe-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="js/oups.js?v=6eb07def"></script>
+  <script type="module" src="js/page-revision.js?v=6eb07def"></script>
+  <script type="module" src="js/logo.js?v=6eb07def"></script>
+  <link rel="apple-touch-icon" href="icones/ecran-180.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Monsieur Noé">
+</head>
+<body id="page">
+  <!-- Pictogrammes : ceux de chapitre.html, ajoutés par js/page-revision.js ; la flèche seule ici, pour ne pas attendre. -->
+  <svg class="sprite" aria-hidden="true"><symbol id="gauche" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol></svg>
+
+  <header class="marque bandeau">
+    <a class="retour" id="retour" href="index.html" aria-label="Retour aux chapitres"><svg class="ic" aria-hidden="true"><use href="#gauche"/></svg></a>
+    <h1 id="titre">Mes mots à revoir</h1>
+  </header>
+
+  <main class="corps">
+    <div id="message"></div>
+    <div id="contenu" hidden>
+      <section class="fiche" id="rubrique"></section>
+    </div>
+    <div class="attente" aria-hidden="true"><span></span><span></span></div>
+    <noscript><p class="message">Ce site a besoin de JavaScript. Active-le dans ton navigateur.</p></noscript>
+  </main>
+
+  <footer class="pied">
+    <a href="pages/parents.html"><svg class="ic" aria-hidden="true"><use href="#famille"/></svg>Pour les parents</a>
+    <a href="pages/enseignants.html"><svg class="ic" aria-hidden="true"><use href="#tableau"/></svg>Pour les enseignants</a>
+    <a href="pages/confidentialite.html"><svg class="ic" aria-hidden="true"><use href="#bouclier"/></svg>Confidentialité</a>
+    <a href="pages/ecran-accueil.html"><svg class="ic" aria-hidden="true"><use href="#telephone"/></svg>Sur mon téléphone ou ma tablette</a>
+  </footer>
+</body>
+</html>

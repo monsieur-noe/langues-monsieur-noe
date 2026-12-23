@@ -1,15 +1,16 @@
 // Rubriques « Je m'entraîne » et « Je vérifie » : un seul moteur d'exercices à choix, cinq variantes (cahier 7.4),
 // puis les dictées en bas de « Je m'entraîne » (cahier 7.4 bis). Rien n'est enregistré.
-import { el, icone, muet, parametre } from './outils.js?v=119da8d7';
-import { creerLecteur, arreter } from './audio.js?v=119da8d7';
-import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=119da8d7';
-import { positionReponse, cheminSon } from './donnees.js?v=119da8d7';
-import { avatar, chargerAvatar } from './avatar.js?v=119da8d7';
-import { serieOrdre } from './ordre.js?v=119da8d7';
-import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=119da8d7';
-import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=119da8d7';
-import { preparerVoitures, lancerVoitures } from './voitures.js?v=119da8d7';
-import { allumerFlamme } from './flammes.js?v=119da8d7';
+import { el, icone, muet, parametre } from './outils.js?v=6eb07def';
+import { creerLecteur, arreter } from './audio.js?v=6eb07def';
+import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=6eb07def';
+import { positionReponse, cheminSon } from './donnees.js?v=6eb07def';
+import { avatar, chargerAvatar } from './avatar.js?v=6eb07def';
+import { serieOrdre } from './ordre.js?v=6eb07def';
+import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=6eb07def';
+import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=6eb07def';
+import { preparerVoitures, lancerVoitures } from './voitures.js?v=6eb07def';
+import { allumerFlamme } from './flammes.js?v=6eb07def';
+import { noterQuestion } from './a-revoir.js?v=6eb07def';
 
 // Consigne de chaque variante : pictogramme + phrase de 8 mots au plus.
 // Le nom sert aussi au fichier de consigne sonore facultatif : contenu/<langue>/consignes/<nom>.m4a
@@ -128,6 +129,13 @@ export function choixEcoute(cible, ecoute, n) {
 function unites(dispo) {
   const u = new Map();
   for (const v of MELANGE) for (const x of dispo[v]) u.set(x, [...(u.get(x) || []), v]);
+  return u;
+}
+
+// Les mêmes, avec « de ou het » pour les noms (« Mes mots à revoir », §7.19).
+export function variantesPossibles(dispo) {
+  const u = unites(dispo);
+  for (const x of dispo['de-het']) u.set(x, [...(u.get(x) || []), 'de-het']);
   return u;
 }
 
@@ -535,6 +543,54 @@ function dictee(d, ctx) {
       d.francais ? el('p', { class: 'fr' }, ...lignes(d.francais)) : ''));
 }
 
+// Dictée de mots (cahier 7.4 bis, 2026-12-23) : le site la fabrique seul avec les mots du chapitre qui ont leur son.
+// Pas les phrases ni les débuts de phrase (« Ik ben … ») ; un mot écrit deux fois n'y est qu'une fois. Il en faut 5.
+const MOTS_DICTEE = 10;
+export function motsADicter(mots) {
+  const vus = new Set();
+  const cle = (m) => m.mot.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // « een » et « één » (révision) : le même mot à l'oreille
+  return mots.filter((m) => m.son && !estPhrase(m.mot) && !/…|\.\./.test(m.mot) && !vus.has(cle(m)) && vus.add(cle(m)));
+}
+// Les mots de la dictée suivante : pris au début de la file, puis remis à la fin, pour que ceux pas encore dictés passent d'abord.
+export function motsSuivants(file) {
+  const mots = file.splice(0, MOTS_DICTEE);
+  file.push(...melanger(mots));
+  return mots;
+}
+function dicteeMots(liste, ctx) {
+  const file = melanger(liste);
+  const bloc = el('div', { class: 'piste' });
+  const titre = () => el('h3', { tabindex: '-1' }, 'Dictée de mots');
+  function commencer(e) {
+    arreter();
+    const mots = motsSuivants(file);
+    const correction = () => {
+      arreter();
+      const autre = el('button', { type: 'button', class: 'action' }, icone('tourner'), 'Une autre dictée');
+      autre.addEventListener('click', commencer);
+      const h = titre();
+      bloc.replaceChildren(h, el('p', { class: 'consigne-dictee' }, icone('oeil'), 'Compare avec ta feuille.'),
+        el('ol', { class: 'a-revoir correction-mots' }, ...mots.map((m, k) => el('li', {}, el('span', { class: 'rang-mot' }, `${k + 1}.`),
+          el('span', { class: 'mot', lang: ctx.langue }, m.mot),
+          m.francais ? el('span', { class: 'fr' }, m.francais) : visuel(m, m.ind, ctx.langue),
+          creerLecteur(cheminSon(m, ctx.dossier), { nom: m.mot, avecBarre: false, lent: false })))), autre);
+      h.focus();
+    };
+    const poser = (k, touche) => {
+      const lecteur = creerLecteur(cheminSon(mots[k], ctx.dossier), { nom: `mot ${k + 1}`, avecBarre: false }); // le nom ne donne pas la réponse
+      const dernier = k === mots.length - 1;
+      const suite = el('button', { type: 'button', class: 'action' }, dernier ? 'Voir la correction' : 'Mot suivant', icone(dernier ? 'oeil' : 'droite'));
+      suite.addEventListener('click', () => { arreter(); if (dernier) correction(); else poser(k + 1, true); });
+      bloc.replaceChildren(titre(), el('p', { class: 'consigne-dictee' }, icone('crayon'), 'Écoute et écris le mot sur ta feuille.'),
+        compteur(k + 1, mots.length), lecteur, suite);
+      if (touche) { lecteur.querySelector('.lire').focus(); if (k) lecteur.jouer(); } // juste après un toucher : permis (cahier §9)
+    };
+    poser(0, !!e);
+  }
+  commencer();
+  return bloc;
+}
+
 // Dictée de dates (ligne « id | titre | dates: ») : un jour, un nombre de 1 à 31 et un mois du chapitre,
 // tirés au hasard et joués à la suite. Seuls les mots qui ont leur son servent ; jamais de « 31 februari ».
 // Un chapitre qui a des ordinaux (anglais, texte:1st à texte:31st) les emploie à la place des nombres.
@@ -650,7 +706,8 @@ export async function afficherExercices(conteneur, donnees, dossier, langue, ann
   const couleurs = verifie ? null : await preparerCouleurs(donnees, mots, langue, annee); // exercice « Couleurs » (ligne couleurs:)
   const voitures = await preparerVoitures(donnees, mots, presents, dossier); // « Les voitures » (section [voitures]), aussi dans « Je vérifie »
   const fins = verifie ? [] : donnees.finsDePhrase.map((f) => ({ ...f, ref: mots.find((m) => m.id === f.mot) })).filter((f) => f.ref); // « Het is… » : seulement dans « Je m'entraîne »
-  const dictees = verifie ? [] : donnees.dictees.filter((d) => (d.dates ? datesPossibles(piecesDates(mots)) : aSon(d))); // dictées : leur propre entrée (demande du 2026-10-20)
+  const aDicter = verifie ? [] : motsADicter(mots);
+  const dictees = verifie ? [] : [...donnees.dictees.filter((d) => (d.dates ? datesPossibles(piecesDates(mots)) : aSon(d))), ...(aDicter.length >= 5 ? [{ mots: aDicter }] : [])]; // dictées : leur propre entrée (demande du 2026-10-20)
   // Les entrées possibles ; sans précision dans l'adresse, la première (les exercices mélangés s'il y en a).
   // Seules les entrées possibles restent (une condition fausse donne false ou null, jamais un nom d'entrée).
   // Grammaire (v1.65), seulement dans « Je m'entraîne » : chaque ligne avec ses boutons (boîtes, pronoms, réponses).
@@ -684,9 +741,11 @@ export async function afficherExercices(conteneur, donnees, dossier, langue, ann
       zone.replaceChildren(choixMode(heures.modes, mode), jeu);
       return lancerHeures(jeu, heures, mode);
     }
-    if (!verifie && actif === 'dictees') return zone.replaceChildren(...dictees.map((d) => (d.dates ? dicteeDates(d, ctx) : dictee(d, ctx))));
+    if (!verifie && actif === 'dictees') return zone.replaceChildren(...dictees.map((d) => (d.mots ? dicteeMots(d.mots, ctx) : d.dates ? dicteeDates(d, ctx) : dictee(d, ctx))));
     const p = plan();
-    serieARepasser(zone, p, (q, rang, total, fin) => question(q, ctx, verifie, rang, total, fin), (ratees) => (verifie
+    // Chaque réponse va dans le carnet « Mes mots à revoir » (§7.19) ; une question qui repasse et réussit n'en retire rien.
+    const noter = (q, fin) => (premierCoup, juste) => { noterQuestion(q, dossier, premierCoup); fin(premierCoup, juste); };
+    serieARepasser(zone, p, (q, rang, total, fin) => question(q, ctx, verifie, rang, total, noter(q, fin)), (ratees) => (verifie
       ? bilanVerifie(zone, p.length, ratees.map((q) => q.cible), ctx, lancer)
       : bilanEntraine(zone, lancer)));
   };

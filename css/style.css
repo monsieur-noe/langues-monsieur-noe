@@ -86,16 +86,28 @@ html[data-saison="ete"] { --fond: #fbf6e6; }
 html[data-saison="automne"] { --fond: #f9f1e8; }
 .marque { position: relative; }
 .frise { position: absolute; left: 0; bottom: 3px; width: 100%; height: 18px; pointer-events: none; }
-.pluie-saison { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 50; }
-.goutte { position: absolute; top: 0; left: 0; width: 28px; height: 28px; }
-/* Neige continue (js/neige.js) : derrière le contenu, jamais sous le doigt. */
-.neige { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.neige svg { position: absolute; top: 0; fill: none; stroke: #93c5fd; stroke-width: 2.2; stroke-linecap: round; opacity: .8; animation: neige-tombe linear infinite; }
-@keyframes neige-tombe { from { transform: translate(0, -40px) rotate(0); } to { transform: translate(var(--dx), 105vh) rotate(200deg); } }
+/* Décor vivant (js/decor.js) : derrière le contenu, jamais sous le doigt. Le ciel et le sol restent à l'écran, la neige des cartes défile avec elles. */
+.decor canvas { position: fixed; z-index: -1; left: 0; pointer-events: none; }
+.decor-ciel { top: 0; width: 100%; height: 100%; }
+.decor-sol { bottom: -4px; }
+.decor .decor-bord { position: absolute; top: 0; }
+@media print { .decor { display: none; } }
 .fete-message { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.1rem; padding: .6rem 1rem; border: 2px solid var(--trait); border-radius: 1rem; background: var(--surface); font-size: 1.375rem; font-weight: 700; }
 .fete-dessin { width: 2.25rem; height: 2.25rem; flex: none; }
 .fete-message [lang] { display: block; }
 .fete-message .fr { display: block; font-size: 1.25rem; font-weight: 400; color: var(--gris); }
+/* Mission de la semaine (7.20) et « Mes mots à revoir » (7.19), sur l'accueil. */
+.mission { margin-top: 1.25rem; padding: .75rem 1rem; border: 2px solid #0369a1; border-radius: 1.15rem; background: #eff8ff; }
+.mission h2, .mission summary { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.2; color: #075985; }
+.mission summary { min-height: 3.5rem; cursor: pointer; list-style: none; }
+.mission summary::-webkit-details-marker { display: none; }
+.mission h2 .ic, .mission summary > .ic { flex: none; width: 1.75rem; height: 1.75rem; }
+.mission .ouvrir-flammes { border-color: #0369a1; color: #075985; }
+.mission[open] .ouvrir-flammes .ic { transform: rotate(-90deg); }
+.mission .liste { margin-top: .75rem; }
+.texte-mission { min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.detail-mission { font-size: 1.25rem; color: var(--gris); }
+.a-revoir-accueil { margin-top: 1.4rem; --acc: #7c3aed; border-color: #7c3aed; }
 /* Mot du jour de décembre (7.14), sous les cartes de l'accueil. */
 .mot-du-jour { display: grid; justify-items: center; gap: .35rem; margin: 1.5rem auto 0; max-width: 22rem; padding: 1rem; border: 2px solid var(--trait); border-radius: 1rem; background: var(--surface); text-align: center; }
 .mot-du-jour p { margin: 0; }
@@ -499,6 +511,17 @@ a.action { text-decoration: none; }
 .a-revoir .tuile { font-size: 1rem; }
 .a-revoir .tuile.court { font-size: 2.25rem; }
 .a-revoir .mot { font-size: 1.5rem; }
+/* Correction de la dictée de mots : numéro, mot, français, son. */
+.correction-mots { margin: .75rem 0; }
+.correction-mots li { justify-content: flex-start; }
+.correction-mots .rang-mot { min-width: 2rem; color: var(--gris); }
+.correction-mots .fr { color: var(--gris); }
+.correction-mots .lecteur-audio { width: auto; margin-left: auto; }
+.correction-mots .tuile, .correction-mots .tuile.court { width: auto; min-width: 4.5rem; height: 3.5rem; padding: 0 .5rem; font-size: 1.5rem; } /* « 26th » : 20 px au moins, sans déborder */
+/* Écran d'un mot : compteur et écoute alignés à gauche ; « Mot suivant » pas collé au bouton d'écoute. */
+.piste > .compteur { margin: .5rem 0; text-align: left; }
+.piste > .compteur + .lecteur-audio { justify-content: flex-start; }
+.piste > .lecteur-audio + .action { margin-top: 1rem; }
 
 /* Mot secret du jour (bilan de « Je vérifie ») : encadré pointillé, comme un ticket à recopier. */
 .mot-secret {
@@ -752,7 +775,9 @@ a.action { text-decoration: none; }
   .bandeau h1 { font-size: 1.5rem; } /* « Vervoermiddelen » tient à côté du retour dès 320 px (zoom 200 %) */
   .bulle { padding: .25rem .55rem; }
   .choix.off { flex-wrap: wrap; } /* « Bientôt » passe sous le nom plutôt que de le couper */
+  .mission { padding-left: .5rem; padding-right: .5rem; }
 }
+@media (max-width: 22rem) { .mission .choix .fleche { display: none; } } /* le titre garde la place de la flèche */
 
 /* Petits écrans (320 px) : un peu moins de marges. */
 @media (max-width: 22rem) {

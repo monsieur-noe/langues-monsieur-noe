@@ -1,7 +1,7 @@
 // Lecture des fichiers texte de l'enseignant (catalogue.txt et chapitre.txt).
 // Chaque erreur dit le fichier, la ligne et comment corriger : l'enseignant
 // n'a que ces messages pour comprendre ce qui ne va pas.
-import { LANGUES, muet } from './outils.js?v=119da8d7';
+import { LANGUES, muet } from './outils.js?v=6eb07def';
 
 const ID_VALIDE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -377,6 +377,45 @@ export function lireFetes(texte, fichier = 'contenu/fetes.txt') {
     else fetes.push({ nom, du: dates[0], au: dates[1], jour: dates[2] });
   }
   return { fetes, erreurs };
+}
+
+// contenu/mission.txt (cahier 7.20, mission de la semaine) : langue | année | chapitre | rubrique | dernier jour (facultatif).
+const RUBRIQUES_MISSION = { comprends: 'Je comprends', decouvre: 'Je découvre', entraine: 'Je m\'entraîne', verifie: 'Je vérifie', joue: 'Je joue' };
+const sansAccent = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, '\'').trim();
+export function lireMissions(texte, chapitres, fichier = 'contenu/mission.txt') {
+  const missions = [];
+  const erreurs = [];
+  for (const { num, texte: ligne } of lignesUtiles(texte)) {
+    const c = colonnes(ligne);
+    const [langue, annee, chapitre, ecrit = '', fin = ''] = c;
+    // `nom` : bien écrit pour l'enfant, même si l'enseignant a tapé « je verifie ».
+    const [rubrique, nom] = Object.entries(RUBRIQUES_MISSION).find(([, n]) => sansAccent(n) === sansAccent(ecrit)) || [];
+    const trouve = chapitres.find((x) => x.langue === langue && x.annee === annee && x.chapitre === chapitre);
+    const au = fin ? lireDate(fin) : null;
+    if (c.length < 4 || c.length > 5) erreurs.push(erreur(fichier, num, `il faut 4 ou 5 colonnes séparées par « | » (langue | année | chapitre | rubrique | dernier jour), il y en a ${c.length}.`));
+    else if (!trouve) erreurs.push(erreur(fichier, num, `le chapitre « ${langue} | ${annee} | ${chapitre} » n'est pas dans catalogue.txt. Recopie les trois premières colonnes de sa ligne.`));
+    else if (!rubrique) erreurs.push(erreur(fichier, num, `la rubrique « ${ecrit} » n'est pas reconnue. Écris « Je découvre », « Je m'entraîne », « Je vérifie », « Je joue » ou « Je comprends ».`));
+    else if (fin && !au) erreurs.push(erreur(fichier, num, 'le dernier jour est mal écrit : écris-le comme 15/1/2027 (jour/mois/année).'));
+    else missions.push({ langue, annee, chapitre, titre: trouve.titre, rubrique, nom, au });
+  }
+  return { missions, erreurs };
+}
+// Encore à faire ce jour-là : jusqu'à la fin du dernier jour ; sans date, jusqu'à ce que la ligne soit enlevée.
+export const missionsDuJour = (missions, date = new Date()) => missions.filter((m) => !m.au || new Date(date.getFullYear(), date.getMonth(), date.getDate()) <= m.au);
+
+// contenu/vacances.txt (cahier 7.11) : premier jour | dernier jour | nom, dates jj/mm/aaaa. Ces jours ne cassent pas les flammes.
+export function lireVacances(texte, fichier = 'contenu/vacances.txt') {
+  const vacances = [];
+  const erreurs = [];
+  for (const { num, texte: ligne } of lignesUtiles(texte)) {
+    const c = colonnes(ligne);
+    const [du, au] = c.slice(0, 2).map(lireDate);
+    if (c.length !== 3) erreurs.push(erreur(fichier, num, `il faut 3 colonnes séparées par « | » (premier jour | dernier jour | nom), il y en a ${c.length}.`));
+    else if (!du || !au) erreurs.push(erreur(fichier, num, 'une date est mal écrite : écris-la comme 21/12/2026 (jour/mois/année).'));
+    else if (du > au) erreurs.push(erreur(fichier, num, 'le premier jour vient après le dernier jour.'));
+    else vacances.push({ du, au, nom: c[2] });
+  }
+  return { vacances, erreurs };
 }
 
 // contenu/decembre/mots.txt (cahier 7.14, mot du jour du 1er au 24 décembre) : jour | langue | mot | français | image | son.

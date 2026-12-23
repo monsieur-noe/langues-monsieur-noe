@@ -1,13 +1,14 @@
 // Page d'un chapitre : en-tête, trois rubriques, conseil aux parents.
 // Adresse : chapitre.html?langue=nl&annee=p3&chapitre=kleuren&rubrique=decouvre
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser } from './donnees.js?v=119da8d7';
-import { parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=119da8d7';
-import { afficherDecouvre } from './cartes.js?v=119da8d7';
-import { afficherExercices } from './exercices.js?v=119da8d7';
-import { avatar, chargerAvatar } from './avatar.js?v=119da8d7';
-import { afficherJeux, contenuJeux, jeuxPossibles } from './jeux.js?v=119da8d7';
-import { afficherComprends } from './comprends.js?v=119da8d7';
-import { habiller } from './saisons.js?v=119da8d7';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser } from './donnees.js?v=6eb07def';
+import { parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=6eb07def';
+import { afficherDecouvre } from './cartes.js?v=6eb07def';
+import { afficherExercices } from './exercices.js?v=6eb07def';
+import { avatar, chargerAvatar } from './avatar.js?v=6eb07def';
+import { afficherJeux, contenuJeux, jeuxPossibles } from './jeux.js?v=6eb07def';
+import { afficherComprends } from './comprends.js?v=6eb07def';
+import { chargerVacances } from './flammes.js?v=6eb07def';
+import { habiller } from './saisons.js?v=6eb07def';
 
 const RUBRIQUES = [
   { id: 'comprends', nom: 'Je comprends', icone: 'ampoule' }, // grammaire (v1.65) : seulement avec une section [explication]
@@ -98,7 +99,7 @@ async function demarrer() {
   document.title = `${titre.textContent} · Les langues avec Monsieur Noé`;
   if (donnees.erreurs.length) message.append(encadreErreurs(donnees.erreurs, 'Certaines lignes du chapitre sont ignorées :'));
 
-  const jeux = await contenuJeux(donnees, cheminChapitre(langue, annee, chapitre), langue, annee);
+  const [jeux] = await Promise.all([contenuJeux(donnees, cheminChapitre(langue, annee, chapitre), langue, annee), chargerVacances()]); // vacances : pour la flamme du bilan
   const rubriques = RUBRIQUES.filter((r) => (r.id !== 'joue' || jeuxPossibles(jeux).length > 0) && (r.id !== 'comprends' || donnees.explication.length > 0));
   rubrique = rubriques.find((r) => r.id === parametre('rubrique')) || rubriques[0];
   afficherOnglets(rubriques);

@@ -1,11 +1,11 @@
 // Escape game de Noël, version P5-P6 « Het grote raadsel van de Kerstman » (tout papier, demandée le 2026-12-13).
 // <body data-page="p56-dossiers"> : les 6 dossiers ; « p56-solutions » : la fiche de Meester Noé. Tout vient de ../donnees-p56.js.
-import { el } from '../../js/outils.js?v=119da8d7';
-import { P56 as P } from '../donnees-p56.js?v=119da8d7';
-import { DONNEES as D } from '../donnees.js?v=119da8d7';
-import { etoile, svg, ORDRE_ETOILES } from '../commun.js?v=119da8d7';
-import { coffre } from '../dessins.js?v=119da8d7';
-import { TRAIT, caseVide, feuilleSimple, feuille, titre } from './decor.js?v=119da8d7';
+import { el } from '../../js/outils.js?v=6eb07def';
+import { P56 as P } from '../donnees-p56.js?v=6eb07def';
+import { DONNEES as D } from '../donnees.js?v=6eb07def';
+import { etoile, svg, ORDRE_ETOILES } from '../commun.js?v=6eb07def';
+import { coffre } from '../dessins.js?v=6eb07def';
+import { TRAIT, caseVide, feuilleSimple, feuille, titre } from './decor.js?v=6eb07def';
 
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const NOMS_ETOILES = { groen: 'raadsel 1', geel: 'raadsel 2', rood: 'raadsel 3', blauw: 'raadsel 4', oranje: 'raadsel 5', paars: 'raadsel 6' };

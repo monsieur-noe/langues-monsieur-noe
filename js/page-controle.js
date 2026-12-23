@@ -1,11 +1,11 @@
 // Page de contrôle de l'enseignant : relit le catalogue et chaque chapitre avec le même code que le site,
 // puis dit, chapitre par chapitre, ce qui va (✔), ce qui est à vérifier (⚠) et ce qui est à corriger (✖). Cahier 7.6.
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser, lireFetes, lireMotsDecembre } from './donnees.js?v=119da8d7';
-import { chercherFichiers, cheminImage } from './cartes.js?v=119da8d7';
-import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=119da8d7';
-import { creerLecteur } from './audio.js?v=119da8d7';import { themeDuJour, THEMES, SAISONS } from './saisons.js?v=119da8d7';
-import { el } from './outils.js?v=119da8d7';
-import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=119da8d7';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser, lireFetes, lireMotsDecembre, lireVacances, lireMissions, missionsDuJour } from './donnees.js?v=6eb07def';
+import { chercherFichiers, cheminImage } from './cartes.js?v=6eb07def';
+import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=6eb07def';
+import { creerLecteur } from './audio.js?v=6eb07def';import { themeDuJour, THEMES, SAISONS } from './saisons.js?v=6eb07def';
+import { el } from './outils.js?v=6eb07def';
+import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=6eb07def';
 
 const RACINE = '../'; // la page est dans controle/, le contenu à côté
 
@@ -232,6 +232,43 @@ function carte({ etat, titre, constats, compteurs = '', secrets = '', voir = '',
 
 // Saisons et fêtes (7.14) : erreurs de contenu/fetes.txt, ce que le site montre aujourd'hui, et aperçu de chaque décor.
 export const NOMS = { hiver: 'Hiver', printemps: 'Printemps', ete: 'Été', automne: 'Automne', halloween: 'Halloween', 'saint-nicolas': 'Saint-Nicolas', noel: 'Noël', 'nouvel-an': 'Nouvel An', carnaval: 'Carnaval', paques: 'Pâques', 'fin-annee': 'Fin d\'année', rentree: 'Rentrée' };
+// Vacances (7.11) et mission de la semaine (7.20) : erreurs, et ce que les élèves voient aujourd'hui.
+async function constatsVacances() {
+  let lu;
+  try {
+    lu = lireVacances(await chargerTexte(`${RACINE}contenu/vacances.txt`));
+  } catch {
+    return [constat('attention', 'Le fichier contenu/vacances.txt est introuvable : les vacances cassent les flammes des élèves.')];
+  }
+  const r = [];
+  if (lu.erreurs.length) r.push(constat('erreur', 'Erreurs dans contenu/vacances.txt (ces lignes sont ignorées) :', lu.erreurs.map((e) => `ligne ${e.ligne} : ${e.message}`)));
+  const fin = lu.vacances.reduce((d, v) => (v.au > d ? v.au : d), new Date(0));
+  r.push(fin - Date.now() < 120 * 864e5
+    ? constat('attention', 'Vacances : il reste moins de 4 mois de dates. Demande à Claude d\'ajouter celles de l\'année suivante.')
+    : constat('ok', `Vacances (flammes protégées) : ${nombre(lu.vacances.length, 'période')}, jusqu'au ${fin.toLocaleDateString('fr-BE')}.`));
+  return r;
+}
+async function constatsMissions() {
+  let lu;
+  try {
+    const { chapitres } = lireCatalogue(await chargerTexte(`${RACINE}contenu/catalogue.txt`));
+    lu = lireMissions(await chargerTexte(`${RACINE}contenu/mission.txt`), chapitres);
+  } catch {
+    return [constat('ok', 'Mission de la semaine : aucune (pas de fichier contenu/mission.txt).')];
+  }
+  const r = [];
+  if (lu.erreurs.length) r.push(constat('erreur', 'Erreurs dans contenu/mission.txt (ces lignes sont ignorées) :', lu.erreurs.map((e) => `ligne ${e.ligne} : ${e.message}`)));
+  const actives = missionsDuJour(lu.missions);
+  r.push(constat('ok', actives.length ? 'Mission de la semaine, aujourd\'hui :' : 'Mission de la semaine : aucune aujourd\'hui (fichier contenu/mission.txt).',
+    actives.map((m) => `${m.langue} · ${m.annee} · ${m.titre} · ${m.nom}${m.au ? `, jusqu'au ${m.au.toLocaleDateString('fr-BE')}` : ''}`)));
+  // « Je comprends » n'existe que si le chapitre a une section [explication] : sinon, le bouton ouvrirait « Je découvre ».
+  for (const m of actives.filter((x) => x.rubrique === 'comprends')) {
+    const texte = await chargerTexte(`${RACINE}${cheminChapitre(m.langue, m.annee, m.chapitre)}chapitre.txt`).catch(() => '');
+    if (!lireChapitre(texte).explication.length) r.push(constat('attention', `Mission de la semaine : le chapitre « ${m.titre} » n'a pas de rubrique « Je comprends ». Le bouton ouvre « Je découvre » à la place.`));
+  }
+  return r;
+}
+
 export async function sectionFetes() {
   let lu = null;
   try {
@@ -262,6 +299,7 @@ export async function sectionFetes() {
     constats.push(constat('ok', `Mot du jour de décembre (${langue === 'nl' ? 'néerlandais' : 'anglais'}) : ${jours.length ? `${nombre(jours.length, 'jour')} sur 24.` : 'aucun mot pour l\'instant (fichier contenu/decembre/mots.txt).'}`,
       jours.length ? [el('span', {}, 'Voir : ', ...jours.flatMap((j) => [' ', el('a', { href: `${RACINE}index.html?langue=${langue}&decembre=${j}`, target: '_blank', rel: 'noopener noreferrer' }, String(j))]))] : []));
   }
+  constats.push(...await constatsVacances(), ...await constatsMissions());
   const liens = Object.keys(THEMES).flatMap((nom) => [', ', el('a', { href: `${RACINE}index.html?${SAISONS.includes(nom) ? 'saison' : 'fete'}=${nom}`, target: '_blank', rel: 'noopener noreferrer' }, NOMS[nom])]).slice(1);
   const etat = constats.reduce((e, k) => (RANG[k.etat] > RANG[e] ? k.etat : e), 'ok');
   return { etat, titre: el('h2', {}, 'Saisons et fêtes'), constats, voir: el('p', { class: 'aide' }, 'Voir l\'accueil en : ', ...liens, '.') };

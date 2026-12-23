@@ -43,9 +43,19 @@ Dans le dossier `contenu/` :
 
 - `catalogue.txt` : la liste des chapitres affichés sur l'accueil.
 - `accueil.txt` : la ligne « Hello! | Hallo! | Bonjour! » de l'accueil.
+- `mission.txt` : la mission de la semaine (voir juste en dessous).
+- `vacances.txt` : les vacances et les jours fériés. Pendant ces jours, les flammes des élèves ne se cassent pas. Une ligne par période : `premier jour | dernier jour | nom`, par exemple `21/12/2026 | 3/1/2027 | Hiver`. Pour un seul jour, écrivez deux fois la même date.
 - `_modele/chapitre.txt` : un chapitre vide et expliqué, à copier pour en créer un nouveau. **Toutes les possibilités d'un chapitre y sont décrites**, avec un exemple.
 - `avatar/` : vos dessins de l'avatar.
 - `nl/p3/<chapitre>/` : un dossier par chapitre. Dedans : `chapitre.txt` (les mots), `audio/` (les sons), `images/` (les images, si vous en avez), et le dessin du monstre.
+
+**Donner une mission à vos élèves**
+
+1. Ouvrez `contenu/mission.txt` (partie 2 A).
+2. Ajoutez une ligne, par exemple : `nl | p3 | kleuren | Je vérifie | 15/1/2027`. Les trois premiers mots se recopient de `catalogue.txt`. La rubrique est « Je découvre », « Je m'entraîne », « Je vérifie », « Je joue » ou, si le chapitre l'a, « Je comprends ».
+3. Enregistrez. L'accueil montre un bouton qui mène directement à cette activité.
+
+Après le dernier jour, la mission disparaît toute seule. Sans date, elle reste jusqu'à ce que vous enleviez la ligne. Une ligne par mission : vous pouvez en donner une à chaque année. La page de contrôle signale une ligne mal écrite.
 
 Les règles d'écriture des fichiers `.txt` :
 
@@ -177,6 +187,7 @@ Les images viennent plus tard, quand vous les avez (partie 4). En attendant, les
 - `couleurs:` : l'exercice « Couleurs », avec les couleurs d'un autre chapitre.
 - `boss:` : le nom du monstre (partie 4).
 - `liste: Les mois` dans `[mots]` : range les mots qui suivent dans une liste de « Je découvre ». Dans `[phrases]`, avec **exactement le même nom**, elle range les phrases avec cette liste.
+- La **dictée de mots** n'a pas de ligne à écrire : le site la fabrique seul dès que le chapitre a au moins 5 mots avec leur son.
 - `dates | Les dates | dates:` dans `[dictees]` : une dictée de dates tirées au hasard (il faut les jours, les mois et les nombres de 1 à 31 dans `[mots]`, avec leur son).
 - `[ordre]` : le jeu « Mots en ordre », une ligne par manche ; la 4e colonne donne un intrus (un mot en trop à laisser de côté).
 - `[fin-de-phrase]` : l'exercice « Het is… », une ligne par manche ; la dernière colonne nomme le mot qui donne l'image et le son.

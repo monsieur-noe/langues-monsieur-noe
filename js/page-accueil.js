@@ -1,14 +1,15 @@
 // Accueil en trois écrans successifs : langue, puis année, puis chapitres.
 // L'écran affiché dépend de l'adresse (index.html, ?langue=nl, ?langue=nl&annee=p3) :
 // le bouton « retour » du navigateur fonctionne et un lien se partage.
-import { lireCatalogue, lireAccueil, chargerTexte, cheminChapitre, lireMotsDecembre, fichiersPresents } from './donnees.js?v=119da8d7';
-import { creerLecteur } from './audio.js?v=119da8d7';
-import { LANGUES, parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=119da8d7';
-import { avatar, chargerAvatar } from './avatar.js?v=119da8d7';
-import { encadreFlammes } from './flammes.js?v=119da8d7';
-import { encadreHeros } from './heros-createur.js?v=119da8d7';
-import { habiller, leJour } from './saisons.js?v=119da8d7';
-import { encadreAlbum } from './album.js?v=119da8d7';
+import { lireCatalogue, lireAccueil, chargerTexte, cheminChapitre, lireMotsDecembre, fichiersPresents, lireMissions, missionsDuJour } from './donnees.js?v=6eb07def';
+import { creerLecteur } from './audio.js?v=6eb07def';
+import { LANGUES, parametre, muet, couleur, el, icone, encadreErreurs } from './outils.js?v=6eb07def';
+import { avatar, chargerAvatar } from './avatar.js?v=6eb07def';
+import { encadreFlammes, chargerVacances } from './flammes.js?v=6eb07def';
+import { encadreHeros } from './heros-createur.js?v=6eb07def';
+import { habiller, leJour } from './saisons.js?v=6eb07def';
+import { aRevoirIci } from './a-revoir.js?v=6eb07def';
+import { encadreAlbum } from './album.js?v=6eb07def';
 
 const langue = parametre('langue');
 const annee = parametre('annee');
@@ -110,6 +111,42 @@ function afficherChapitres(chapitres) {
   )));
 }
 
+// Mission de la semaine (cahier 7.20, contenu/mission.txt) : un bouton mène droit à la rubrique demandée.
+// Écran 1 : repliée, toutes les missions ; écrans 2 et 3 : ouverte, celles de la langue (et de l'année). Rien à faire : rien.
+const ICONES_MISSION = { decouvre: 'oeil', entraine: 'crayon', verifie: 'etoile', joue: 'puzzle', comprends: 'ampoule' };
+async function afficherMissions(chapitres) {
+  let missions;
+  try {
+    missions = missionsDuJour(lireMissions(await chargerTexte('contenu/mission.txt'), chapitres).missions);
+  } catch {
+    return;
+  }
+  missions = missions.filter((m) => (!langue || m.langue === langue) && (!annee || m.annee === annee));
+  if (!missions.length) return;
+  const nomDe = (code) => LANGUES.find((l) => l.code === code).nom;
+  const ou = (m) => (annee ? '' : el('span', { class: 'detail-mission' }, m.annee === 'grammaire' ? 'Grammaire' : m.annee.toUpperCase(), ...(langue ? [] : [' · ', el('span', { lang: m.langue }, nomDe(m.langue))])));
+  const liens = missions.map((m) => el('li', {}, el('a', { class: `choix langue-${m.langue}`, href: `chapitre.html?langue=${m.langue}&annee=${m.annee}&chapitre=${m.chapitre}&rubrique=${m.rubrique}` },
+    el('span', { class: 'num' }, icone(ICONES_MISSION[m.rubrique])),
+    el('span', { class: 'texte-mission' }, el('span', { class: 'titre', lang: m.langue }, m.titre), ou(m), el('span', { class: 'detail-mission' }, m.nom)),
+    el('span', { class: 'fleche' }, icone('droite')))));
+  const titre = missions.length > 1 ? 'Tes missions de la semaine' : 'Ta mission de la semaine';
+  const liste = el('ul', { class: 'liste' }, ...liens);
+  if (langue) document.getElementById('consigne').after(el('section', { class: 'mission' }, el('h2', {}, icone('drapeau-mission'), titre), liste));
+  else document.getElementById('langues').after(el('details', { class: 'mission' }, el('summary', {}, icone('drapeau-mission'), el('span', {}, titre), el('span', { class: 'ouvrir-flammes', 'aria-hidden': 'true' }, icone('droite'))), liste));
+}
+
+// « Mes mots à revoir » (cahier 7.19), au-dessus des chapitres de l'année ; rien tant que l'élève n'a rien à réviser.
+function afficherARevoir(chapitres) {
+  const n = aRevoirIci(langue, annee, chapitres);
+  if (n === null) return;
+  document.getElementById('liste-chapitres').before(el('a', { class: 'choix a-revoir-accueil', href: `revision.html?langue=${langue}&annee=${annee}` },
+    el('span', { class: 'num' }, icone('tourner')),
+    el('span', { class: 'texte-mission' }, el('span', { class: 'titre' }, 'Mes mots à revoir'),
+      // Sans son, les mots sans dessin ne peuvent pas être demandés : pas de nombre, il serait faux.
+      el('span', { class: 'detail-mission' }, n && !muet ? `${n} mot${n > 1 ? 's' : ''} t'attend${n > 1 ? 'ent' : ''} !` : '10 questions de tes chapitres')),
+    el('span', { class: 'fleche' }, icone('droite'))));
+}
+
 // Mot du jour du 1er au 24 décembre (cahier 7.14), sous les cartes des écrans 2 et 3 : rien n'est gardé, seule la date compte.
 // Aperçu de l'enseignant (page de contrôle) : ?decembre=5. Pas de fichier ou pas de mot ce jour-là : rien ne s'affiche.
 async function afficherMotDuJour() {
@@ -147,7 +184,7 @@ async function demarrer() {
     afficherBienvenue();
     afficherLangues(catalogue.chapitres);
     document.getElementById('raccourci').hidden = false;
-    await leJour(); // la fête du jour, pour l'accessoire du héros
+    await Promise.all([leJour(), chargerVacances()]); // la fête du jour, pour l'accessoire du héros ; les vacances, pour les flammes
     const flammes = encadreFlammes(); // v1.88 ; rien si le navigateur refuse de les garder
     if (flammes) document.getElementById('langues').after(flammes);
     const heros = encadreHeros();
@@ -159,11 +196,13 @@ async function demarrer() {
   }
   else if (!annee) afficherAnnees(catalogue.chapitres);
   else afficherChapitres(catalogue.chapitres);
+  if (langue && annee) afficherARevoir(catalogue.chapitres);
   if (langue) afficherMotDuJour();
+  await afficherMissions(catalogue.chapitres);
   if (catalogue.erreurs.length) {
     message.append(encadreErreurs(catalogue.erreurs, 'Certaines lignes du catalogue sont ignorées :'));
   }
 }
 
-habiller({ langue, arrivee: !langue, neigeux: true }); // saisons et fêtes (7.14) ; la pluie seulement à l'arrivée sur le site
+habiller({ langue, anime: true }); // saisons et fêtes (7.14), avec le décor vivant
 demarrer();

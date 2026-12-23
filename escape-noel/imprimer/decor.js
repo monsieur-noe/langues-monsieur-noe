@@ -1,7 +1,7 @@
 // Décor commun des feuilles à imprimer de l'escape game (P3-P4 et P5-P6) : cadre de Noël, houx des coins,
 // flocons du titre, dessins à colorier en bas, cases à remplir. Traits noirs, fond blanc : lisible en noir et blanc.
-import { el } from '../../js/outils.js?v=119da8d7';
-import { svg } from '../commun.js?v=119da8d7';
+import { el } from '../../js/outils.js?v=6eb07def';
+import { svg } from '../commun.js?v=6eb07def';
 
 // Émojis en couleur à l'impression (2026-12-14) : imprimés comme police, ils sortaient en noir sur l'imprimante.
 // Chaque émoji est redessiné dans un petit canvas (une image, toujours en couleur) ; l'émoji reste dans le canvas
