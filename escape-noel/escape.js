@@ -1,10 +1,10 @@
 // Escape game de Noël « De uitdaging van de Kerstman » : le déroulé du jeu.
 // Adresse : escape-noel/?groupe=3&v=C (carte QR du groupe) ; version courte : …&court=1. La progression reste sur la tablette (clé escapeNoel2026).
-import { el } from '../js/outils.js?v=1c477f7f';
-import { neige } from '../js/neige.js?v=1c477f7f';
-import { DONNEES as D } from './donnees.js?v=1c477f7f';
-import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, nomEtoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=1c477f7f';
-import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=1c477f7f';
+import { el } from '../js/outils.js?v=8008ed95';
+import { neige } from '../js/neige.js?v=8008ed95';
+import { DONNEES as D } from './donnees.js?v=8008ed95';
+import { svg, lire, ecrire, effacer, etapes, etoilesJeu, bericht, codeFinal, etape, getal, objetsAtelier, bulle, phrase, image, etoile, nomEtoile, sapin, hulp, cadenas, fenetre, saisieCode, secouer } from './commun.js?v=8008ed95';
+import { enfant, renne, sapinBoules, coffre, guirlande, solNeige } from './dessins.js?v=8008ed95';
 
 const main = document.querySelector('main');
 let etat = null;
@@ -27,7 +27,8 @@ function demarrer() {
       el('h1', { tabindex: '-1' }, `Cette tablette joue déjà pour le groupe ${sauve.groupe} (${D.groupes[sauve.groupe - 1]?.naam || ''}${sauve.court ? ', version courte' : ''}).`),
       el('p', {}, 'Demande à Meester Noé.')), boutonCle());
   }
-  const v = Object.hasOwn(D.finale.berichten, p.get('v') || '') ? p.get('v') : D.groupes[groupe - 1].variante;
+  // hasOwnProperty plutôt que Object.hasOwn : les tablettes Android ont parfois un vieux Chrome (avant la version 93).
+  const v = Object.prototype.hasOwnProperty.call(D.finale.berichten, p.get('v') || '') ? p.get('v') : D.groupes[groupe - 1].variante;
   etat = sauve?.groupe === groupe ? sauve : { groupe, v, court, etape: 0, phase: 'jeu', sous: 0, vus: [], choix: {} };
   ecrire(etat);
   afficher();

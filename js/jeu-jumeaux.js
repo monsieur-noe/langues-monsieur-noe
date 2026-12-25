@@ -1,12 +1,12 @@
 // Jeu « Les jumeaux » (cahier 7.9, demandé le 2026-11-08) : la carte A montre 4 dessins, la carte B 4 mots
 // (haut-parleurs, ou mots écrits dans la version sans son). Un seul mot de B va avec un dessin de A : l'enfant touche ce dessin.
 // 8 manches, un jumeau différent à chaque fois. Version difficile : 6 + 6. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=1c477f7f';
-import { cheminSon } from './donnees.js?v=1c477f7f';
-import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
-import { visuel, coupures } from './cartes.js?v=1c477f7f';
-import { melanger, neufs, noter, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=1c477f7f';
-import { avatar } from './avatar.js?v=1c477f7f';
+import { el, icone, muet } from './outils.js?v=8008ed95';
+import { cheminSon } from './donnees.js?v=8008ed95';
+import { creerLecteur, arreter } from './audio.js?v=8008ed95';
+import { visuel, coupures } from './cartes.js?v=8008ed95';
+import { melanger, neufs, noter, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=8008ed95';
+import { avatar } from './avatar.js?v=8008ed95';
 
 const MANCHES = 8;
 const utilisables = (contenu) => contenu.mots.filter((m) => m.son || muet); // version muette : le mot est écrit
@@ -106,7 +106,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-jumeaux.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-jumeaux.css?v=1c477f7f' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-jumeaux.css?v=8008ed95' }));
   }
 }
 

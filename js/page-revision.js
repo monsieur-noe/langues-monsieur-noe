@@ -1,13 +1,13 @@
 // Page « Mes mots à revoir » (cahier 7.19) : 10 questions prises dans les chapitres déjà travaillés de l'année,
 // en commençant par les mots ratés les jours d'avant. Adresse : revision.html?langue=nl&annee=p3
-import { lireCatalogue, lireChapitre, chargerTexte, puiser } from './donnees.js?v=1c477f7f';
-import { parametre, el, icone, encadreErreurs } from './outils.js?v=1c477f7f';
-import { contenuJeux } from './jeux.js?v=1c477f7f';
-import { question, disponibles, serieARepasser, bilanEntraine } from './exercices.js?v=1c477f7f';
-import { chargerAvatar } from './avatar.js?v=1c477f7f';
-import { chargerVacances, allumerFlamme, jour } from './flammes.js?v=1c477f7f';
-import { habiller } from './saisons.js?v=1c477f7f';
-import { lireCarnet, chapitresALire, planRevision, noterQuestion, oublierRetires, existants } from './a-revoir.js?v=1c477f7f';
+import { lireCatalogue, lireChapitre, chargerTexte, puiser } from './donnees.js?v=8008ed95';
+import { parametre, el, icone, encadreErreurs } from './outils.js?v=8008ed95';
+import { contenuJeux } from './jeux.js?v=8008ed95';
+import { question, disponibles, serieARepasser, bilanEntraine } from './exercices.js?v=8008ed95';
+import { chargerAvatar } from './avatar.js?v=8008ed95';
+import { chargerVacances, allumerFlamme, jour } from './flammes.js?v=8008ed95';
+import { habiller } from './saisons.js?v=8008ed95';
+import { lireCarnet, chapitresALire, planRevision, noterQuestion, oublierRetires, existants } from './a-revoir.js?v=8008ed95';
 
 const langue = parametre('langue');
 const annee = parametre('annee');

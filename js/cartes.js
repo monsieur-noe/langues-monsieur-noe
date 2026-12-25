@@ -1,10 +1,10 @@
 // Rubrique « Je découvre » : les cartes des mots (une à la fois), puis les phrases et les pistes à écouter.
 // Une carte a deux faces : le « mot » néerlandais (avec son haut-parleur) et son « indice »
 // (image, carré de couleur, texte en grand, ou à défaut le français). Cahier 7.3.
-import { el, icone, LANGUES } from './outils.js?v=1c477f7f';
-import { couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=1c477f7f';
-import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
-import { melanger, lienSuite } from './exercices.js?v=1c477f7f';
+import { el, icone, LANGUES } from './outils.js?v=8008ed95';
+import { couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=8008ed95';
+import { creerLecteur, arreter } from './audio.js?v=8008ed95';
+import { melanger, lienSuite } from './exercices.js?v=8008ed95';
 
 export function cheminImage(mot, dossier) {
   return `${mot.dossier || dossier}images/${mot.image || `${mot.id}.png`}`;

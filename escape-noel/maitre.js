@@ -1,7 +1,7 @@
 // Page enseignant de l'escape game : solutions, codes, remise à zéro, mode d'emploi. Protégée par un simple code PIN.
-import { el } from '../js/outils.js?v=1c477f7f';
-import { DONNEES as D } from './donnees.js?v=1c477f7f';
-import { saisieCode, effacer, lire, etoile, getal, reponses, etapes } from './commun.js?v=1c477f7f';
+import { el } from '../js/outils.js?v=8008ed95';
+import { DONNEES as D } from './donnees.js?v=8008ed95';
+import { saisieCode, effacer, lire, etoile, getal, reponses, etapes } from './commun.js?v=8008ed95';
 
 const main = document.querySelector('main');
 

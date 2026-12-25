@@ -1,6 +1,6 @@
 // Escape game de Noël en anglais, P3 (copie de escape-noel/commun.js, 2026-12-14). Briques communes : sauvegarde, images, cadenas, indices, étoiles, sapin. Aucun son (décidé le 2026-12-11).
-import { el } from '../js/outils.js?v=1c477f7f';
-import { DONNEES as D } from './donnees.js?v=1c477f7f';
+import { el } from '../js/outils.js?v=8008ed95';
+import { DONNEES as D } from './donnees.js?v=8008ed95';
 
 // ---------- Sauvegarde sur la tablette (une seule clé, aucune donnée personnelle) ----------
 export const CLE = 'escapeNoelEnP3'; // une autre clé que le néerlandais : les parties ne se mélangent pas

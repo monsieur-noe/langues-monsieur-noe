@@ -1,11 +1,11 @@
 // Pages à imprimer de l'escape game de Noël (cahier de l'escape game, §9). Une seule page HTML par feuille ;
 // <body data-page="…"> dit laquelle construire. Tout vient de ../donnees.js : rien à changer ici.
-import { el } from '../../js/outils.js?v=1c477f7f';
-import { DONNEES as D } from '../donnees.js?v=1c477f7f';
-import { etoile, svg, etape, getal, reponses, etapes, etoilesJeu, bericht, objetsAtelier } from '../commun.js?v=1c477f7f';
-import { enfant, renne, sapinBoules, coffre } from '../dessins.js?v=1c477f7f';
-import { cheminQR } from './qr.js?v=1c477f7f';
-import { TRAIT, caseVide, feuilleSimple, feuille, titre, fleche } from './decor.js?v=1c477f7f';
+import { el } from '../../js/outils.js?v=8008ed95';
+import { DONNEES as D } from '../donnees.js?v=8008ed95';
+import { etoile, svg, etape, getal, reponses, etapes, etoilesJeu, bericht, objetsAtelier } from '../commun.js?v=8008ed95';
+import { enfant, renne, sapinBoules, coffre } from '../dessins.js?v=8008ed95';
+import { cheminQR } from './qr.js?v=8008ed95';
+import { TRAIT, caseVide, feuilleSimple, feuille, titre, fleche } from './decor.js?v=8008ed95';
 
 // Version courte (30 à 40 minutes, demandée le 2026-12-13) : « ?court=1 » à l'adresse de la page (qr, dossiers, solutions, sterrenkaart).
 const COURT = new URLSearchParams(location.search).get('court') === '1';

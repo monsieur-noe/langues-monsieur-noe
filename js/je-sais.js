@@ -1,6 +1,6 @@
 // « Je sais déjà… » (cahier 7.21, accepté par l'enseignant le 2026-12-24) : deux ou trois phrases par chapitre (section [je-sais]) ;
 // l'élève coche ce qu'il sait faire, ou va s'entraîner. Coches gardées sur l'appareil seulement (cahier §2 règle 5), jamais envoyées.
-import { el, icone } from './outils.js?v=1c477f7f';
+import { el, icone } from './outils.js?v=8008ed95';
 
 const CLE = 'je-sais';
 export function lireCoches() {

@@ -1,17 +1,17 @@
 // Rubriques « Je m'entraîne » et « Je vérifie » : un seul moteur d'exercices à choix, cinq variantes (cahier 7.4),
 // puis les dictées en bas de « Je m'entraîne » (cahier 7.4 bis). Rien n'est enregistré.
-import { el, icone, muet, parametre } from './outils.js?v=1c477f7f';
-import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
-import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=1c477f7f';
-import { positionReponse, cheminSon } from './donnees.js?v=1c477f7f';
-import { avatar, chargerAvatar } from './avatar.js?v=1c477f7f';
-import { serieOrdre } from './ordre.js?v=1c477f7f';
-import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=1c477f7f';
-import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=1c477f7f';
-import { preparerVoitures, lancerVoitures } from './voitures.js?v=1c477f7f';
-import { preparerHabille, lancerHabille } from './habille.js?v=1c477f7f';
-import { allumerFlamme } from './flammes.js?v=1c477f7f';
-import { noterQuestion } from './a-revoir.js?v=1c477f7f';
+import { el, icone, muet, parametre } from './outils.js?v=8008ed95';
+import { creerLecteur, arreter } from './audio.js?v=8008ed95';
+import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=8008ed95';
+import { positionReponse, cheminSon } from './donnees.js?v=8008ed95';
+import { avatar, chargerAvatar } from './avatar.js?v=8008ed95';
+import { serieOrdre } from './ordre.js?v=8008ed95';
+import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=8008ed95';
+import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=8008ed95';
+import { preparerVoitures, lancerVoitures } from './voitures.js?v=8008ed95';
+import { preparerHabille, lancerHabille } from './habille.js?v=8008ed95';
+import { allumerFlamme } from './flammes.js?v=8008ed95';
+import { noterQuestion } from './a-revoir.js?v=8008ed95';
 
 // Consigne de chaque variante : pictogramme + phrase de 8 mots au plus.
 // Le nom sert aussi au fichier de consigne sonore facultatif : contenu/<langue>/consignes/<nom>.m4a

@@ -5,7 +5,7 @@
 
 // Introduction jouée une fois, puis boucle [début, fin] en secondes, trouvée par tests/boucler-musiques.py.
 // Les musiques « un-coeur » arrivent en plein combat : elles commencent directement à leur boucle.
-import { muet } from './outils.js?v=1c477f7f';
+import { muet } from './outils.js?v=8008ed95';
 
 const BOUCLES = {
   'combat': [8.85, 54.379583],

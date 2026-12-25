@@ -1,9 +1,9 @@
 // Briques de la version anglaise P6 : sauvegarde (sa propre clé), étapes, solutions, étoiles, bulles en anglais.
 // Le reste (cadenas, indices, fenêtre, sapin) vient de ../escape-noel/commun.js.
-import { el } from '../js/outils.js?v=1c477f7f';
-import { EN } from './donnees.js?v=1c477f7f';
-import { svg, pointsEtoile } from '../escape-noel/commun.js?v=1c477f7f';
-import { DONNEES as D } from '../escape-noel/donnees.js?v=1c477f7f';
+import { el } from '../js/outils.js?v=8008ed95';
+import { EN } from './donnees.js?v=8008ed95';
+import { svg, pointsEtoile } from '../escape-noel/commun.js?v=8008ed95';
+import { DONNEES as D } from '../escape-noel/donnees.js?v=8008ed95';
 
 // ---------- Sauvegarde sur la tablette : clé à part, pour ne jamais gêner la version néerlandaise ----------
 export const CLE = 'escapeNoelEnP6';

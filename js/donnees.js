@@ -1,7 +1,7 @@
 // Lecture des fichiers texte de l'enseignant (catalogue.txt et chapitre.txt).
 // Chaque erreur dit le fichier, la ligne et comment corriger : l'enseignant
 // n'a que ces messages pour comprendre ce qui ne va pas.
-import { LANGUES, muet } from './outils.js?v=1c477f7f';
+import { LANGUES, muet } from './outils.js?v=8008ed95';
 
 const ID_VALIDE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -344,10 +344,40 @@ export async function chargerTexte(chemin) {
 // Un fichier absent ne doit rien afficher à l'enfant : on demande seulement s'il existe (HEAD), sans le télécharger.
 // Chaque fichier n'est demandé qu'une fois par page, même si plusieurs parties de la page le cherchent.
 const dejaDemandes = new Map();
+
+// Inventaire (js/inventaire.txt, écrit par tests/version.py) : les fichiers de contenu/ connus au dernier envoi, pour ne pas
+// poser la question un par un. Il ne dit que « oui » : un fichier qui n'y est pas (ajouté depuis par l'enseignant) est demandé.
+// Jamais utilisé par l'enseignant qui contrôle ses fichiers, ni après la découverte d'un fichier supprimé (« verifier=1 »).
+const sansInventaire = typeof location === 'undefined' || /\/(controle|enseignant)\//.test(location.pathname)
+  || new URLSearchParams(location.search).has('verifier');
+let inventaire = null;
+const lireInventaire = () => (inventaire ||= sansInventaire ? Promise.resolve(new Set())
+  : fetch(new URL('inventaire.txt', import.meta.url), { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.text() : '')).then((t) => new Set(t.split(/\r?\n/)), () => new Set()));
+const crus = new Set(); // adresses complètes des fichiers acceptés sur la foi de l'inventaire
+
+// Un fichier de l'inventaire ne se charge pas : s'il a vraiment été supprimé (404, pas une coupure), la page se recharge une
+// fois en vérifiant chaque fichier. L'enfant ne reste donc jamais devant une question sans son image ou sans son son.
+export async function signalerAbsent(adresse) {
+  if (!crus.delete(adresse)) return;
+  const r = await fetch(adresse, { method: 'HEAD', cache: 'no-cache' }).catch(() => null);
+  if (r?.status !== 404) return;
+  const u = new URL(location.href);
+  u.searchParams.set('verifier', '1');
+  addEventListener('pageswap', (e) => e.viewTransition?.skipTransition()); // sans le fondu entre pages, qui fait planter le Safari simulé sur l'accueil
+  location.replace(u.href);
+}
+if (typeof document !== 'undefined') document.addEventListener('error', (e) => signalerAbsent(e.target.src), true);
+
 export async function fichiersPresents(chemins) {
   // Version muette : aucun son n'existe. Le site cache alors haut-parleurs, « Écoute » et dictées, comme pour un son absent.
   if (muet) chemins = chemins.filter((c) => !c.endsWith('.m4a'));
+  const connus = await lireInventaire();
   const reponses = await Promise.all(chemins.map((chemin) => {
+    if (connus.has(chemin.slice(chemin.lastIndexOf('contenu/')))) {
+      crus.add(new URL(chemin, document.baseURI).href);
+      return true;
+    }
     if (!dejaDemandes.has(chemin)) {
       // Hors connexion ou autre souci : le fichier compte comme absent, sans message.
       dejaDemandes.set(chemin, fetch(chemin, { method: 'HEAD' }).then((r) => r.ok, () => false));

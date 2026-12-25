@@ -1,14 +1,14 @@
 // « Habille le personnage » (cahier 7.4, accepté par l'enseignant le 2026-12-24) : l'élève écoute une phrase du chapitre
 // (« Hij draagt een rode trui. »), touche le vêtement, puis la couleur ; le personnage le porte.
 // Section [habille] : phrase | vêtement | couleur | personne. Les phrases d'une même personne se suivent : on l'habille peu à peu.
-import { el, muet } from './outils.js?v=1c477f7f';
-import { creerLecteur } from './audio.js?v=1c477f7f';
-import { chargerTexte, cheminSon } from './donnees.js?v=1c477f7f';
-import { visuel } from './cartes.js?v=1c477f7f';
-import { melanger, propositions, serieARepasser, bilanEntraine } from './exercices.js?v=1c477f7f';
-import { questionDeuxEtapes } from './deux-etapes.js?v=1c477f7f';
-import { dessin } from './couleurs.js?v=1c477f7f';
-import { habit, dessinPersonne } from './personnage.js?v=1c477f7f';
+import { el, muet } from './outils.js?v=8008ed95';
+import { creerLecteur } from './audio.js?v=8008ed95';
+import { chargerTexte, cheminSon } from './donnees.js?v=8008ed95';
+import { visuel } from './cartes.js?v=8008ed95';
+import { melanger, propositions, serieARepasser, bilanEntraine } from './exercices.js?v=8008ed95';
+import { questionDeuxEtapes } from './deux-etapes.js?v=8008ed95';
+import { dessin } from './couleurs.js?v=8008ed95';
+import { habit, dessinPersonne } from './personnage.js?v=8008ed95';
 
 const VETEMENTS = 6;
 const COULEURS = 4; // une seule rangée sur téléphone

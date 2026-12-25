@@ -1,8 +1,8 @@
 // Question en deux touchers, l'objet puis sa couleur : « Les voitures » et « Habille le personnage » (cahier 7.4).
 // Seconde chance à chaque étape dans « Je m'entraîne », un seul essai dans « Je vérifie » (`verifie`).
-import { el, icone } from './outils.js?v=1c477f7f';
-import { compteur, bravo } from './exercices.js?v=1c477f7f';
-import { avatar } from './avatar.js?v=1c477f7f';
+import { el, icone } from './outils.js?v=8008ed95';
+import { compteur, bravo } from './exercices.js?v=8008ed95';
+import { avatar } from './avatar.js?v=8008ed95';
 
 // `premiers` et `seconds` : les boutons de chaque étape (`b.juste` dit le bon) ; `corps` : ce qui les contient, à afficher.
 // `fini` est appelé quand la couleur est trouvée (ou montrée). Sans `lecteur`, `phrase` est l'énoncé ; avec lui, elle s'écrit après.

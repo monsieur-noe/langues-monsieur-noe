@@ -3,10 +3,10 @@
 // manqué se rattrape jusqu'au jour de semaine suivant compris, en finissant deux chapitres différents le même jour.
 // Vacances et jours fériés (contenu/vacances.txt) : comme le week-end (décision du 2026-11-21, faite le 2026-12-23).
 // Seule mémoire du site (cahier §2 et §10) : gardée sur l'appareil, jamais envoyée. Navigateur qui refuse : rien ne s'affiche.
-import { el, icone, parametre } from './outils.js?v=1c477f7f';
-import { fete } from './exercices.js?v=1c477f7f'; // pluie d'étoiles des paliers
-import { chargerTexte, lireVacances } from './donnees.js?v=1c477f7f';
-import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=1c477f7f'; // récompenses du héros (§7.12)
+import { el, icone, parametre } from './outils.js?v=8008ed95';
+import { fete } from './exercices.js?v=8008ed95'; // pluie d'étoiles des paliers
+import { chargerTexte, lireVacances } from './donnees.js?v=8008ed95';
+import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=8008ed95'; // récompenses du héros (§7.12)
 
 const CLE = 'flammes';
 const JOURS = ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'];
@@ -26,10 +26,11 @@ export const PALIERS = [
   { n: 300, fete: 'La flamme étoilée !', but: 'la flamme étoilée' },
   { n: 365, fete: 'Un an de flammes !', but: 'la flamme du soleil' },
 ];
-export const palier = (n) => PALIERS.findLast((p) => p.n <= Math.max(n, 1));
+// filter().pop() plutôt que findLast : les vieilles tablettes Android ne le connaissent pas (Chrome avant la version 97).
+export const palier = (n) => PALIERS.filter((p) => p.n <= Math.max(n, 1)).pop();
 export const prochain = (n) => PALIERS.find((p) => p.n > n);
 // Palier atteint en passant de `avant` à `apres` jours (un rattrapage peut en gagner deux d'un coup).
-export const franchi = (avant, apres) => PALIERS.findLast((p) => p.n > 1 && p.n > avant && p.n <= apres) || null;
+export const franchi = (avant, apres) => PALIERS.filter((p) => p.n > 1 && p.n > avant && p.n <= apres).pop() || null;
 
 // Dates « 2026-11-18 » à l'heure locale : elles se comparent comme du texte.
 export const jour = (d = new Date()) =>

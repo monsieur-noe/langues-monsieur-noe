@@ -2,8 +2,8 @@
 // Sert de modèle à « Lis et dessine » et de mannequin à « Habille le personnage » (cahier 7.4 et 7.9).
 // À gauche du « = » : un vêtement (en néerlandais ou en anglais), « barbe », ou une pièce du héros (coiffure, cheveux, lunettes…) ;
 // à droite : une couleur (les noms de « couleur: ») ou le nom du choix dans js/heros.js (« longs », « rondes »).
-import { PIECES, dessinerPersonnage } from './heros.js?v=1c477f7f';
-import { couleurIndice } from './donnees.js?v=1c477f7f';
+import { PIECES, dessinerPersonnage } from './heros.js?v=8008ed95';
+import { couleurIndice } from './donnees.js?v=8008ed95';
 
 const VETEMENTS = {
   trui: (c) => ({ haut: 'pull', couleur: c }),

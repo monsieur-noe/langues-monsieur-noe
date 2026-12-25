@@ -1,14 +1,14 @@
 // Jeu « Lis et dessine » (cahier 7.9, décidé par l'enseignant le 2026-12-24) : l'enfant lit une phrase et la dessine à l'écran ;
 // puis le site met son dessin à côté du sien, et l'enfant compare. Un jeu de lecture : jamais de son, même si la phrase en a un.
 // Section [dessins] du chapitre. Rien n'est jugé, gardé ni envoyé : le dessin disparaît avec la page.
-import { el, icone } from './outils.js?v=1c477f7f';
-import { chargerTexte, COULEURS } from './donnees.js?v=1c477f7f';
-import { arreter } from './audio.js?v=1c477f7f';
-import { melanger, bilanEntraine, compteur } from './exercices.js?v=1c477f7f';
-import { avatar } from './avatar.js?v=1c477f7f';
-import { dessin } from './couleurs.js?v=1c477f7f';
-import { dessinHorloge } from './horloge.js?v=1c477f7f';
-import { dessinPersonne } from './personnage.js?v=1c477f7f';
+import { el, icone } from './outils.js?v=8008ed95';
+import { chargerTexte, COULEURS } from './donnees.js?v=8008ed95';
+import { arreter } from './audio.js?v=8008ed95';
+import { melanger, bilanEntraine, compteur } from './exercices.js?v=8008ed95';
+import { avatar } from './avatar.js?v=8008ed95';
+import { dessin } from './couleurs.js?v=8008ed95';
+import { dessinHorloge } from './horloge.js?v=8008ed95';
+import { dessinPersonne } from './personnage.js?v=8008ed95';
 
 const NOMBRE = 3; // dessins par partie : chacun prend deux ou trois minutes
 const TAILLE = 600; // points de la feuille
