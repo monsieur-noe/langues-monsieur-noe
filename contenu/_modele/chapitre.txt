@@ -90,6 +90,7 @@ titre: Titre du chapitre
 # id | cases séparées par « / » | son à écouter (facultatif : l'identifiant d'un audio du chapitre) | intrus (facultatif)
 # Jeu « Mots en ordre » de « Je m'entraîne » : l'enfant remet les cases dans le bon ordre.
 # Ce qui est entre deux « / » forme une seule case. Une ligne = une manche (au moins 2 cases).
+# Une partie prend 8 manches : écris au moins 16 lignes, pour deux parties différentes de suite.
 # Dessin : celui de la phrase du son de la 3e colonne ; sinon images/<id de la manche>.svg s'il existe.
 # Le son de la 3e colonne : s'il sert à une seule manche, il est joué juste après elle ;
 # s'il sert à plusieurs manches, il est proposé à la fin (« Écoute tout le texte »).
@@ -173,6 +174,37 @@ titre: Titre du chapitre
 # Exemple :
 # het-is | Het is
 # 8 | acht
+
+[habille]
+# id d'une phrase de [phrases] | vêtement | couleur | personne
+# Exercice « Habille le personnage » de « Je m'entraîne » : l'élève écoute la phrase, touche le vêtement, puis la couleur.
+# Il faut au moins 3 vêtements et 3 couleurs. Vêtement : trui, t-shirt, hemd, jurk, jas, broek, short, rok, schoenen, laarzen,
+# sokken, sjaal, pet (en anglais : jumper, t-shirt, shirt, dress, jacket, trousers, shorts, skirt, shoes, boots, socks, scarf, cap),
+# avec son dessin images/<vêtement>.svg. Couleur : red, blue… (celles de couleur:). Lignes d'une même personne : à la suite.
+# Personne : coiffure= (courts, longs, bouclés, couettes…), cheveux= (noirs, bruns, blonds, roux), lunettes= (rondes, carrées),
+# taille= (petite, moyenne, grande), silhouette= (mince, moyenne, costaude).
+# Exemple :
+# a4 | trui | red | coiffure=courts, cheveux=bruns
+
+[dessins]
+# id | phrase à dessiner | français | dessin du site (le modèle)
+# Jeu « Lis et dessine » de « Je joue » : l'élève lit la phrase, dessine à l'écran, puis compare avec le modèle.
+# Pas de son à enregistrer. Il faut au moins 3 lignes. Le modèle, au choix (plusieurs dessins : « + » entre deux espaces) :
+#   bus=red                       images/bus.svg repeint en rouge (dessins de Claude qui ont une partie class="teinte")
+#   zon                           images/zon.svg tel quel ; description-a.png : une autre image
+#   horloge: 8:30                 une horloge
+#   personne: trui=red, broek=blue, coiffure=longs     un personnage (mêmes mots que [habille], et barbe=brown)
+# Exemples :
+# dessin-1 | De bus is rood. | Le bus est rouge. | bus=red
+# dessin-2 | De auto is rood. De fiets is blauw. | La voiture est rouge. Le vélo est bleu. | auto=red + fiets=blue
+
+[je-sais]
+# id | Je sais… | où s'entraîner
+# Bloc « Je sais déjà… » sous le chapitre : 2 ou 3 phrases que l'élève coche, chacune avec un bouton pour s'entraîner.
+# Où : comprends, decouvre, entraine, verifie ou joue ; ou un exercice (entraine/ordre, entraine/dictees, entraine/habille)
+# ou un jeu (joue/dessine). Les coches restent sur l'appareil de l'élève. Ne change pas l'id d'une phrase déjà publiée.
+# Exemple :
+# sais-1 | Je sais dire ma couleur préférée. | decouvre
 
 [voitures]
 # id | texte

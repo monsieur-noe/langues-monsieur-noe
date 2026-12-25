@@ -33,6 +33,7 @@
 .bal-etoile .mot-ballon { margin-top: 10%; }
 .bal-etiquette .mot-ballon { max-width: 88%; background: #fff; border: 2px solid var(--trait); border-radius: 1rem; padding: .15rem .45rem; }
 .ballons.n9 .mot-ballon { max-width: 92%; font-size: 1.25rem; }
+@media (max-width: 599px) { .ballons.n9:not(.larges) .mot-ballon { max-width: 108%; padding-inline: .15rem; } } /* « window » tient sur une ligne */
 
 /* Arrivée : à chaque manche, les ballons montent l'un après l'autre (tous là en moins de 0,5 s ; touchables tout de suite). */
 .ballon { animation: monte .3s var(--ease) backwards; }

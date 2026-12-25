@@ -46,6 +46,9 @@ fin-3 | Het is | winderig. | zonnig., koud. | het-is-winderig
 fin-4 | Het is | mistig. | bewolkt., warm. | het-is-mistig
 fin-5 | Het is | warm. | koud., mistig. | het-is-warm
 fin-6 | Het is | koud. | warm., zonnig. | het-is-koud
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+fin-7 | Het | regent. | sneeuwt., zonnig. | het-regent
+fin-8 | Het | sneeuwt. | regent., koud. | het-sneeuwt
 
 [ordre]
 # id | cases | son à écouter à la fin | intrus
@@ -57,3 +60,42 @@ zin-3 | Het / is / winderig. | het-is-winderig | wind
 zin-4 | Het / is / mistig. | het-is-mistig | mist
 zin-5 | Het / is / warm. | het-is-warm | regen
 zin-6 | Het / is / koud. | het-is-koud | sneeuw
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+zin-7 | Het / regent. | het-regent | zon
+zin-8 | Het / sneeuwt. | het-sneeuwt | wolken
+zin-9 | Het / is / zonnig / en / winderig. | | regen
+zin-10 | Het / is / warm / en / zonnig. | | sneeuw
+zin-11 | Het / is / bewolkt / en / koud. | | mist
+zin-12 | Het / is / mistig / en / koud. | | wind
+zin-13 | Ik / zie / de zon / en / de wolken. | | warm
+zin-14 | Ik / zie / de zon / en / de regen. | | koud
+zin-15 | Het / is / koud / en / het / sneeuwt. | | wolken
+zin-16 | Het / is / winderig / en / het / regent. | | zon
+zin-17 | In / de winter / is / het / koud. | | wolken
+zin-18 | In / de zomer / is / het / warm. | | regen
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | Het is zonnig. | Il fait ensoleillé. | zon
+dessin-2 | Het is bewolkt. | Il fait nuageux. | wolken
+dessin-3 | Het regent. | Il pleut. | regen
+dessin-4 | Het sneeuwt. | Il neige. | sneeuw
+dessin-5 | Het is winderig. | Il y a du vent. | wind
+dessin-6 | Het is mistig. | Il y a du brouillard. | mist
+dessin-7 | Het is warm. | Il fait chaud. | warm
+dessin-8 | Het is koud. | Il fait froid. | koud
+dessin-9 | Het is zonnig en winderig. | Il y a du soleil et du vent. | zon + wind
+dessin-10 | Het is koud. Het sneeuwt. | Il fait froid. Il neige. | koud + sneeuw
+dessin-11 | Het is warm en zonnig. | Il fait chaud et ensoleillé. | warm + zon
+dessin-12 | Het is winderig. Het regent. | Il y a du vent. Il pleut. | wind + regen
+dessin-13 | Het is bewolkt en koud. | Il fait nuageux et froid. | wolken + koud
+dessin-14 | Ik zie de zon en de wolken. | Je vois le soleil et les nuages. | zon + wolken
+dessin-15 | Ik zie de zon en de regen. | Je vois le soleil et la pluie. | zon + regen
+dessin-16 | Het is mistig en koud. | Il y a du brouillard et il fait froid. | mist + koud
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire le temps qu'il fait. | decouvre
+sais-2 | Je sais dire s'il fait chaud ou froid. | entraine/fin-phrase
+sais-3 | Je sais nommer les quatre saisons. | decouvre

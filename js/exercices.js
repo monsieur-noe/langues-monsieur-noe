@@ -1,16 +1,17 @@
 // Rubriques « Je m'entraîne » et « Je vérifie » : un seul moteur d'exercices à choix, cinq variantes (cahier 7.4),
 // puis les dictées en bas de « Je m'entraîne » (cahier 7.4 bis). Rien n'est enregistré.
-import { el, icone, muet, parametre } from './outils.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=6eb07def';
-import { positionReponse, cheminSon } from './donnees.js?v=6eb07def';
-import { avatar, chargerAvatar } from './avatar.js?v=6eb07def';
-import { serieOrdre } from './ordre.js?v=6eb07def';
-import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=6eb07def';
-import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=6eb07def';
-import { preparerVoitures, lancerVoitures } from './voitures.js?v=6eb07def';
-import { allumerFlamme } from './flammes.js?v=6eb07def';
-import { noterQuestion } from './a-revoir.js?v=6eb07def';
+import { el, icone, muet, parametre } from './outils.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { chercherFichiers, visuel, cheminDessin, dessinPhrase } from './cartes.js?v=1c477f7f';
+import { positionReponse, cheminSon } from './donnees.js?v=1c477f7f';
+import { avatar, chargerAvatar } from './avatar.js?v=1c477f7f';
+import { serieOrdre } from './ordre.js?v=1c477f7f';
+import { preparerCouleurs, lancerCouleurs } from './couleurs.js?v=1c477f7f';
+import { preparerHeures, lancerHeures, choixMode } from './horloge.js?v=1c477f7f';
+import { preparerVoitures, lancerVoitures } from './voitures.js?v=1c477f7f';
+import { preparerHabille, lancerHabille } from './habille.js?v=1c477f7f';
+import { allumerFlamme } from './flammes.js?v=1c477f7f';
+import { noterQuestion } from './a-revoir.js?v=1c477f7f';
 
 // Consigne de chaque variante : pictogramme + phrase de 8 mots au plus.
 // Le nom sert aussi au fichier de consigne sonore facultatif : contenu/<langue>/consignes/<nom>.m4a
@@ -33,12 +34,14 @@ const estPhrase = (t) => /[.!?]$/.test(t);
 
 // Ce qui vient de plusieurs chapitres (chapitre de révision, ligne « reprend: ») : les chapitres passent
 // à tour de rôle, dans un ordre retiré à chaque tour, pour qu'aucun ne domine (demande du 2026-10-28).
-export function melanger(liste) {
+// `rang` (facultatif) : les éléments de plus petit rang d'abord, dans chaque chapitre.
+export function melanger(liste, rang) {
   const l = [...liste];
   for (let i = l.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [l[i], l[j]] = [l[j], l[i]];
   }
+  if (rang) l.sort((a, b) => rang(a) - rang(b));
   const groupes = new Map();
   for (const x of l) {
     if (!groupes.has(x?.chapitre)) groupes.set(x?.chapitre, []);
@@ -47,25 +50,50 @@ export function melanger(liste) {
   if (groupes.size < 2) return l;
   const sortie = [];
   for (let reste = [...groupes.values()]; reste.length; reste = reste.filter((g) => g.length)) {
-    for (const g of melanger(reste)) sortie.push(g.pop());
+    for (const g of melanger(reste)) sortie.push(g.shift());
   }
   return sortie;
 }
 
+// Parties successives (« Recommencer », 2026-12-24) : ce qui est passé le moins souvent depuis l'ouverture de la page vient d'abord.
+// Rien n'est enregistré : tout est oublié au changement de page. `de` : le mot ou la phrase, si la liste contient autre chose.
+const passages = new Map();
+const cleDe = (x) => (x?.id ? `${x.dossier || ''}${x.id}` : x);
+const passage = (x) => passages.get(cleDe(x)) || 0;
+export const neufs = (liste, de = (x) => x) => melanger(liste, (x) => passage(de(x)));
+export function noter(liste) {
+  for (const x of liste) passages.set(cleDe(x), passage(x) + 1);
+  return liste;
+}
+
 // `nombre` éléments : chacun une fois avant toute répétition, et jamais deux fois le même de suite.
-export function tirer(liste, nombre) {
+export function tirer(liste, nombre, de = (x) => x) {
   const sortie = [];
   while (sortie.length < nombre && liste.length) {
-    const tour = melanger(liste);
+    const tour = neufs(liste, de);
     if (tour.length > 1 && tour[0] === sortie[sortie.length - 1]) tour.push(tour.shift());
     sortie.push(...tour);
   }
-  return sortie.slice(0, nombre);
+  const tires = sortie.slice(0, nombre);
+  noter(tires.map(de));
+  return tires;
 }
 
 // La bonne réponse et `n - 1` mauvaises, tirées sans doublon, dans le désordre.
 export function propositions(bonne, pool, n) {
   return melanger([bonne, ...melanger(pool.filter((x) => x !== bonne)).slice(0, n - 1)]);
+}
+
+// Fausse réponse qui pourrait être juste (révisions) : « groen » devant le dessin d'un pull vert, ou deux mots au même dessin (« een », « één » : 1).
+export function piege(a, b) {
+  const [x, y] = [a.ind, b.ind];
+  if (!x || !y) return false;
+  if (x.type === y.type) return x.type !== 'francais' && (x.src || x.fond || x.texte) === (y.src || y.fond || y.texte);
+  return [x.type, y.type].sort().join() === 'couleur,image';
+}
+export function sansPieges(cible, pool, n) {
+  const surs = pool.filter((x) => x === cible || !piege(cible, x));
+  return surs.length >= n ? surs : pool;
 }
 
 // 3 étoiles dès 85 %, 2 dès 60 %, sinon 1 : jamais zéro.
@@ -160,8 +188,8 @@ export function planFins(fins) {
   return tirer(fins, fins.length).map((cible) => ({ variante: 'fin-phrase', cible }));
 }
 
-// Exercices de grammaire (v1.65) : chaque ligne une fois, dans le désordre.
-export const planListe = (variante, liste) => tirer(liste, liste.length).map((cible) => ({ variante, cible }));
+// Exercices de grammaire (v1.65) : 10 lignes au plus, dans le désordre, chacune une fois.
+export const planListe = (variante, liste) => tirer(liste, Math.min(10, liste.length)).map((cible) => ({ variante, cible }));
 
 // « J'écoute et je clique » : la section [ecoute] si elle existe (réponse = smiley…), sinon les phrases à trou
 // qui ont un son, si leurs réponses forment 2 à 4 boutons (am / is / are). Boutons dans l'ordre du fichier, jamais mélangés.
@@ -183,6 +211,25 @@ export function itemsEcouteClic(phrases, ecoute, ordre = []) {
   for (const x of items) if (!options.some((o) => o.toLowerCase() === x.bonne.toLowerCase())) options.push(x.bonne);
   const ranges = rangerOptions(options, ordre);
   return options.length >= 2 && options.length <= 4 ? items.map((x) => ({ ...x, options: ranges })) : [];
+}
+
+// « Mots en ordre » : 8 manches au plus par partie, dans l'ordre du fichier. Celles qui partagent un même son
+// (le texte de « Savoir se présenter ») viennent toutes ensemble ou pas du tout. Révision : 2 manches par chapitre repris.
+const MANCHES_ORDRE = 8;
+export function planOrdre(ordre, revision = false) {
+  if (revision) return tirer(ordre, 2 * new Set(ordre.map((o) => o.chapitre)).size);
+  const blocs = new Map();
+  for (const o of ordre) blocs.set(o.son || o, [...(blocs.get(o.son || o) || []), o]);
+  const plan = [];
+  for (const bloc of neufs([...blocs.values()], (b) => b[0])) if (!plan.length || plan.length + bloc.length <= MANCHES_ORDRE) plan.push(...bloc);
+  return noter(ordre.filter((o) => plan.includes(o)));
+}
+
+// « 25 ou 52 ? » (accepté par l'enseignant le 2026-12-24) : le néerlandais dit les unités d'abord (vijfentwintig). Les paires
+// de nombres du chapitre qui se lisent à l'envers l'un de l'autre, de 23 à 98, chacun avec son son.
+export function pairesEnvers(mots) {
+  const parNombre = new Map(mots.filter((m) => m.son && /^texte:[2-9][2-9]$/.test(m.image)).map((m) => [m.image.slice(6), m]));
+  return [...parNombre].filter(([n]) => n[0] < n[1] && parNombre.has(n[1] + n[0])).map(([n, m]) => [m, parNombre.get(n[1] + n[0])]);
 }
 
 // Je m'entraîne : 10 questions, ou autant que de mots disponibles.
@@ -228,6 +275,12 @@ export function compteur(rang, total) {
   return p;
 }
 
+// Le trou et la ponctuation qui le suit restent sur la même ligne.
+function avecPoint(trou, suite) {
+  const point = suite.match(/^[.,!?]*/)[0];
+  return point ? [el('span', { class: 'insecable' }, trou, point), suite.slice(point.length)] : [trou, suite];
+}
+
 // Une question. `fin(premierCoup, juste)` est appelé quand elle est terminée (réussie du premier coup, réussie tout court).
 // Sans `total` (jeu de l'oie), ni compteur ni « Terminer ».
 export function question(q, ctx, verifie, rang, total, fin) {
@@ -245,13 +298,13 @@ export function question(q, ctx, verifie, rang, total, fin) {
 
   if (q.variante === 'image-mot') {
     enonce = visuel(c, c.ind, langue, true);
-    choix = propositions(c, dispo['image-mot'], n).map((x) => ({ noeud: mot(x), juste: x === c }));
+    choix = propositions(c, sansPieges(c, dispo['image-mot'], n), n).map((x) => ({ noeud: mot(x), juste: x === c }));
     lecteur = son(c);
   } else if (q.variante === 'mot-image') {
     lecteur = son(c);
     lecteurDansEnonce = true;
     enonce = el('div', { class: 'pile' }, mot(c), lecteur || '');
-    choix = propositions(c, dispo['mot-image'], n).map((x) => ({ noeud: visuel(x, x.ind, langue), juste: x === c }));
+    choix = propositions(c, sansPieges(c, dispo['mot-image'], n), n).map((x) => ({ noeud: visuel(x, x.ind, langue), juste: x === c }));
   } else if (q.variante === 'ecoute') {
     // Le nom lu par les lecteurs d'écran ne doit pas donner la réponse.
     lecteur = creerLecteur(cheminSon(c, ctx.dossier), { nom: 'le mot à écouter' });
@@ -259,7 +312,7 @@ export function question(q, ctx, verifie, rang, total, fin) {
     enonce = lecteur;
     const parmi = choixEcoute(c, dispo.ecoute, n);
     const images = parmi.every(aUnVisuel);
-    choix = propositions(c, parmi, n).map((x) => ({ noeud: images ? visuel(x, x.ind, langue) : mot(x), juste: x === c }));
+    choix = propositions(c, sansPieges(c, parmi, n), n).map((x) => ({ noeud: images ? visuel(x, x.ind, langue) : mot(x), juste: x === c }));
   } else if (q.variante === 'trous') {
     const i = positionReponse(c.phrase, c.reponse);
     const trou = el('span', { class: 'trou' }, '…');
@@ -269,7 +322,7 @@ export function question(q, ctx, verifie, rang, total, fin) {
     lecteurDansEnonce = true;
     enonce = el('div', { class: 'pile' },
       dessinPhrase(c.dessin),
-      el('p', { class: 'phrase', lang: langue }, c.phrase.slice(0, i), trou, c.phrase.slice(i + c.reponse.length)),
+      el('p', { class: 'phrase', lang: langue }, c.phrase.slice(0, i), ...avecPoint(trou, c.phrase.slice(i + c.reponse.length))),
       lecteur || '');
     choix = propositions(c.reponse, c.faux, n).map((x) => ({ noeud: el('span', { class: 'mot', lang: langue }, x), juste: x === c.reponse }));
   } else if (q.variante === 'fin-phrase') {
@@ -641,7 +694,7 @@ function dicteeDates(d, ctx) {
 
 // Entrées de « Je m'entraîne » (et de « Je vérifie » pour « Les voitures »), gardées dans l'adresse (?exercice=de-het, ordre, couleurs…).
 // shortcut: le nom « Het is… » est fixe, à rendre variable si un chapitre commence ses phrases autrement.
-const ENTREES = { '': ['Exercices', 'crayon'], 'de-het': ['De ou het ?', 'bulle'], 'fin-phrase': ['Het is…', 'image'], ordre: ['Mots en ordre', 'ordre'], couleurs: ['Couleurs', 'image'], voitures: ['Les voitures', 'voiture'], dictees: ['Dictées', 'haut-parleur'],
+const ENTREES = { envers: ['25 ou 52 ?', 'tourner'], habille: ['Habille le personnage', 'cintre'], '': ['Exercices', 'crayon'], 'de-het': ['De ou het ?', 'bulle'], 'fin-phrase': ['Het is…', 'image'], ordre: ['Mots en ordre', 'ordre'], couleurs: ['Couleurs', 'image'], voitures: ['Les voitures', 'voiture'], dictees: ['Dictées', 'haut-parleur'],
   heures: ['Hoe laat is het?', 'horloge'], tri: ['Je trie', 'grille'], pronoms: ['Le bon petit mot', 'bulle'], 'ecoute-clic': [muet ? 'Je lis et je clique' : 'J\'écoute et je clique', muet ? 'oeil' : 'haut-parleur'] };
 const LISTES = ['tri', 'pronoms', 'ecoute-clic']; // exercices de grammaire : chaque ligne une fois (planListe)
 function choixExercice(choix, actif) {
@@ -654,7 +707,7 @@ function choixExercice(choix, actif) {
   return el('nav', { class: `segments sens n${choix.length}`, 'aria-label': 'Choix de l\'exercice' }, ...choix.map(lien));
 }
 
-// « Mots en ordre » : les manches de [ordre], dans l'ordre du fichier ; à la fin, le son de tout le texte s'il y en a un.
+// « Mots en ordre » : des manches de [ordre] (planOrdre) ; à la fin, le son de tout le texte s'il y en a un.
 function lancerOrdre(zone, donnees, ctx) {
   const { dossier, langue, presents } = ctx;
   const audio = (o, id) => (id && presents.has(cheminSon(o, dossier, id)) ? cheminSon(o, dossier, id) : '');
@@ -670,8 +723,7 @@ function lancerOrdre(zone, donnees, ctx) {
     return m ? visuel(m, m.ind, langue) : null;
   };
   // Un son de la 3e colonne propre à une seule manche se joue après elle ; partagé, il reste pour la fin (2026-10-26).
-  // Chapitre de révision : 2 manches par chapitre repris, tirées à chaque partie (demande du 2026-10-28).
-  const manches = donnees.reprend?.length ? melanger(donnees.ordre).slice(0, 2 * new Set(donnees.ordre.map((o) => o.chapitre)).size) : donnees.ordre;
+  const manches = planOrdre(donnees.ordre, donnees.reprend?.length > 0);
   const usages = (x) => manches.filter((o) => o.son === x.son && o.dossier === x.dossier).length;
   const items = manches.map((o) => ({ cases: o.cases, audio: audio(o, o.id) || (usages(o) === 1 ? audio(o, o.son) : ''),
     francais: '', intrus: o.intrus, image: image(o) }));
@@ -681,6 +733,16 @@ function lancerOrdre(zone, donnees, ctx) {
     ...sons.map((chemin) => el('div', { class: 'pile' },
       el('p', {}, icone('haut-parleur'), ' Écoute tout le texte :'),
       creerLecteur(chemin, { nom: 'tout le texte', large: true }))));
+}
+
+// Une « Écoute » à deux nombres, écrits en grand, avec le rappel de la règle.
+function lancerEnvers(zone, paires, ctx) {
+  const serie = el('div', {});
+  zone.replaceChildren(el('p', { class: 'astuce-envers' }, icone('ampoule'), 'En néerlandais, on dit d\'abord les unités.'), serie);
+  const plan = tirer(paires, 10).map((paire) => ({ variante: 'ecoute', cible: melanger(paire)[0], paire }));
+  serieARepasser(serie, plan, (q, rang, total, fin) => question(q, { ...ctx, n: 2, dispo: { ecoute: q.paire } }, false, rang, total,
+    (premierCoup) => { noterQuestion(q, ctx.dossier, premierCoup); fin(premierCoup); }),
+  () => bilanEntraine(zone, () => lancerEnvers(zone, paires, ctx)));
 }
 
 export async function afficherExercices(conteneur, donnees, dossier, langue, annee, verifie, exercice) {
@@ -705,6 +767,8 @@ export async function afficherExercices(conteneur, donnees, dossier, langue, ann
   const avecOrdre = !verifie && donnees.ordre.length > 0; // « Mots en ordre » : seulement dans « Je m'entraîne »
   const couleurs = verifie ? null : await preparerCouleurs(donnees, mots, langue, annee); // exercice « Couleurs » (ligne couleurs:)
   const voitures = await preparerVoitures(donnees, mots, presents, dossier); // « Les voitures » (section [voitures]), aussi dans « Je vérifie »
+  const habille = verifie ? null : await preparerHabille(donnees, phrases, dossier); // section [habille]
+  const paires = !verifie && langue === 'nl' ? pairesEnvers(mots) : [];
   const fins = verifie ? [] : donnees.finsDePhrase.map((f) => ({ ...f, ref: mots.find((m) => m.id === f.mot) })).filter((f) => f.ref); // « Het is… » : seulement dans « Je m'entraîne »
   const aDicter = verifie ? [] : motsADicter(mots);
   const dictees = verifie ? [] : [...donnees.dictees.filter((d) => (d.dates ? datesPossibles(piecesDates(mots)) : aSon(d))), ...(aDicter.length >= 5 ? [{ mots: aDicter }] : [])]; // dictées : leur propre entrée (demande du 2026-10-20)
@@ -722,7 +786,7 @@ export async function afficherExercices(conteneur, donnees, dossier, langue, ann
   };
   const heures = verifie ? null : { ...preparerHeures(donnees.heures, presents, dossier), dossier }; // seulement dans « Je m'entraîne »
   const choix = [avecMelange && '', avecDeHet && 'de-het', fins.length > 0 && 'fin-phrase', avecOrdre && 'ordre', heures?.modes.length > 0 && 'heures',
-    ...LISTES.map((v) => listes[v]?.length > 0 && v), couleurs && 'couleurs', voitures && 'voitures', dictees.length > 0 && 'dictees']
+    ...LISTES.map((v) => listes[v]?.length > 0 && v), couleurs && 'couleurs', habille && 'habille', paires.length >= 5 && 'envers', voitures && 'voitures', dictees.length > 0 && 'dictees']
     .filter((x) => typeof x === 'string' && (!verifie || x === '' || x === 'voitures')); // « Je vérifie » : le mélange, et « Les voitures » à part
   const actif = choix.includes(exercice) ? exercice : choix[0];
   const deHet = actif === 'de-het';
@@ -733,6 +797,8 @@ export async function afficherExercices(conteneur, donnees, dossier, langue, ann
   const lancer = () => {
     if (!verifie && actif === 'ordre') return lancerOrdre(zone, donnees, ctx);
     if (!verifie && actif === 'couleurs') return lancerCouleurs(zone, { ...couleurs, langue, dossier });
+    if (!verifie && actif === 'habille') return lancerHabille(zone, { ...habille, langue, dossier });
+    if (!verifie && actif === 'envers') return lancerEnvers(zone, paires, ctx);
     if (actif === 'voitures') return lancerVoitures(zone, { ...ctx, ...voitures }, verifie);
     if (!verifie && actif === 'heures') {
       // Trois jeux de l'horloge, choisis par des boutons (heure=lire, ecoute ou aiguilles dans l'adresse).

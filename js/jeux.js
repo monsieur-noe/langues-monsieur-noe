@@ -1,38 +1,39 @@
 // Rubrique « Je joue » (cahier 7.9) : des jeux qui se fabriquent seuls à partir du contenu du chapitre.
 // Un jeu sans assez de contenu n'apparaît pas, sans message à l'enfant. Rien n'est enregistré.
 // Adresse : chapitre.html?…&rubrique=joue (menu), puis &jeu=<id> (un jeu).
-import { el, icone } from './outils.js?v=6eb07def';
-import { cheminSon } from './donnees.js?v=6eb07def';
-import { chercherFichiers, cheminDessin } from './cartes.js?v=6eb07def';
-import { chargerAvatar } from './avatar.js?v=6eb07def';
-import { amorcer } from './musique.js?v=6eb07def';
-import juist from './jeu-juist.js?v=6eb07def';
-import loto from './jeu-loto.js?v=6eb07def';
-import memory from './jeu-memory.js?v=6eb07def';
-import oie, { oieDifficile, oieExpert } from './jeu-oie.js?v=6eb07def';
-import phrases from './jeu-phrases.js?v=6eb07def';
-import boss, { bossDifficile, bossExpert, bossExpertPlus } from './jeu-boss.js?v=6eb07def';
-import qui from './jeu-qui.js?v=6eb07def';
-import phraseImages from './jeu-phrase-images.js?v=6eb07def';
-import motEnPieces from './jeu-mot-en-pieces.js?v=6eb07def';
-import ballons, { ballonsDifficile } from './jeu-ballons.js?v=6eb07def';
-import jumeaux, { jumeauxDifficile } from './jeu-jumeaux.js?v=6eb07def';
-import motsCaches from './jeu-mots-caches.js?v=6eb07def';
-import sentier from './jeu-sentier.js?v=6eb07def';
-import panier from './jeu-panier.js?v=6eb07def';
-import boites from './jeu-boites.js?v=6eb07def';
-import devinette from './jeu-devinette.js?v=6eb07def';
-import cadenas from './jeu-cadenas.js?v=6eb07def';
-import robot, { robotDifficile } from './jeu-robot.js?v=6eb07def';
-import dessinDisparu from './jeu-dessin-disparu.js?v=6eb07def';
-import terriers from './jeu-terriers.js?v=6eb07def';
-import paires from './jeu-paires.js?v=6eb07def';
-import bossDuo from './jeu-duo.js?v=6eb07def';
+import { el, icone } from './outils.js?v=1c477f7f';
+import { cheminSon } from './donnees.js?v=1c477f7f';
+import { chercherFichiers, cheminDessin } from './cartes.js?v=1c477f7f';
+import { chargerAvatar } from './avatar.js?v=1c477f7f';
+import { amorcer } from './musique.js?v=1c477f7f';
+import juist from './jeu-juist.js?v=1c477f7f';
+import loto from './jeu-loto.js?v=1c477f7f';
+import memory from './jeu-memory.js?v=1c477f7f';
+import oie, { oieDifficile, oieExpert } from './jeu-oie.js?v=1c477f7f';
+import phrases from './jeu-phrases.js?v=1c477f7f';
+import boss, { bossDifficile, bossExpert, bossExpertPlus } from './jeu-boss.js?v=1c477f7f';
+import qui from './jeu-qui.js?v=1c477f7f';
+import dessine from './jeu-dessine.js?v=1c477f7f';
+import phraseImages from './jeu-phrase-images.js?v=1c477f7f';
+import motEnPieces from './jeu-mot-en-pieces.js?v=1c477f7f';
+import ballons, { ballonsDifficile } from './jeu-ballons.js?v=1c477f7f';
+import jumeaux, { jumeauxDifficile } from './jeu-jumeaux.js?v=1c477f7f';
+import motsCaches from './jeu-mots-caches.js?v=1c477f7f';
+import sentier from './jeu-sentier.js?v=1c477f7f';
+import panier from './jeu-panier.js?v=1c477f7f';
+import boites from './jeu-boites.js?v=1c477f7f';
+import devinette from './jeu-devinette.js?v=1c477f7f';
+import cadenas from './jeu-cadenas.js?v=1c477f7f';
+import robot, { robotDifficile } from './jeu-robot.js?v=1c477f7f';
+import dessinDisparu from './jeu-dessin-disparu.js?v=1c477f7f';
+import terriers from './jeu-terriers.js?v=1c477f7f';
+import paires from './jeu-paires.js?v=1c477f7f';
+import bossDuo from './jeu-duo.js?v=1c477f7f';
 
 // Chaque jeu : { id (dans l'adresse), nom, lang (si le nom est en néerlandais), anglais (son nom dans les chapitres d'anglais, si besoin), icone, possible(contenu), lancer(zone, contenu) },
 // et `pleinEcran` pour l'ouvrir sans changer de page (combat : garde le toucher qui permet la musique sur iPhone).
 // Les jeux s'ajoutent ici un par un, quand ils sont prêts.
-export const JEUX = [juist, loto, memory, oie, oieDifficile, oieExpert, phrases, phraseImages, qui, motEnPieces, ballons, ballonsDifficile, jumeaux, jumeauxDifficile, motsCaches, panier, boites, sentier, cadenas, devinette, robot, robotDifficile, dessinDisparu, terriers, paires, boss, bossDifficile, bossExpert, bossExpertPlus, bossDuo];
+export const JEUX = [juist, loto, memory, oie, oieDifficile, oieExpert, phrases, phraseImages, qui, dessine, motEnPieces, ballons, ballonsDifficile, jumeaux, jumeauxDifficile, motsCaches, panier, boites, sentier, cadenas, devinette, robot, robotDifficile, dessinDisparu, terriers, paires, boss, bossDifficile, bossExpert, bossExpertPlus, bossDuo];
 
 // Ce que les jeux utilisent : les mots avec leur indice (`ind`) et leur son (`son`), les phrases avec leur son.
 export async function contenuJeux(donnees, dossier, langue, annee) {
@@ -48,6 +49,7 @@ export async function contenuJeux(donnees, dossier, langue, annee) {
     mots: donnees.mots.map((m, k) => ({ ...m, ind: indices[k], son: aSon(m) })),
     phrases: donnees.phrases.map((p) => ({ ...p, son: aSon(p), dessin: presents.has(cheminDessin(p, dossier)) ? cheminDessin(p, dossier) : '' })),
     // « Qui est-ce ? » : seulement les personnes dont le dessin existe.
+    dessins: donnees.dessins, // « Lis et dessine » (section [dessins])
     paires: donnees.paires, // memory des paires (grammaire, v1.65)
     descriptions: donnees.descriptions.filter((d) => presents.has(dessin(d))).map((d) => ({ ...d, src: dessin(d), son: aSon(d) })),
   };
@@ -137,6 +139,6 @@ const AUTRE_NIVEAU = /-(difficile|expert|expert-plus|duo)$/;
 const FAMILLES = [
   { id: 'mots', nom: 'Trouve le mot', icone: 'loupe', jeux: ['juist-of-fout', 'loto', 'ballons', 'jumeaux', 'boites', 'terriers', 'devinette'] },
   { id: 'enigmes', nom: 'Mémoire et énigmes', icone: 'cle', jeux: ['memory', 'paires', 'mot-en-pieces', 'mots-caches', 'panier', 'cadenas', 'robot', 'dessin-disparu'] },
-  { id: 'phrases', nom: 'Phrases', icone: 'bulle', jeux: ['phrases', 'phrase-images', 'qui-est-ce'] },
+  { id: 'phrases', nom: 'Phrases', icone: 'bulle', jeux: ['phrases', 'phrase-images', 'qui-est-ce', 'dessine'] },
   { id: 'aventures', nom: 'Aventures', icone: 'pion', jeux: ['oie', 'sentier', 'boss'] },
 ];

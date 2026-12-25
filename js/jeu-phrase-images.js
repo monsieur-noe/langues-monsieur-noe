@@ -3,12 +3,12 @@
 // Mots reconnus : ceux du chapitre qui ont un indice visuel (dessin, couleur, chiffre), plus les couleurs et les chiffres
 // des autres chapitres de la même langue et de la même année (jamais leurs dessins : « groot » d'Het uiterlijk
 // n'est pas le « groot » d'une trousse). Formes accordées ou pluriels : contenu/<langue>/alias.txt.
-import { el, icone, muet, parametre } from './outils.js?v=6eb07def';
-import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel, indice } from './cartes.js?v=6eb07def';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet, parametre } from './outils.js?v=1c477f7f';
+import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel, indice } from './cartes.js?v=1c477f7f';
+import { melanger, tirer, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 const PAR_PARTIE = 5;
 const MIN_PHRASES = 3;
@@ -110,13 +110,13 @@ async function chargerExtra() {
   });
   return extra;
 }
-const extra = typeof location !== 'undefined' ? await chargerExtra().catch(() => ({ empruntes: [], alias: new Map() })) : { empruntes: [], alias: new Map() };
+export const extra = typeof location !== 'undefined' ? await chargerExtra().catch(() => ({ empruntes: [], alias: new Map() })) : { empruntes: [], alias: new Map() };
 
 let styleCharge = false;
 function chargerStyle() {
   if (styleCharge) return;
   styleCharge = true;
-  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-phrase-images.css?v=6eb07def' }));
+  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-phrase-images.css?v=1c477f7f' }));
 }
 
 // L'image touchée glisse de la grille jusqu'à sa case (0,4 s), puis la case rebondit. Le jeu reste jouable pendant le vol.
@@ -202,7 +202,8 @@ function manche(item, contenu, rang, total, fin) {
 
 function lancer(zone, contenu) {
   chargerStyle();
-  const plan = melanger(phrasesJouables(contenu, extra)).slice(0, PAR_PARTIE);
+  const jouables = phrasesJouables(contenu, extra);
+  const plan = tirer(jouables, Math.min(PAR_PARTIE, jouables.length), (x) => x.p);
   let i = 0;
   function suivante() {
     arreter();

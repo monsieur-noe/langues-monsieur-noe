@@ -3,10 +3,10 @@
 // Pendant une fête de contenu/fetes.txt : frise de la fête et, autour du jour même, un message dans la langue du site.
 // Accueil : décor vivant (js/decor.js), différent pour chaque saison et chaque fête ; rien si l'appareil demande moins d'animations.
 // Aperçu pour l'enseignant (page de contrôle) : ?fete=noel ou ?saison=hiver dans l'adresse.
-import { chargerTexte, lireFetes } from './donnees.js?v=6eb07def';
-import { parametre } from './outils.js?v=6eb07def';
-import { porterFete } from './heros.js?v=6eb07def';
-import { decor } from './decor.js?v=6eb07def';
+import { chargerTexte, lireFetes } from './donnees.js?v=1c477f7f';
+import { parametre } from './outils.js?v=1c477f7f';
+import { porterFete } from './heros.js?v=1c477f7f';
+import { decor } from './decor.js?v=1c477f7f';
 
 export const SAISONS = ['hiver', 'printemps', 'ete', 'automne'];
 export const saisonDe = (mois) => SAISONS[Math.floor(((mois + 1) % 12) / 3)]; // déc.-fév. hiver, mars-mai printemps…

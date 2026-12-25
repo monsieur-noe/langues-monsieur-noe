@@ -45,3 +45,47 @@ is | is
 8 | eight
 9 | nine
 10 | ten
+
+[ordre]
+# id | cases | son à écouter à la fin (facultatif) | intrus (facultatif)
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+sentence-1 | What / is / your / favourite / colour? | colours-question | red
+sentence-2 | My / favourite / colour / is / blue.
+sentence-3 | My / favourite / colour / is / green.
+sentence-4 | Is / your / favourite / colour / purple?
+sentence-5 | Car / number / one / is / red.
+sentence-6 | Car / number / three / is / yellow.
+sentence-7 | Car / number / five / is / blue.
+sentence-8 | Car / number / eight / is / orange.
+sentence-9 | Car / number / ten / is / black.
+sentence-10 | The / car / is / grey.
+sentence-11 | My / car / is / white.
+sentence-12 | Is / the / car / brown?
+sentence-13 | Yes, / the / car / is / brown.
+sentence-14 | No, / the / car / is / pink.
+sentence-15 | The / car / is / red / and / black.
+sentence-16 | Car / number / two / is / white / and / blue.
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | Car number one is red. Car number two is blue. | La voiture 1 est rouge. La voiture 2 est bleue. | auto=red + auto=blue
+dessin-2 | Car number one is yellow. Car number two is green. | La voiture 1 est jaune. La voiture 2 est verte. | auto=yellow + auto=green
+dessin-3 | Car number one is black. Car number two is orange. | La voiture 1 est noire. La voiture 2 est orange. | auto=black + auto=orange
+dessin-4 | Car number one is pink. Car number two is brown. | La voiture 1 est rose. La voiture 2 est brune. | auto=pink + auto=brown
+dessin-5 | Car number one is grey. Car number two is red. | La voiture 1 est grise. La voiture 2 est rouge. | auto=gray + auto=red
+dessin-6 | Car number one is purple. Car number two is yellow. | La voiture 1 est mauve. La voiture 2 est jaune. | auto=purple + auto=yellow
+dessin-7 | Car number one is blue. Car number two is white. | La voiture 1 est bleue. La voiture 2 est blanche. | auto=blue + auto=white
+dessin-8 | Car number one is green. Car number two is pink. | La voiture 1 est verte. La voiture 2 est rose. | auto=green + auto=pink
+dessin-9 | Car number one is orange. Car number two is purple. | La voiture 1 est orange. La voiture 2 est mauve. | auto=orange + auto=purple
+dessin-10 | Car number one is red. Car number two is yellow. Car number three is green. | La voiture 1 est rouge. La voiture 2 est jaune. La voiture 3 est verte. | auto=red + auto=yellow + auto=green
+dessin-11 | Car number one is blue. Car number two is orange. Car number three is black. | La voiture 1 est bleue. La voiture 2 est orange. La voiture 3 est noire. | auto=blue + auto=orange + auto=black
+dessin-12 | Car number one is pink. Car number two is grey. Car number three is brown. | La voiture 1 est rose. La voiture 2 est grise. La voiture 3 est brune. | auto=pink + auto=gray + auto=brown
+dessin-13 | Car number one is green. Car number two is red. Car number three is purple. | La voiture 1 est verte. La voiture 2 est rouge. La voiture 3 est mauve. | auto=green + auto=red + auto=purple
+dessin-14 | Car number one is yellow. Car number two is blue. Car number three is pink. | La voiture 1 est jaune. La voiture 2 est bleue. La voiture 3 est rose. | auto=yellow + auto=blue + auto=pink
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire ma couleur préférée. | decouvre
+sais-2 | Je sais dire onze couleurs. | entraine
+sais-3 | Je sais dessiner des voitures de la bonne couleur. | joue/dessine

@@ -1,11 +1,11 @@
 // Jeu « Le loto des sons » (cahier 7.9) : une grille d'images ; on écoute un mot, on touche son image,
 // elle reçoit un jeton. La première ligne complète donne « Bingo ! » ; on peut continuer jusqu'à la grille pleine.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel } from './cartes.js?v=6eb07def';
-import { melanger, bilanEntraine, bravo } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel } from './cartes.js?v=1c477f7f';
+import { melanger, tirer, bilanEntraine, bravo } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 // Mots utilisables dans la grille : avec un indice visuel et un son, et jamais deux fois le même indice
 // (deux « texte:10 » ou deux fois la même couleur rendraient deux cases identiques : on n'en garde qu'une).
@@ -39,7 +39,7 @@ export const ligneComplete = (lignes, jetons) => lignes.find((l) => l.every((k) 
 function lancer(zone, contenu) {
   const { langue, dossier } = contenu;
   const pool = motsDuLoto(contenu.mots);
-  const grille = pool.slice(0, tailleLoto(pool.length)); // déjà mélangés
+  const grille = tirer(pool, tailleLoto(pool.length));
   const appels = melanger(grille.map((_, k) => k)); // ordre des mots appelés : chacun une fois
   const lignes = lignesLoto(grille.length);
   const jetons = new Set();

@@ -44,3 +44,22 @@ presenter-2 | I / am / 8 / years / old. | savoir-se-presenter-en | two
 presenter-3 | I / live / in / Charleroi. | savoir-se-presenter-en | three
 presenter-4 | I / am / a boy (or girl). | savoir-se-presenter-en | seven
 presenter-5 | I / am / in / Year / 3. | savoir-se-presenter-en | five
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+sentence-1 | Hello, / I / am / Emma. | | five
+sentence-2 | I / am / 9 / years / old.
+sentence-3 | I / am / 10 / years / old.
+sentence-4 | I / live / in / Brussels. | | eight
+sentence-5 | I / live / in / Namur. | | six
+sentence-6 | I / live / in / Belgium. | | zero
+sentence-7 | I / am / a / boy. | | nine
+sentence-8 | I / am / a / girl. | | ten
+sentence-9 | I / am / in / Year / 2.
+sentence-10 | I / am / in / Year / 4.
+sentence-11 | I / am / Lucas / and / I / live / in / Liège. | | three
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire mon prénom et mon âge. | entraine/ordre
+sais-2 | Je sais compter de 0 à 10. | decouvre
+sais-3 | Je sais écrire les nombres que j'entends. | entraine/dictees

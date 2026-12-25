@@ -3,12 +3,12 @@
 // Niveau 2 (3 manches) : 8 cartes de 2 ou 3 chapitres ; on touche toutes celles du chapitre écrit en haut.
 // Chaque carte montre l'indice et le mot écrit ; au toucher, le mot est dit (version sans son : rien n'est dit).
 // Rien n'est enregistré.
-import { el, icone, muet, parametre } from './outils.js?v=6eb07def';
-import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel, indice, cheminImage } from './cartes.js?v=6eb07def';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet, parametre } from './outils.js?v=1c477f7f';
+import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel, indice, cheminImage, coupures } from './cartes.js?v=1c477f7f';
+import { melanger, neufs, noter, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 // Décisions de l'enseignant (2026-11-08).
 // shortcut: listes écrites ici faute de pouvoir toucher contenu/ ; à déplacer dans catalogue.txt si l'enseignant veut les modifier lui-même.
@@ -31,8 +31,8 @@ const forme = (m) => m.mot.toLowerCase().replace(/^(de|het|the|an?)\s+/, '').tri
 
 // `nb` mots au hasard, ceux pas encore vus dans la partie d'abord (petits chapitres : on finit par répéter).
 function prendre(mots, nb, vus) {
-  const m = melanger(mots);
-  return [...m.filter((x) => !vus.has(x)), ...m.filter((x) => vus.has(x))].slice(0, nb);
+  const m = neufs(mots);
+  return noter([...m.filter((x) => !vus.has(x)), ...m.filter((x) => vus.has(x))].slice(0, nb));
 }
 
 // Une manche : les cartes mélangées, chacune { mot, bon } (bon = la carte à toucher).
@@ -124,7 +124,7 @@ if (typeof document !== 'undefined') {
   document.querySelector('svg.sprite')?.insertAdjacentHTML('beforeend',
     '<symbol id="boite" viewBox="0 0 24 24"><path d="M3.5 9 12 5.5 20.5 9v9L12 21.5 3.5 18z"/><path d="M3.5 9 12 12.5 20.5 9M12 12.5v9"/></symbol>');
   if (!document.querySelector('link[href*="jeu-boites.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-boites.css?v=6eb07def' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-boites.css?v=1c477f7f' }));
   }
 }
 
@@ -175,7 +175,7 @@ async function lancer(zone, contenu) {
     const boutons = [];
     cartes.forEach((c) => {
       const b = el('button', { type: 'button', class: 'reponse carte-boite' },
-        visuel(c.mot, c.mot.ind, langue), el('span', { class: 'mot-boite', lang: langue }, c.mot.mot));
+        visuel(c.mot, c.mot.ind, langue), el('span', { class: 'mot-boite', lang: langue }, coupures(c.mot.mot, langue)));
       b.style.setProperty('--i', boutons.length); // les cartes arrivent l'une après l'autre (CSS)
       b.addEventListener('click', () => toucher(c, b));
       boutons.push(b);

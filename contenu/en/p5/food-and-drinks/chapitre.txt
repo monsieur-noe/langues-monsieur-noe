@@ -94,3 +94,43 @@ order-3 | Do / you / like / soup? | food-p7 | honey
 order-4 | A / bottle / of / water, / please. | food-p10 | lunch
 order-5 | I / buy / bread / at / the / baker's. | food-p12 | apple
 order-6 | For / breakfast, / I / eat / bread / and / jam. | food-p14 | dinner
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+order-7 | I / love / salmon. | food-p1 | baker's
+order-8 | I / like / rice. | food-p2 | butcher's
+order-9 | I / hate / biscuits. | food-p4 | grocer's
+order-10 | I / can't / stand / tuna. | food-p5 | market
+order-11 | Lemons / are / sour. | food-p8 | honey
+order-12 | Honey / is / sweet. | food-p9 | apple
+order-13 | A / slice / of / ham, / please. | food-p11 | lunch
+order-14 | I / buy / salmon / at / the / fish shop. | food-p13 | carrot
+order-15 | Add / the / salt. | food-p15 | butcher's
+order-16 | Cut / the / carrots. | food-p16 | baker's
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | The apple is red. | La pomme est rouge. | apple
+dessin-2 | The pear is green. | La poire est verte. | pear
+dessin-3 | The lemon is yellow. | Le citron est jaune. | lemon
+dessin-4 | The carrot is orange. | La carotte est orange. | carrot
+dessin-5 | The lettuce is green. | La laitue est verte. | lettuce
+dessin-6 | The strawberry is red. | La fraise est rouge. | strawberry
+dessin-7 | There are three biscuits. | Il y a trois biscuits. | biscuits
+dessin-8 | There is an apple and a pear. | Il y a une pomme et une poire. | apple + pear
+dessin-9 | There is a tomato and a carrot. | Il y a une tomate et une carotte. | tomato + carrot
+dessin-10 | There are two red tomatoes. | Il y a deux tomates rouges. | tomato + tomato
+dessin-11 | There are three yellow lemons. | Il y a trois citrons jaunes. | lemon + lemon + lemon
+dessin-12 | There are two carrots and a cauliflower. | Il y a deux carottes et un chou-fleur. | carrot + carrot + cauliflower
+dessin-13 | There is an apple, a lemon and a strawberry. | Il y a une pomme, un citron et une fraise. | apple + lemon + strawberry
+dessin-14 | I would like a bottle of water, please. | Je voudrais une bouteille d'eau, s'il te plaît. | water
+dessin-15 | I like soup. | J'aime la soupe. | soup
+dessin-16 | My favourite drink is tea. | Ma boisson préférée est le thé. | tea
+dessin-17 | I like bread and cheese. | J'aime le pain et le fromage. | bread + cheese
+dessin-18 | For breakfast, I eat bread and jam. | Au petit-déjeuner, je mange du pain et de la confiture. | bread + jam
+dessin-19 | For lunch, I eat a sausage and fries. | Au dîner (midi), je mange une saucisse et des frites. | sausage + fries
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire ce que j'aime manger. | decouvre
+sais-2 | Je sais demander un aliment poliment. | entraine/ordre
+sais-3 | Je sais nommer les magasins et les repas. | entraine

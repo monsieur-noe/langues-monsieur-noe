@@ -4,12 +4,12 @@
 // Néerlandais seulement (décision de l'enseignant du 2026-11-08) ; seulement dans les chapitres qui ont
 // au moins un nom en « de » et un en « het » ; les autres noms de l'année complètent la grille.
 // Version sans son (cahier 7.10) : les mots sont déjà écrits, seul le son au toucher disparaît.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon, chargerTexte, lireCatalogue, lireChapitre, cheminChapitre } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { chercherFichiers } from './cartes.js?v=6eb07def';
-import { melanger, article, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon, chargerTexte, lireCatalogue, lireChapitre, cheminChapitre } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { chercherFichiers, coupures } from './cartes.js?v=1c477f7f';
+import { melanger, article, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 export const MANCHES = 5;
 export const TERRIERS = 9;
@@ -57,13 +57,14 @@ export function planTerriers(propres, empruntes, hasard = Math.random) {
 
 // Noms des autres chapitres de la même année et de la même langue (sauf les révisions, qui les reprennent déjà).
 // Chaque nom garde son dossier (images et sons) ; un mot déjà dans le chapitre n'est pas repris.
-async function emprunts(contenu) {
+// `annees` : l'année du chapitre, ou les précédentes quand elle manque de noms en « het » (P4 n'en a qu'un).
+async function emprunts(contenu, annees = (a) => a === contenu.annee) {
   if (contenu.revision) return [];
   const ici = contenu.dossier.split('/').filter(Boolean).pop();
   const vus = new Set(contenu.mots.map((m) => m.mot.toLowerCase()));
   let catalogue;
   try { catalogue = lireCatalogue(await chargerTexte('contenu/catalogue.txt')).chapitres; } catch { return []; }
-  const autres = catalogue.filter((c) => c.langue === contenu.langue && c.annee === contenu.annee && !c.revision && c.chapitre !== ici);
+  const autres = catalogue.filter((c) => c.langue === contenu.langue && annees(c.annee) && !c.revision && c.chapitre !== ici);
   const lus = await Promise.all(autres.map(async (c) => {
     const dossier = cheminChapitre(c.langue, c.annee, c.chapitre);
     try {
@@ -74,30 +75,6 @@ async function emprunts(contenu) {
   // Images et sons des noms empruntés (chacun dans son dossier ; version muette : aucun son).
   const { presents, indices } = await chercherFichiers({ mots: noms, phrases: [], pistes: [], dictees: [] }, '');
   return noms.map((m, k) => ({ ...m, ind: indices[k], son: presents.has(cheminSon(m, '')) }));
-}
-
-// Points de coupure possibles (trait d'union « discret », U+00AD) entre syllabes, pour qu'un nom long passe sur
-// deux lignes sur un petit téléphone sans réduire le texte sous 20 px. Règle simple : entre deux voyelles,
-// on coupe avant la dernière consonne (boe-ken-tas, pen-nen-zak, vlieg-tuig), mais avant « st » ou « sch » (plak-stift, kap-stok).
-// Jamais une seule lettre seule en bout de ligne ; le navigateur ne coupe que si le mot ne tient pas.
-const VOYELLE = /[aeiouyàâäéèêëïîôöüû]/i;
-export function coupures(mot) {
-  const groupes = mot.match(/[aeiouyàâäéèêëïîôöüû]+|[^aeiouyàâäéèêëïîôöüû]+/gi) || [mot];
-  let sortie = '';
-  let lettres = 0;
-  groupes.forEach((g, k) => {
-    const entre = k > 0 && k < groupes.length - 1 && !VOYELLE.test(g) && /^[a-z]+$/i.test(g);
-    if (!entre) { sortie += g; lettres += g.length; return; }
-    let coupe = g.length - 1;
-    const fin = g.toLowerCase();
-    if (g.length >= 3 && fin.endsWith('sch')) coupe = g.length - 3;
-    else if (g.length >= 3 && fin.endsWith('st')) coupe = g.length - 2;
-    const avant = lettres + coupe;
-    const ok = avant >= 2 && mot.length - avant >= 2;
-    sortie += ok ? `${g.slice(0, coupe)}­${g.slice(coupe)}` : g;
-    lettres += g.length;
-  });
-  return sortie;
 }
 
 // ---------- Dessins (créations de Claude, validées par l'enseignant le 2026-11-08) ----------
@@ -132,7 +109,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-terriers.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-terriers.css?v=6eb07def' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-terriers.css?v=1c477f7f' }));
   }
 }
 
@@ -221,7 +198,8 @@ function manche(m, ctx, rang, fin) {
 
 async function lancer(zone, contenu) {
   const propres = nomsTerriers(contenu.mots);
-  const empruntes = await emprunts(contenu);
+  let empruntes = await emprunts(contenu);
+  if (!assezDeNoms([...propres, ...empruntes])) empruntes = await emprunts(contenu, (a) => a <= contenu.annee); // « p3 » <= « p4 »
   if (!assezDeNoms([...propres, ...empruntes])) {
     // Cas qui n'existe pas aujourd'hui (l'année n'aurait pas 3 noms de chaque article) : rien de négatif pour l'enfant.
     zone.replaceChildren(el('p', { class: 'bientot-ici' }, icone('puzzle'), 'Ce jeu arrive bientôt ici.'));

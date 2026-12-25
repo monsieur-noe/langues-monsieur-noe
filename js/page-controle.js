@@ -1,11 +1,12 @@
 // Page de contrôle de l'enseignant : relit le catalogue et chaque chapitre avec le même code que le site,
 // puis dit, chapitre par chapitre, ce qui va (✔), ce qui est à vérifier (⚠) et ce qui est à corriger (✖). Cahier 7.6.
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser, lireFetes, lireMotsDecembre, lireVacances, lireMissions, missionsDuJour } from './donnees.js?v=6eb07def';
-import { chercherFichiers, cheminImage } from './cartes.js?v=6eb07def';
-import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=6eb07def';
-import { creerLecteur } from './audio.js?v=6eb07def';import { themeDuJour, THEMES, SAISONS } from './saisons.js?v=6eb07def';
-import { el } from './outils.js?v=6eb07def';
-import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=6eb07def';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents, cheminSon, puiser, lireFetes, lireMotsDecembre, lireVacances, lireMissions, missionsDuJour } from './donnees.js?v=1c477f7f';
+import { chercherFichiers, cheminImage } from './cartes.js?v=1c477f7f';
+import { disponibles, motSecret, piecesDates, datesPossibles } from './exercices.js?v=1c477f7f';
+import { creerLecteur } from './audio.js?v=1c477f7f';import { themeDuJour, THEMES, SAISONS } from './saisons.js?v=1c477f7f';
+import { el } from './outils.js?v=1c477f7f';
+import { habit, lirePersonne } from './personnage.js?v=1c477f7f';
+import { variantesNom, conseilNom, variantesManquantes, taille, LIMITE_DICTEE } from './controle.js?v=1c477f7f';
 
 const RACINE = '../'; // la page est dans controle/, le contenu à côté
 
@@ -81,6 +82,11 @@ function attendus(donnees, vignette, dossier) {
     ...descriptions.map((d) => ({ chemin: `images/${d.id}.png`, id: d.id, obligatoire: true, dossier: d.dossier || dossier })),
     // « Les voitures » : le dessin repeint (v1.98).
     ...(donnees.voitures.length ? [{ chemin: 'images/auto.svg', id: 'auto.svg', obligatoire: true, dossier }] : []),
+    // « Lis et dessine » et « Habille le personnage » (v2.29) : les dessins du site, une fois chacun.
+    ...new Map([
+      ...donnees.dessins.flatMap((d) => d.modele.filter((m) => m.image).map((m) => ({ nom: m.image, dossier: d.dossier || dossier }))),
+      ...donnees.habille.map((h) => ({ nom: `${h.vetement}.svg`, dossier })),
+    ].map((i) => [i.dossier + i.nom, { chemin: `images/${i.nom}`, id: i.nom, obligatoire: true, dossier: i.dossier }])).values(),
     ...(vignette ? [{ chemin: `images/${vignette}`, id: `vignette ${vignette}`, obligatoire: true, dossier }] : []),
     // Décor du combat de boss (ligne « arene: »), dans le dossier commun contenu/arene/.
     ...(donnees.arene ? ['', '-difficile'].map((v) => ({ chemin: `arene/${donnees.arene}${v}.jpg`, id: `arène ${donnees.arene}${v}.jpg`, obligatoire: true, dossier: `${RACINE}contenu/` })) : []),
@@ -207,6 +213,12 @@ export async function controlerChapitre(c) {
   if (donnees.dictees.some((d) => d.dates) && !datesPossibles(piecesDates(mots))) {
     constats.push(constat('attention', 'Dictée de dates pas proposée : il faut des jours, des mois et des nombres de 1 à 31 (texte:), avec leur son.'));
   }
+
+  // Personnages : un vêtement ou un mot que le dessin ne connaît pas (js/personnage.js).
+  const inconnus = [...donnees.habille.filter((h) => !habit(h.vetement)).map((h) => `ligne ${h.ligne} : « ${h.vetement} »`),
+    ...[...donnees.habille.map((h) => [h, h.personne]), ...donnees.dessins.flatMap((d) => d.modele.filter((m) => m.personne !== undefined).map((m) => [d, m.personne]))]
+      .flatMap(([x, p]) => lirePersonne(p).erreurs.map((e) => `ligne ${x.ligne} : « ${e} »`))];
+  if (inconnus.length) constats.push(constat('attention', 'Personnages : mots que le dessin ne connaît pas (voir contenu/_modele/chapitre.txt) :', inconnus));
 
   if (donnees.mots.length < 4) constats.push(constat('attention', `Seulement ${donnees.mots.length} mots : il en faut au moins 4.`));
 

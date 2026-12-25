@@ -1,14 +1,15 @@
 // Page d'un chapitre : en-tête, trois rubriques, conseil aux parents.
 // Adresse : chapitre.html?langue=nl&annee=p3&chapitre=kleuren&rubrique=decouvre
-import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser } from './donnees.js?v=6eb07def';
-import { parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=6eb07def';
-import { afficherDecouvre } from './cartes.js?v=6eb07def';
-import { afficherExercices } from './exercices.js?v=6eb07def';
-import { avatar, chargerAvatar } from './avatar.js?v=6eb07def';
-import { afficherJeux, contenuJeux, jeuxPossibles } from './jeux.js?v=6eb07def';
-import { afficherComprends } from './comprends.js?v=6eb07def';
-import { chargerVacances } from './flammes.js?v=6eb07def';
-import { habiller } from './saisons.js?v=6eb07def';
+import { lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, puiser } from './donnees.js?v=1c477f7f';
+import { parametre, couleur, el, icone, encadreErreurs } from './outils.js?v=1c477f7f';
+import { afficherDecouvre } from './cartes.js?v=1c477f7f';
+import { afficherExercices } from './exercices.js?v=1c477f7f';
+import { avatar, chargerAvatar } from './avatar.js?v=1c477f7f';
+import { afficherJeux, contenuJeux, jeuxPossibles } from './jeux.js?v=1c477f7f';
+import { afficherComprends } from './comprends.js?v=1c477f7f';
+import { chargerVacances } from './flammes.js?v=1c477f7f';
+import { blocJeSais } from './je-sais.js?v=1c477f7f';
+import { habiller } from './saisons.js?v=1c477f7f';
 
 const RUBRIQUES = [
   { id: 'comprends', nom: 'Je comprends', icone: 'ampoule' }, // grammaire (v1.65) : seulement avec une section [explication]
@@ -55,6 +56,8 @@ function afficherRubrique(donnees, jeux) {
 function afficherExtras(donnees) {
   // « Je joue » : ni conseil, ni pied de page (demande de l'enseignant du 2026-11-09).
   if (rubrique.id === 'joue') { document.querySelector('.pied').hidden = true; return; }
+  document.getElementById('conseil').before(blocJeSais(donnees.jeSais, `${langue}/${annee}/${chapitre}`,
+    `chapitre.html?langue=${langue}&annee=${annee}&chapitre=${chapitre}`, rubrique.id === 'verifie'));
   if (donnees.note_parents) {
     document.getElementById('note-parents').textContent = donnees.note_parents;
     document.getElementById('conseil').hidden = false;

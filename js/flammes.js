@@ -3,10 +3,10 @@
 // manqué se rattrape jusqu'au jour de semaine suivant compris, en finissant deux chapitres différents le même jour.
 // Vacances et jours fériés (contenu/vacances.txt) : comme le week-end (décision du 2026-11-21, faite le 2026-12-23).
 // Seule mémoire du site (cahier §2 et §10) : gardée sur l'appareil, jamais envoyée. Navigateur qui refuse : rien ne s'affiche.
-import { el, icone, parametre } from './outils.js?v=6eb07def';
-import { fete } from './exercices.js?v=6eb07def'; // pluie d'étoiles des paliers
-import { chargerTexte, lireVacances } from './donnees.js?v=6eb07def';
-import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=6eb07def'; // récompenses du héros (§7.12)
+import { el, icone, parametre } from './outils.js?v=1c477f7f';
+import { fete } from './exercices.js?v=1c477f7f'; // pluie d'étoiles des paliers
+import { chargerTexte, lireVacances } from './donnees.js?v=1c477f7f';
+import { PIECES, RECOMPENSES, choixDe, lireHeros, garderHeros, dessinerHeros, dessinerDecor } from './heros.js?v=1c477f7f'; // récompenses du héros (§7.12)
 
 const CLE = 'flammes';
 const JOURS = ['lu', 'ma', 'me', 'je', 've', 'sa', 'di'];

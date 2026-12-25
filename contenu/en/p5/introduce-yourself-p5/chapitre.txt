@@ -226,3 +226,34 @@ order-2 | I / am / ... / years / old. | intro-p3 | German
 order-3 | My / birthday / is / on / ... | intro-p6 | Belgium
 order-4 | My / phone / number / is / ... | intro-p9 | Chinese
 order-5 | I / live / in / ... | intro-p7 | English
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+order-6 | My / first / name / is / ... | intro-p1 | live
+order-7 | My / surname / is / ... | intro-p2 | speak
+order-8 | My / address / is / ... | intro-p8 | speak
+order-9 | I / live / in / Belgium. | | English
+order-10 | I / speak / French / at / home. | | France
+order-11 | I / speak / Dutch / at / school. | | the Netherlands
+order-12 | I / learn / English / at / school. | | Germany
+order-13 | I / have / two / brothers. | | Germany
+order-14 | I / have / a / brother / and / a / sister. | | China
+order-15 | I / am / eleven / years / old. | | Spain
+order-16 | I / am / from / France. | | French
+order-17 | My / birthday / is / in / July. | | Monday
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | The flag (= le drapeau) of Belgium is black, yellow and red. | Le drapeau de la Belgique est noir, jaune et rouge. | belgium
+dessin-2 | The flag (= le drapeau) of France is blue, white and red. | Le drapeau de la France est bleu, blanc et rouge. | france
+dessin-3 | The flag (= le drapeau) of the Netherlands is red, white and blue. | Le drapeau des Pays-Bas est rouge, blanc et bleu. | netherlands
+dessin-4 | The flag (= le drapeau) of Germany is black, red and yellow. | Le drapeau de l'Allemagne est noir, rouge et jaune. | germany
+dessin-5 | The flag (= le drapeau) of Spain is red and yellow. | Le drapeau de l'Espagne est rouge et jaune. | spain
+dessin-6 | The flag (= le drapeau) of China is red and yellow. | Le drapeau de la Chine est rouge et jaune. | china
+dessin-7 | I am a boy. | Je suis un garçon. | personne: coiffure=courts, cheveux=bruns
+dessin-8 | I am a girl. | Je suis une fille. | personne: coiffure=longs, cheveux=blonds, t-shirt=pink
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais me présenter. | decouvre
+sais-2 | Je sais dire où j'habite. | entraine/ordre
+sais-3 | Je sais écrire une date que j'entends. | entraine/dictees

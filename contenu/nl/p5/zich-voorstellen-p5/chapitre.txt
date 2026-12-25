@@ -52,3 +52,36 @@ zin-2 | Ik / ben / geboren / in / ... | voorstel-p5 | Engels
 zin-3 | Ik / leer / Nederlands / op / school. | voorstel-p9 | België
 zin-4 | Ik / ben / ... / jaar / oud. | voorstel-p3 | China
 zin-5 | Ik / heb / ... / broers/zussen. | voorstel-p8 | Duits
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+zin-6 | Mijn / familienaam / is / ... | voorstel-p2 | spreek
+zin-7 | Ik / ben / een / jongen/meisje. | voorstel-p4 | Spaans
+zin-8 | Ik / verjaar / op / ... | voorstel-p6 | Nederland
+zin-9 | Ik / woon / in / België. | | Engels
+zin-10 | Ik / spreek / Frans / thuis. | | Frankrijk
+zin-11 | Ik / spreek / Nederlands / op / school. | | Nederland
+zin-12 | Ik / leer / Engels / op / school. | | Duitsland
+zin-13 | Ik / heb / twee / broers. | | Duits
+zin-14 | Ik / heb / een / broer / en / een / zus. | | China
+zin-15 | Ik / ben / elf / jaar / oud. | | Spanje
+zin-16 | Ik / ben / geboren / in / Frankrijk. | | Frans
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | De vlag (= le drapeau) van België is zwart, geel en rood. | Le drapeau de la Belgique est noir, jaune et rouge. | belgie
+dessin-2 | De vlag (= le drapeau) van Frankrijk is blauw, wit en rood. | Le drapeau de la France est bleu, blanc et rouge. | frankrijk
+dessin-3 | De vlag (= le drapeau) van Nederland is rood, wit en blauw. | Le drapeau des Pays-Bas est rouge, blanc et bleu. | nederland
+dessin-4 | De vlag (= le drapeau) van Duitsland is zwart, rood en geel. | Le drapeau de l'Allemagne est noir, rouge et jaune. | duitsland
+dessin-5 | De vlag (= le drapeau) van Spanje is rood en geel. | Le drapeau de l'Espagne est rouge et jaune. | spanje
+dessin-6 | De vlag (= le drapeau) van China is rood en geel. | Le drapeau de la Chine est rouge et jaune. | china
+dessin-7 | Ik ben een jongen. | Je suis un garçon. | personne: coiffure=courts, cheveux=bruns
+dessin-8 | Ik ben een meisje. | Je suis une fille. | personne: coiffure=longs, cheveux=blonds, t-shirt=pink
+dessin-9 | Ik heb twee broers. | J'ai deux frères. | personne: coiffure=courts, cheveux=bruns, taille=grande + personne: coiffure=hérissés, cheveux=bruns, t-shirt=green, taille=petite
+dessin-10 | Ik heb twee zussen. | J'ai deux sœurs. | personne: coiffure=longs, cheveux=roux, t-shirt=yellow + personne: coiffure=couettes, cheveux=roux, t-shirt=purple, taille=petite
+dessin-11 | Ik heb een broer en een zus. | J'ai un frère et une sœur. | personne: coiffure=courts, cheveux=noirs + personne: coiffure=longs, cheveux=noirs, t-shirt=orange
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais me présenter. | decouvre
+sais-2 | Je sais dire quelle langue je parle. | entraine/ordre
+sais-3 | Je sais nommer sept pays. | entraine

@@ -1,7 +1,7 @@
 // Page enseignant de l'escape game anglais P3 (copie de escape-noel/maitre.js, 2026-12-14) : solutions, codes, remise à zéro, mode d'emploi. Protégée par un simple code PIN.
-import { el } from '../js/outils.js?v=6eb07def';
-import { DONNEES as D } from './donnees.js?v=6eb07def';
-import { saisieCode, effacer, lire, etoile, getal, reponses, etapes } from './commun.js?v=6eb07def';
+import { el } from '../js/outils.js?v=1c477f7f';
+import { DONNEES as D } from './donnees.js?v=1c477f7f';
+import { saisieCode, effacer, lire, etoile, getal, reponses, etapes } from './commun.js?v=1c477f7f';
 
 const main = document.querySelector('main');
 

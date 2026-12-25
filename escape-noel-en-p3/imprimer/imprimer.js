@@ -1,11 +1,11 @@
 // Pages à imprimer de l'escape game anglais P3 (copie de escape-noel/imprimer/imprimer.js, 2026-12-14 ; version longue seulement). Une seule page HTML par feuille ;
 // <body data-page="…"> dit laquelle construire. Tout vient de ../donnees.js : rien à changer ici.
-import { el } from '../../js/outils.js?v=6eb07def';
-import { DONNEES as D } from '../donnees.js?v=6eb07def';
-import { etoile, svg, etape, getal, reponses, etapes, etoilesJeu, bericht, objetsAtelier } from '../commun.js?v=6eb07def';
-import { enfant, renne, sapinBoules, coffre } from '../../escape-noel/dessins.js?v=6eb07def';
-import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=6eb07def';
-import { TRAIT, caseVide, feuilleSimple, feuille, titre, fleche } from '../../escape-noel/imprimer/decor.js?v=6eb07def';
+import { el } from '../../js/outils.js?v=1c477f7f';
+import { DONNEES as D } from '../donnees.js?v=1c477f7f';
+import { etoile, svg, etape, getal, reponses, etapes, etoilesJeu, bericht, objetsAtelier } from '../commun.js?v=1c477f7f';
+import { enfant, renne, sapinBoules, coffre } from '../../escape-noel/dessins.js?v=1c477f7f';
+import { cheminQR } from '../../escape-noel/imprimer/qr.js?v=1c477f7f';
+import { TRAIT, caseVide, feuilleSimple, feuille, titre, fleche } from '../../escape-noel/imprimer/decor.js?v=1c477f7f';
 
 // Version courte (30 à 40 minutes, demandée le 2026-12-13) : « ?court=1 » à l'adresse de la page (qr, dossiers, solutions, sterrenkaart).
 const COURT = new URLSearchParams(location.search).get('court') === '1';

@@ -2,12 +2,12 @@
 // groupe de lettres difficile (ij, ui, sh, th…) ; l'enfant choisit la pièce qui manque parmi 3 boutons
 // (4 en version difficile, avec deux trous). Chaque mot réussi répare un morceau de l'objet (robot et objet : choix du 2026-11-09). 6 mots par partie.
 // Sans son (?muet=1) : l'indice et le mot à trous suffisent ; le mot entier n'est jamais montré avant la réponse.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon, fichiersPresents, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel, chercherFichiers } from './cartes.js?v=6eb07def';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon, fichiersPresents, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel, chercherFichiers } from './cartes.js?v=1c477f7f';
+import { melanger, neufs, noter, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 export const MANCHES = 6;
 
@@ -205,7 +205,7 @@ function objet({ src, haut }, n, nouveau = false) {
 }
 
 if (typeof document !== 'undefined' && !document.querySelector('link[href*="jeu-robot.css"]')) {
-  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-robot.css?v=6eb07def' }));
+  document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-robot.css?v=1c477f7f' }));
 }
 
 // L'indice : le texte de remplacement donne le français, jamais le mot à trouver.
@@ -228,7 +228,7 @@ async function lancer(zone, contenu, difficile) {
   }
   const connus = new Set(tous.map((m) => nettoyer(m.mot))); // un leurre ne forme aucun de ces mots
   const mots = motsUtilisables(tous, langue, difficile, connus);
-  const plan = [...melanger(mots.filter((m) => contenu.mots.includes(m))), ...melanger(mots.filter((m) => !contenu.mots.includes(m)))].slice(0, MANCHES);
+  const plan = noter([...neufs(mots.filter((m) => contenu.mots.includes(m))), ...neufs(mots.filter((m) => !contenu.mots.includes(m)))].slice(0, MANCHES));
   const src = await choisirObjet(contenu, plan);
   let pieces = 0;
   let premierCoup = 0;

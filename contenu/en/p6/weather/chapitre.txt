@@ -74,3 +74,41 @@ order-4 | There / is / fog / this / morning. | weather-p5 | foggy
 order-5 | It / will / snow / tomorrow. | weather-p6 | cloudy
 order-6 | It / is / going / to / rain. | weather-p7 | windy
 order-7 | There / will / be / a / storm. | weather-p8 | stormy
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+order-8 | It / is / cloudy / and / cold. | weather-p2 | snow
+order-9 | It / is / a / windy / day. | weather-p9 | wind
+order-10 | There / is / thunder / and / lightning. | weather-p10 | stormy
+order-11 | It / is / snowing. | | cloud
+order-12 | It / is / warm / and / sunny. | | sun
+order-13 | It / will / rain / tomorrow. | | rainy
+order-14 | It / is / going / to / snow. | | foggy
+order-15 | There / will / be / a / thunderstorm / tomorrow. | | windy
+order-16 | There / is / frost / this / morning. | | cold
+order-17 | I / can / see / the sun / and / a cloud. | | misty
+order-18 | Is / it / raining / today? | | rain
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | It is sunny. | Il y a du soleil. | sun
+dessin-2 | It is cloudy. | Il fait nuageux. | cloud
+dessin-3 | It is raining. | Il pleut. | rain
+dessin-4 | It is snowing. | Il neige. | snow
+dessin-5 | The wind is blowing. | Le vent souffle. | wind
+dessin-6 | There is fog this morning. | Il y a du brouillard ce matin. | fog
+dessin-7 | There is lightning. | Il y a des éclairs. | lightning
+dessin-8 | There is a thunderstorm. | Il y a un orage. | thunderstorm
+dessin-9 | There will be a storm. | Il y aura une tempête. | storm
+dessin-10 | It is sunny and windy. | Il y a du soleil et du vent. | sun + wind
+dessin-11 | It is cloudy and windy. | Il fait nuageux et il y a du vent. | cloud + wind
+dessin-12 | It is windy and rainy. | Il y a du vent et de la pluie. | wind + rain
+dessin-13 | I can see the sun and a cloud. | Je vois le soleil et un nuage. | sun + cloud
+dessin-14 | It is partly cloudy. | Il fait partiellement nuageux. | sun + cloud
+dessin-15 | There is snow and wind. | Il y a de la neige et du vent. | snow + wind
+dessin-16 | There is rain and lightning. | Il y a de la pluie et des éclairs. | rain + lightning
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire le temps qu'il fait. | decouvre
+sais-2 | Je sais dire le temps qu'il fera demain. | entraine/ordre
+sais-3 | Je sais nommer le vent, la neige et l'orage. | entraine

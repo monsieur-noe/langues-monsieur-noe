@@ -3,12 +3,12 @@
 // en fondu (une demi-seconde, une seule fois) : l'enfant choisit le mot qui manque parmi 3 (P3) ou 4 mots.
 // Leurres : des mots du chapitre absents de la manche (choixDessins). Essais sans limite ; après deux erreurs, la bonne réponse est entourée.
 // Version sans son (?muet=1) : les mots restent écrits, aucun haut-parleur.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel } from './cartes.js?v=6eb07def';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel, coupures } from './cartes.js?v=1c477f7f';
+import { melanger, tirer, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 const DESSINS = 5;
 const MANCHES = 6;
@@ -26,7 +26,7 @@ export function motsDessines(mots) {
 
 // Les manches : un mot qui disparaît (jamais deux fois le même) et les autres dessins, à des places tirées au hasard.
 export function planDessins(mots, manches = MANCHES, dessins = DESSINS) {
-  return melanger(mots).slice(0, manches).map((cache) => {
+  return tirer(mots, Math.min(manches, mots.length)).map((cache) => {
     const montres = melanger([cache, ...melanger(mots.filter((m) => m !== cache)).slice(0, dessins - 1)]);
     return { cache, montres };
   });
@@ -63,7 +63,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-dessin-disparu.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-dessin-disparu.css?v=6eb07def' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-dessin-disparu.css?v=1c477f7f' }));
   }
 }
 
@@ -84,7 +84,7 @@ function manche({ cache, montres }, ctx, rang, total, fin) {
   // Phase 1 : chaque case est un bouton qui dit son mot (avec son) ; sans son, rien à toucher.
   const cases = montres.map((m) => {
     const contenu = [el('span', { class: 'dessin-dd' }, visuel(m, m.ind, langue), el('span', { class: 'vide-dd', 'aria-hidden': 'true' }, '?')),
-      el('span', { class: 'mot mot-dd', lang: langue }, m.mot)];
+      el('span', { class: 'mot mot-dd', lang: langue }, coupures(m.mot, langue))];
     contenu[0].querySelector('img')?.setAttribute('loading', 'eager'); // toutes les images prêtes avant le « Je suis prêt »
     const c = lecteurs.get(m) ? el('button', { type: 'button', class: 'case-dd' }, ...contenu) : el('div', { class: 'case-dd' }, ...contenu);
     if (lecteurs.get(m)) c.addEventListener('click', () => { rejouer(c, 'bond-dd'); lecteurs.get(m).jouer(); });

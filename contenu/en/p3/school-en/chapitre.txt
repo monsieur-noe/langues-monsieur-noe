@@ -64,3 +64,46 @@ sentence-2 | My / schoolbag / is / blue. | school-en-p3 | pencil case
 sentence-3 | I / have / a / red / rubber. | school-en-p5 | ruler
 sentence-4 | There / is / a / cupboard. | school-en-p8 | chair
 sentence-5 | There / are / three / windows. | school-en-p9 | door
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+sentence-6 | Can / I / have / your / scissors? | school-en-p2 | rubber
+sentence-7 | My / pencil case / is / big. | school-en-p4 | book
+sentence-8 | My / ruler / is / yellow. | school-en-p6 | marker
+sentence-9 | The / board / is / green. | school-en-p7 | window
+sentence-10 | The / door / is / green. | | scissors
+sentence-11 | I / have / a / red / book. | | binder
+sentence-12 | There / are / two / green / chairs. | | table
+sentence-13 | There / are / three / red / books. | | rubber
+sentence-14 | Can / I / have / your / pencil? | | pencil sharpener
+sentence-15 | The / clock / is / red. | | cupboard
+sentence-16 | I / have / a / green / glue stick. | | ruler
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | My schoolbag is blue. | Mon cartable est bleu. | schoolbag=blue
+dessin-2 | I have a red rubber. | J'ai une gomme rouge. | rubber=red
+dessin-3 | My ruler is yellow. | Ma latte est jaune. | ruler=yellow
+dessin-4 | The board is green. | Le tableau est vert. | board=green
+dessin-5 | There is a brown cupboard. | Il y a une armoire brune. | cupboard=brown
+dessin-6 | There are three windows. | Il y a trois fenêtres. | window + window + window
+dessin-7 | My pencil case is purple. | Mon plumier est mauve. | pencil-case=purple
+dessin-8 | I have a black binder. | J'ai un classeur noir. | binder=black
+dessin-9 | The door is red. | La porte est rouge. | door=red
+dessin-10 | I have a blue book. | J'ai un livre bleu. | book=blue
+dessin-11 | I have orange scissors. | J'ai des ciseaux orange. | scissors=orange
+dessin-12 | My glue stick is pink. | Mon bâton de colle est rose. | glue-stick=pink
+dessin-13 | The school is yellow. | L'école est jaune. | school=yellow
+dessin-14 | The table is brown. The chair is red. | La table est brune. La chaise est rouge. | table=brown + chair=red
+dessin-15 | The teacher's desk is grey. The clock is blue. | Le bureau est gris. L'horloge est bleue. | teachers-desk=gray + clock=blue
+dessin-16 | I have a yellow pencil and a pink rubber. | J'ai un crayon jaune et une gomme rose. | pencil=yellow + rubber=pink
+dessin-17 | I have a red ruler and a blue pen. | J'ai une latte rouge et un stylo bleu. | ruler=red + pen=blue
+dessin-18 | I have a purple marker and a green pencil sharpener. | J'ai un marqueur mauve et un taille-crayon vert. | marker=purple + pencil-sharpener=green
+dessin-19 | There are two green chairs. | Il y a deux chaises vertes. | chair=green + chair=green
+dessin-20 | There are three red books. | Il y a trois livres rouges. | book=red + book=red + book=red
+dessin-21 | There are three coloured pencils: red, yellow and blue. | Il y a trois crayons de couleur : rouge, jaune et bleu. | coloured-pencil=red + coloured-pencil=yellow + coloured-pencil=blue
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais nommer ce qu'il y a dans mon cartable. | decouvre
+sais-2 | Je sais demander un objet à un ami. | entraine/ordre
+sais-3 | Je sais dire la couleur de mes affaires. | joue/dessine

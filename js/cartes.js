@@ -1,10 +1,10 @@
 // Rubrique « Je découvre » : les cartes des mots (une à la fois), puis les phrases et les pistes à écouter.
 // Une carte a deux faces : le « mot » néerlandais (avec son haut-parleur) et son « indice »
 // (image, carré de couleur, texte en grand, ou à défaut le français). Cahier 7.3.
-import { el, icone, LANGUES } from './outils.js?v=6eb07def';
-import { couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { melanger, lienSuite } from './exercices.js?v=6eb07def';
+import { el, icone, LANGUES } from './outils.js?v=1c477f7f';
+import { couleurIndice, fichiersPresents, cheminSon } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { melanger, lienSuite } from './exercices.js?v=1c477f7f';
 
 export function cheminImage(mot, dossier) {
   return `${mot.dossier || dossier}images/${mot.image || `${mot.id}.png`}`;
@@ -32,6 +32,42 @@ function carre(fond, nom, langue) {
   return c;
 }
 
+// Points de coupure possibles (trait d'union « discret », U+00AD) entre syllabes, pour qu'un nom long passe sur
+// deux lignes sur un petit téléphone sans réduire le texte sous 20 px. Règle simple : entre deux voyelles,
+// on coupe avant la dernière consonne (boe-ken-tas, pen-nen-zak, vlieg-tuig), mais avant « st » ou « sch » (plak-stift, kap-stok).
+// Jamais une seule lettre seule en bout de ligne ; le navigateur ne coupe que si le mot ne tient pas.
+const VOYELLE = /[aeiouyàâäéèêëïîôöüû]/i;
+// Anglais : les coupures ne se devinent pas, liste des mots longs du site (dictionnaire Oxford).
+const ANGLAIS = ['ap-pe-tizer', 'bad-min-ton', 'basket-ball', 'break-fast', 'cauli-flower', 'choc-olate', 'class-room', 'favour-ite', 'eight-eenth', 'fif-teenth', 'four-teenth', 'nine-teenth', 'seven-teenth', 'six-teenth', 'thir-teenth', 'thir-tieth', 'twen-tieth', 'seven-teen', 'grand-father', 'grand-mother', 'grand-parents', 'green-grocer', 'heli-copter', 'light-ning', 'motor-cycle', 'Nether-lands', 'school-bag', 'Septem-ber', 'sharp-ener', 'step-father', 'step-mother', 'straw-berry', 'super-market', 'thunder-storm', 'volley-ball', 'Wednes-day', 'cup-board', 'col-oured', 'six-teen', 'fif-teen', 'four-teen', 'thir-teen', 'nine-teen', 'eight-een', 'Febru-ary', 'Novem-ber', 'Decem-ber', 'Satur-day', 'Thurs-day', 'trou-sers', 'scis-sors', 'bis-cuits', 'foot-ball', 'base-ball', 'teach-er', 'butch-er'];
+export function coupures(mot, langue = 'nl') {
+  if (langue === 'en') return ANGLAIS.reduce((m, a) => m.replace(a.replaceAll('-', ''), a.replaceAll('-', '\u00ad')), mot);
+  if (langue !== 'nl' && langue !== 'fr') return mot; // règle du néerlandais et du français 
+  const nombre = langue === 'nl' && mot.match(/^(.+)(en|ën)(.+)(tig)$/); // negen-en-veer-tig, drie-ën-twin-tig
+  if (nombre) return nombre.slice(1).join('\u00ad');
+  const groupes = mot.match(/[aeiouyàâäéèêëïîôöüû]+|[^aeiouyàâäéèêëïîôöüû]+/gi) || [mot];
+  let sortie = '';
+  let lettres = 0;
+  let lues = 0;
+  const suite = (k) => mot.slice(k).match(/^[^\s'’.-]*/)[0].length;
+  groupes.forEach((g, k) => {
+    const entre = k > 0 && k < groupes.length - 1 && !VOYELLE.test(g) && /^[a-z]+$/i.test(g);
+    const position = lues;
+    lues += g.length;
+    if (!entre) { sortie += g; lettres = /[\s'’-]/.test(g) ? g.length - 1 - Math.max(...[' ', "'", '’', '-'].map((x) => g.lastIndexOf(x))) : lettres + g.length; return; }
+    let coupe = g.length - 1;
+    const fin = g.toLowerCase();
+    if (g.length >= 3 && fin.endsWith('sch')) coupe = g.length - 3;
+    else if (langue === 'nl' ? g.length >= 3 && fin.endsWith('st') : /(?:gn|ph|th)$/.test(fin)) coupe = g.length - 2;
+    else if (/(?:[bcdfgkptv]r|[bcfgkp]l|ch)$/.test(fin)) coupe = g.length - 2; // ge-kruld, mer-cre-di
+    const avant = lettres + coupe; // lettres du mot avant la coupure (« 's avonds » : on compte depuis « avonds »)
+    const apres = suite(position + coupe);
+    const ok = avant >= 2 && apres >= 2;
+    sortie += ok ? `${g.slice(0, coupe)}­${g.slice(coupe)}` : g;
+    lettres += g.length;
+  });
+  return sortie;
+}
+
 // Face « mot » : le mot néerlandais et son bouton d'écoute, rien d'autre (ni couleur, ni image).
 function faceMot(mot, langue, son) {
   return el('div', { class: 'face' }, el('span', { class: 'mot', lang: langue }, mot.mot), son);
@@ -47,7 +83,7 @@ export function visuel(mot, ind, langue, question = false) {
   if (ind.type === 'image') return el('img', { class: 'image', src: ind.src, alt: nom, lang, loading: 'lazy' });
   if (ind.type === 'couleur') return carre(ind.fond, nom, lang);
   if (ind.type === 'texte') return el('span', { class: ind.texte.length <= 3 ? 'tuile court' : 'tuile' }, ind.texte);
-  return el('span', { class: 'francais' }, ind.texte);
+  return el('span', { class: 'francais' }, coupures(ind.texte, 'fr'));
 }
 
 // Face « indice » : seulement ce qui représente le mot, jamais le mot lui-même.

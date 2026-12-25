@@ -1,8 +1,8 @@
 // Rubrique « Je comprends » (v1.65, chapitres de grammaire) : l'explication de la section [explication],
 // avant « Je découvre ». Titres, petits textes, tableaux, exemples à écouter et astuces.
-import { el, icone } from './outils.js?v=6eb07def';
-import { fichiersPresents, cheminSon } from './donnees.js?v=6eb07def';
-import { creerLecteur } from './audio.js?v=6eb07def';
+import { el, icone } from './outils.js?v=1c477f7f';
+import { fichiersPresents, cheminSon } from './donnees.js?v=1c477f7f';
+import { creerLecteur } from './audio.js?v=1c477f7f';
 
 // Mots mis en couleur (ligne « en_couleur: am, is, are ») : une couleur par mot de la liste ;
 // « -ing » colore tout mot qui finit ainsi ; « open/close/run » : plusieurs mots d'une même couleur.
@@ -44,7 +44,8 @@ export async function afficherComprends(zone, donnees, dossier, langue) {
       // « image:love.svg » : un dessin du dossier images/ du chapitre (smileys), décoratif : la case voisine dit la même chose.
       const cellule = (x) => el('td', {}, ...(x.startsWith('image:')
         ? [el('img', { class: 'dessin-tableau', src: `${dossier}images/${x.slice(6).trim()}`, alt: '' })] : c(x)));
-      parties.push(el('div', { class: 'tableau-comprends' }, el('table', {},
+      // Petit écran : un tableau large défile dans son cadre, aussi au clavier (tabindex).
+      parties.push(el('div', { class: 'tableau-comprends', tabindex: '0', role: 'region', 'aria-label': `Tableau : ${tete.join(', ')}` }, el('table', {},
         el('thead', {}, el('tr', {}, ...tete.map((x) => el('th', { scope: 'col' }, x)))),
         el('tbody', {}, ...corps.map((r) => el('tr', {}, ...r.map(cellule)))))));
     }

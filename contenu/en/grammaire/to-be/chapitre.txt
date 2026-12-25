@@ -96,6 +96,19 @@ order-3 | He / is / from / Germany. | tobe-p3 | are
 order-4 | She / is / from / Spain. | tobe-p4 | am
 order-5 | We / are / from / China. | tobe-p5 | is
 order-6 | They / are / from / France. | tobe-p6 | is
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+order-7 | It / is / a / cat. | tobe-p7 | are
+order-8 | Are / you / from / Belgium? | | is
+order-9 | Is / he / from / Spain? | | am
+order-10 | Are / they / from / China? | | is
+order-11 | Is / she / tall? | | are
+order-12 | Yes, / she / is. | | are
+order-13 | I / am / tall. | | is
+order-14 | My / mum / is / tall. | | are
+order-15 | My / friends / are / from / France. | | is
+order-16 | The / dog / is / black. | | are
+order-17 | We / are / friends. | | am
 
 [tri]
 # POUR CLAUDE CODE : nouveau jeu « Je trie ». Trois boîtes : am, is, are.
@@ -112,6 +125,17 @@ sort-7 | we | are
 sort-8 | my friends | are
 sort-9 | the cats | are
 sort-10 | they | are
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+sort-11 | he | is
+sort-12 | it | is
+sort-13 | my sister | is
+sort-14 | my brother | is
+sort-15 | the cat | is
+sort-16 | my parents | are
+sort-17 | my sisters | are
+sort-18 | the dogs | are
+sort-19 | Tom and Emma | are
+sort-20 | my friend and I | are
 
 [pronoms]
 # POUR CLAUDE CODE : nouveau jeu « Je remplace par le pronom ».
@@ -125,6 +149,21 @@ pronoun-3 | The dog is black. | The dog | It | He, She, They
 pronoun-4 | My friends are from France. | My friends | They | He, She, It
 pronoun-5 | My sister and I are tall. | My sister and I | We | They, He, She
 pronoun-6 | The cat is white. | The cat | It | He, She, We
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+pronoun-7 | My sister is from Belgium. | My sister | She | He, It, They
+pronoun-8 | My brother is tall. | My brother | He | She, It, We
+pronoun-9 | My parents are from Spain. | My parents | They | We, He, She
+pronoun-10 | Emma is my friend. | Emma | She | He, It, We
+pronoun-11 | Tom is from Germany. | Tom | He | She, It, They
+pronoun-12 | Tom and Emma are tall. | Tom and Emma | They | We, He, She
+pronoun-13 | My friend and I are from Belgium. | My friend and I | We | They, He, She
+pronoun-14 | The dogs are black. | The dogs | They | It, We, He
+pronoun-15 | My dad and I are tall. | My dad and I | We | They, He, It
+pronoun-16 | The cats are white. | The cats | They | It, He, We
+pronoun-17 | The book is red. | The book | It | He, She, They
+pronoun-18 | Emma and I are friends. | Emma and I | We | They, She, It
+pronoun-19 | My mum and my dad are from China. | My mum and my dad | They | We, He, She
+pronoun-20 | The bus is yellow. | The bus | It | He, She, We
 
 [paires]
 # POUR CLAUDE CODE : nouveau « Memory des paires » dans « Je joue ».
@@ -138,3 +177,17 @@ pair-4 | she | is
 pair-5 | it | is
 pair-6 | we | are
 pair-7 | they | are
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+pair-8 | my mum | is
+pair-9 | my dad | is
+pair-10 | the dog | is
+pair-11 | Emma | is
+pair-12 | my friends | are
+pair-13 | the cats | are
+pair-14 | Tom and Emma | are
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire « je suis » et « tu es ». | comprends
+sais-2 | Je sais choisir am, is ou are. | entraine/tri
+sais-3 | Je sais mettre la phrase en ordre. | entraine/ordre

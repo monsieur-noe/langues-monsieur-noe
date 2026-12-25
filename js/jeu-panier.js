@@ -2,13 +2,13 @@
 // un étal de 9 dessins ; l'enfant touche les dessins de la liste pour remplir son panier, dans n'importe quel ordre.
 // Avec son : la liste part au toucher du bouton « Écoute » (jamais seule, cahier 9), mots joués à la suite par un seul lecteur.
 // Sans son (cahier 7.10) : la liste est écrite en gras et reste visible ; « Cacher la liste » rend le jeu plus difficile.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel } from './cartes.js?v=6eb07def';
-import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
-import { motsDuLoto } from './jeu-loto.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel } from './cartes.js?v=1c477f7f';
+import { melanger, neufs, noter, bilanEntraine, compteur, bravo } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
+import { motsDuLoto } from './jeu-loto.js?v=1c477f7f';
 
 export const MANCHES = [2, 2, 3, 3, 4, 4];
 const ETAL = 9;
@@ -20,10 +20,11 @@ export function planPanier(pool) {
   return MANCHES.map((n) => {
     const liste = [];
     while (liste.length < n) {
-      if (!file.length) file = melanger(pool);
+      if (!file.length) file = neufs(pool);
       const k = file.findIndex((m) => !liste.includes(m));
       liste.push(...file.splice(k, 1));
     }
+    noter(liste);
     const autres = melanger(pool.filter((m) => !liste.includes(m))).slice(0, ETAL - n);
     return { liste, etal: melanger([...liste, ...autres]) };
   });
@@ -81,7 +82,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-panier.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-panier.css?v=6eb07def' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-panier.css?v=1c477f7f' }));
   }
 }
 

@@ -2,13 +2,13 @@
 // les lettres du mot, mélangées, sont de gros boutons à toucher dans le bon ordre. Au-delà de 8 lettres,
 // des morceaux de mot remplacent les lettres. Version difficile : 2 lettres (ou morceaux) en trop.
 // Version sans son (?muet=1) : l'indice seul, jamais le mot écrit (c'est la réponse), pas de haut-parleur.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel } from './cartes.js?v=6eb07def';
-import { melanger, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=6eb07def';
-import { desordre } from './ordre.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel } from './cartes.js?v=1c477f7f';
+import { melanger, tirer, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=1c477f7f';
+import { desordre } from './ordre.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 const MANCHES = 6;
 const LONG = 8; // au-delà, des morceaux au lieu des lettres
@@ -122,7 +122,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-mot-en-pieces.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mot-en-pieces.css?v=6eb07def' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mot-en-pieces.css?v=1c477f7f' }));
   }
 }
 
@@ -225,7 +225,7 @@ function manche(zone, item, autres, difficile, contenu, rang, total, fin) {
 
 function partie(zone, contenu, difficile) {
   const pool = motsUtilisables(contenu.mots);
-  const plan = melanger(pool).slice(0, MANCHES);
+  const plan = tirer(pool, Math.min(MANCHES, pool.length), (x) => x.m);
   let rang = 0;
   const suivant = () => {
     rang += 1;

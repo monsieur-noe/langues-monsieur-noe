@@ -2,11 +2,11 @@
 // (4 sur grand écran), de gauche à droite ou de haut en bas. Au-dessus, leurs indices (dessin, couleur, chiffre
 // ou français), jamais le mot écrit. On touche la première puis la dernière lettre d'un mot. 3 grilles par partie.
 // Version sans son (?muet=1) : mêmes indices, sans haut-parleur. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { melanger, bilanEntraine, bravo, compteur, fete } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { neufs, noter, bilanEntraine, bravo, compteur, fete } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 const GRILLES = 3; // grilles par partie
 // Téléphone : 5 × 5, 3 mots de 3 à 5 lettres. Grand écran (tablette, ordinateur) : 6 × 6, 4 mots jusqu'à 6 lettres.
@@ -35,7 +35,7 @@ export function motsAdmis(mots, max = 5) {
 // Les mots d'une grille : d'abord ceux pas encore sortis dans la partie, jamais deux fois le même indice,
 // et jamais un mot contenu dans un autre (« short » dans « shorts » : deux réponses au même endroit).
 export function choisirMots(pool, nb, sortis = new Set()) {
-  const ordre = [...melanger(pool.filter((m) => !sortis.has(m))), ...melanger(pool.filter((m) => sortis.has(m)))];
+  const ordre = [...neufs(pool.filter((m) => !sortis.has(m))), ...neufs(pool.filter((m) => sortis.has(m)))];
   const choisis = [];
   for (const m of ordre) {
     if (choisis.length === nb) break;
@@ -113,7 +113,7 @@ function lancer(zone, contenu, rang = 1, sortis = new Set()) {
     if (k) choisis = choisirMots(pool, k < 4 ? format.nb : Math.max(2, format.nb - 1), sortis);
     grille = fabriquerGrille(choisis.map((m) => motCache(m.mot)), format.taille, langue, pool.map((m) => motCache(m.mot)));
   }
-  choisis.forEach((m) => sortis.add(m));
+  noter(choisis).forEach((m) => sortis.add(m));
   const { taille } = format;
   const trouves = new Set();
   let premiere = null; // case touchée en premier : [ligne, colonne]
@@ -237,7 +237,7 @@ if (typeof document !== 'undefined') {
     sprite.append(s);
   }
   if (!document.querySelector('link[href*="jeu-mots-caches.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mots-caches.css?v=6eb07def' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-mots-caches.css?v=1c477f7f' }));
   }
 }
 

@@ -96,6 +96,18 @@ order-3 | Write / your / name. | imp-p6 | to
 order-4 | Don't / run / in the classroom. | imp-n1 | not
 order-5 | Don't / eat / in class. | imp-n4 | not
 order-6 | Don't / touch / my pen. | imp-n5 | not
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+order-7 | Listen / to / me. | imp-p2 | not
+order-8 | Close / the door. | imp-p3 | to
+order-9 | Sit / down, / please. | imp-p4 | to
+order-10 | Don't / talk / now. | imp-n2 | not
+order-11 | Don't / shout, / please. | imp-n3 | not
+order-12 | Don't / stand / up. | imp-n6 | not
+order-13 | Look / at / me. | | not
+order-14 | Don't / open / the door. | | not
+order-15 | Don't / close / your book. | | not
+order-16 | Don't / look / at / the board. | | not
 
 [tri]
 # Jeu « Je trie » (comme to-be), avec deux boîtes : « ✓ Do » et « ✗ Don't ». Pas de son.
@@ -111,6 +123,17 @@ sort-7 | Don't shout. | Don't
 sort-8 | Don't talk now. | Don't
 sort-9 | Don't eat in class. | Don't
 sort-10 | Don't touch my pen. | Don't
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+sort-11 | Sit down, please. | Do
+sort-12 | Write your name. | Do
+sort-13 | Look at me. | Do
+sort-14 | Eat your apple. | Do
+sort-15 | Talk to your friend. | Do
+sort-16 | Don't stand up. | Don't
+sort-17 | Don't open the door. | Don't
+sort-18 | Don't close your book. | Don't
+sort-19 | Don't shout, please. | Don't
+sort-20 | Don't look at me. | Don't
 
 [paires]
 # « Memory des paires » (comme to-be) : la phrase affirmative et sa phrase négative.
@@ -121,6 +144,13 @@ pair-3 | Shout. | Don't shout.
 pair-4 | Eat. | Don't eat.
 pair-5 | Sit down. | Don't sit down.
 pair-6 | Open the door. | Don't open the door.
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+pair-7 | Look. | Don't look.
+pair-8 | Write. | Don't write.
+pair-9 | Touch. | Don't touch.
+pair-10 | Listen to me. | Don't listen to me.
+pair-11 | Stand up. | Don't stand up.
+pair-12 | Close the door. | Don't close the door.
 
 [ecoute]
 # Jeu « J'écoute et je clique » : l'élève entend la phrase et touche « Fais-le » ou « Ne le fais pas ».
@@ -137,3 +167,9 @@ imp-n3 | Ne le fais pas
 imp-n4 | Ne le fais pas
 imp-n5 | Ne le fais pas
 imp-n6 | Ne le fais pas
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais donner un ordre. | comprends
+sais-2 | Je sais comprendre une consigne. | entraine/ecoute-clic
+sais-3 | Je sais dire de ne pas faire quelque chose. | entraine/ordre

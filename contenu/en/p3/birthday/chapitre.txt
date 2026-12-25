@@ -195,3 +195,23 @@ days | Monday / Tuesday / Wednesday / Thursday / Friday / Saturday / Sunday | | 
 months-1 | January / February / March / April / May / June | | Monday
 months-2 | July / August / September / October / November / December | | Sunday
 sentence-1 | When / is / your / birthday? | birthday-p1 | March
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+sentence-2 | My / favourite / day / is / Saturday. | birthday-p3 | July
+sentence-3 | My / favourite / month / is / July. | birthday-p4 | Sunday
+sentence-4 | My / birthday / is / in / March. | | Monday
+sentence-5 | My / birthday / is / in / October. | | Tuesday
+sentence-6 | My / birthday / is / on / 3rd / May. | | in
+sentence-7 | My / birthday / is / on / 12th / June. | | when
+sentence-8 | Is / your / birthday / in / April? | | Saturday
+sentence-9 | What / is / your / favourite / day? | | August
+sentence-10 | What / is / your / favourite / month? | | Thursday
+sentence-11 | one / two / three / four / five / six | | March
+sentence-12 | ten / eleven / twelve / thirteen / fourteen / fifteen | | Friday
+sentence-13 | ten / twenty / thirty / forty / fifty / sixty | | May
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire la date de mon anniversaire. | entraine/dictees
+sais-2 | Je sais dire les jours et les mois. | decouvre
+sais-3 | Je sais comprendre les nombres jusqu'à 100. | entraine

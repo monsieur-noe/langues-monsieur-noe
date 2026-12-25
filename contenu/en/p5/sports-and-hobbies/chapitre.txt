@@ -68,3 +68,21 @@ order-4 | My / sister / plays / volleyball. | sports-p8 | dance
 order-5 | He / watches / TV. | sports-p9 | cycle
 order-6 | What / are / your / hobbies? | sports-p1 | draw
 order-7 | What's / your / favourite / sport? | sports-p11 | run
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+order-8 | I / love / swimming. | sports-p3 | cook
+order-9 | My / favourite / hobby / is / drawing. | sports-p6 | run
+order-10 | My / least / favourite / sport / is / boxing. | sports-p7 | sing
+order-11 | What's / your / favourite / hobby? | sports-p12 | climb
+order-12 | Do / you / play / tennis? | | dance
+order-13 | My / brother / plays / football. | | swim
+order-14 | I / don't / like / running. | | paint
+order-15 | She / listens / to / music. | | ski
+order-16 | We / like / dancing. | | read
+order-17 | Do / you / like / singing? | | dive
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire mon sport préféré. | decouvre
+sais-2 | Je sais parler de mes loisirs. | entraine/ordre
+sais-3 | Je sais poser des questions sur les loisirs. | decouvre

@@ -424,6 +424,7 @@ img.image { animation: fondu .3s ease-out; } /* les images arrivent en fondu */
 .phrase { font-size: 1.5rem; font-weight: 700; }
 /* Le blanc du texte à trous et l'article de « de ou het » : un trait à remplir, puis le mot en couleur. */
 .trou { display: inline-block; min-width: 3.5rem; border-bottom: 3px solid var(--encre); color: var(--gris); }
+.insecable { white-space: nowrap; }
 .trou.rempli { color: var(--acc); border-bottom-color: var(--acc); }
 
 .reponses { display: grid; gap: .75rem; width: 100%; max-width: 24rem; }
@@ -508,7 +509,7 @@ a.action { text-decoration: none; }
 .a-revoir { list-style: none; padding: 0; width: 100%; display: flex; flex-direction: column; gap: .75rem; }
 .a-revoir li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; padding: .75rem; border: 1.5px solid var(--trait); border-radius: 1.15rem; }
 .a-revoir .tuile, .a-revoir .image, .a-revoir .carre { width: 4.5rem; height: 4.5rem; }
-.a-revoir .tuile { font-size: 1rem; }
+.a-revoir .tuile { font-size: 1.25rem; }
 .a-revoir .tuile.court { font-size: 2.25rem; }
 .a-revoir .mot { font-size: 1.5rem; }
 /* Correction de la dictée de mots : numéro, mot, français, son. */
@@ -910,6 +911,65 @@ a.action { text-decoration: none; }
 .question-couleurs { color: var(--gris); font-weight: 700; }
 .choix-couleurs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
 .ecoute-couleurs { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+/* « Habille le personnage » : le personnage à gauche, les vêtements à droite, puis une rangée de couleurs. */
+.cabine { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: .6rem; width: 100%; max-width: 30rem; }
+.mannequin svg { display: block; width: 100%; height: auto; max-height: 16rem; }
+.vetements { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+.reponse.vetement { min-height: 3.5rem; padding: .25rem; }
+.vetement .image { width: auto; height: 4rem; }
+.vetement.choisie { border-color: var(--acc); border-width: 3px; }
+.ex-habille .teintes { grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr)); max-width: 24rem; }
+.ex-habille .enonce .pile, .ex-habille { gap: .5rem; }
+.astuce-envers { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-bottom: .75rem; color: var(--gris); }
+.astuce-envers .ic { flex: none; color: var(--acc); }
+/* « Lis et dessine » : la feuille, la trousse, puis les deux dessins côte à côte. */
+.table-dessin { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .6rem; width: 100%; }
+.feuille {
+  display: block; width: min(100%, 46vh, 30rem); aspect-ratio: 1; background: #fff; border-radius: .75rem;
+  outline: 2px solid var(--trait); cursor: crosshair; touch-action: none; /* le doigt dessine, la page ne défile pas */
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.feuille.finie { width: 100%; cursor: default; touch-action: auto; }
+.trousse { display: grid; gap: .4rem; width: 100%; min-width: 18.9rem; max-width: 24rem; } /* 5 boutons de 56 px, même à 360 px */
+.rang-outils, .rang-crayons { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; }
+.rang-crayons { grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr)); }
+.outil {
+  display: grid; place-items: center; min-width: 3.5rem; min-height: 3.5rem; padding: .3rem; color: var(--encre);
+  background: var(--surface); border: 2px solid var(--trait); border-radius: 1rem; cursor: pointer;
+}
+.outil .ic { width: 1.9rem; height: 1.9rem; }
+.outil[aria-pressed="true"] { border: 4px solid var(--encre); background: var(--doux); }
+.pastille-crayon { width: 2.1rem; height: 2.1rem; border: 2px solid var(--encre); border-radius: 50%; background: var(--fond); }
+.pointe { width: var(--pointe); height: var(--pointe); border-radius: 50%; background: var(--encre); }
+.aide-papier { color: var(--gris); }
+.cote-a-cote { display: flex; justify-content: center; gap: .6rem; width: 100%; max-width: 44rem; }
+.cadre-dessin { flex: 1 1 0; min-width: 0; max-width: 22rem; margin: 0; }
+.cadre-dessin figcaption { padding-bottom: .3rem; font-weight: 700; text-align: center; }
+.dessin-site { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2%; aspect-ratio: 1; padding: 3%; background: #fff; border-radius: .75rem; outline: 2px solid var(--trait); }
+.dessin-site > * { flex: 0 0 auto; width: 90%; height: 90%; max-width: none; object-fit: contain; }
+.dessin-site.n2 > *, .dessin-site.n3 > *, .dessin-site.n4 > * { width: 48%; height: 48%; }
+.modele-personne svg { display: block; width: 100%; height: 100%; }
+.dessin-site.n2 > .modele-personne { height: 96%; }
+@media (min-width: 48rem) { /* tablette et ordinateur : la trousse à côté de la feuille */
+  .table-dessin { grid-template-columns: minmax(0, 1fr) 13rem; align-items: center; }
+  .feuille { width: min(100%, 62vh, 34rem); }
+  .trousse { min-width: 0; }
+  .rang-outils, .rang-crayons { grid-template-columns: repeat(3, 1fr); }
+}
+/* « Je sais déjà… » : une ligne par phrase, cochée d'un toucher. */
+.je-sais .compte-je-sais { margin-left: auto; }
+.je-sais summary::after { margin-left: .5rem; }
+.je-sais ul { list-style: none; margin: 0; padding: 0 1rem 1rem; display: grid; gap: .75rem; }
+.je-sais li { display: flex; flex-wrap: wrap; gap: .5rem; }
+.case-je-sais {
+  flex: 1 1 16rem; display: flex; align-items: center; gap: .7rem; min-height: 3.5rem; padding: .5rem .75rem; font: inherit; text-align: left;
+  color: var(--encre); background: var(--surface); border: 2px solid var(--trait); border-radius: 1.15rem; cursor: pointer;
+}
+.coche-je-sais { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 2px solid var(--gris); border-radius: .6rem; }
+.coche-je-sais .ic { visibility: hidden; color: var(--surface); stroke-width: 3; }
+.case-je-sais[aria-pressed="true"] { border-color: var(--c4); background: #ecfdf3; }
+[aria-pressed="true"] > .coche-je-sais { border-color: var(--c4); background: var(--c4); }
+[aria-pressed="true"] > .coche-je-sais .ic { visibility: visible; animation: pousse .35s var(--ease); }
 /* Combat de boss : arène face à face (en haut le cadre du monstre et le monstre, en bas l'avatar et le cadre
    de l'enseignant) ; étoiles qui tombent à la victoire. */
 .zone-jeu { position: relative; }
@@ -1156,7 +1216,7 @@ a.action { text-decoration: none; }
 .bandeau-muet > span { display: inline-flex; align-items: center; gap: .4rem; }
 .bandeau-muet a { display: inline-flex; align-items: center; min-height: 3.5rem; color: var(--encre); font-weight: 700; }
 .mot-muet { margin: 0; color: var(--acc); text-align: center; }
-.face-memory .mot { font-size: 1.5rem; }
+.face-memory .mot { font-size: 1.25rem; text-align: center; hyphens: auto; }
 
 /* Menu des jeux (2026-11-09) : onglets par famille, et choix « Normal » / « Difficile » sous un jeu qui a deux versions. */
 .familles { display: flex; flex-wrap: wrap; margin-top: 1rem; }
@@ -1209,6 +1269,7 @@ button.choix[aria-expanded="true"] .fleche { transform: rotate(90deg); }
 .tableau-comprends table { border-collapse: collapse; width: 100%; font-size: 1.25rem; }
 .tableau-comprends th, .tableau-comprends td { padding: .5rem .75rem; border: 1.5px solid var(--trait); text-align: left; vertical-align: top; }
 .tableau-comprends th { background: var(--doux); }
+@media (max-width: 30rem) { .tableau-comprends th, .tableau-comprends td { padding: .4rem .3rem; } } /* téléphone : trois colonnes sans rien couper */
 .exemple { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; padding: .75rem 1rem; border-left: 5px solid var(--acc); border-radius: .5rem; background: var(--fond); }
 .exemple .phrase { flex: 1 1 100%; }
 .exemple .fr { flex: 1 1 12rem; color: var(--gris); }
@@ -1234,7 +1295,9 @@ button.choix[aria-expanded="true"] .fleche { transform: rotate(90deg); }
 .horloge .grande { stroke: #c2410c; stroke-width: 5; stroke-linecap: round; }
 .horloge .axe { fill: #1f2a44; }
 .reponses.horloges .horloge { width: 100%; }
+.dessin-site > .horloge { width: 90%; height: 90%; }
 .reponses.horloges .chiffre { font-size: 26px; }
+@media (max-width: 30rem) { .reponses.visuels.horloges { grid-template-columns: repeat(2, 1fr); } } /* téléphone : chiffres lisibles */
 .ex-horloge .reponses:not(.visuels) .mot { font-size: 1.25rem; }
 .reglages { display: flex; flex-direction: column; gap: .5rem; width: 100%; max-width: 22rem; }
 .reglage { display: grid; grid-template-columns: 3.5rem 1fr 3.5rem; align-items: center; gap: .5rem; text-align: center; font-weight: 700; }

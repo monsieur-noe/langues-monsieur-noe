@@ -162,3 +162,23 @@ dagen | maandag / dinsdag / woensdag / donderdag / vrijdag / zaterdag / zondag |
 maanden-1 | januari / februari / maart / april / mei / juni | | woensdag
 maanden-2 | juli / augustus / september / oktober / november / december | | zaterdag
 zin-1 | Wanneer / is / je / verjaardag? | p2 | zondag
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+zin-2 | Mijn / lievelingsdag / is / zaterdag. | p5 | juli
+zin-3 | Mijn / lievelingsmaand / is / juli. | p6 | zondag
+zin-4 | Mijn / verjaardag / is / in / maart. | | maandag
+zin-5 | Mijn / verjaardag / is / in / oktober. | | dinsdag
+zin-6 | Mijn / verjaardag / is / op / 3 / mei. | | in
+zin-7 | Mijn / verjaardag / is / op / 12 / juni. | | wanneer
+zin-8 | Is / je / verjaardag / in / april? | | zaterdag
+zin-9 | Wat / is / je / lievelingsdag? | | augustus
+zin-10 | Wat / is / je / lievelingsmaand? | | donderdag
+zin-11 | één / twee / drie / vier / vijf / zes | | maart
+zin-12 | tien / elf / twaalf / dertien / veertien / vijftien | | vrijdag
+zin-13 | tien / twintig / dertig / veertig / vijftig / zestig | | mei
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire la date de mon anniversaire. | entraine/dictees
+sais-2 | Je sais dire les jours et les mois. | decouvre
+sais-3 | Je sais comprendre les nombres jusqu'à 100. | entraine/envers

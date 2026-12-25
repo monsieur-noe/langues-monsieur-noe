@@ -2,13 +2,13 @@
 // Le site dit « Auto nummer 3 is rood. » en collant des sons existants (section [voitures] : auto-nummer, is, 1 à 10 ;
 // la couleur vient de [mots]). L'élève touche la voiture 3, puis la couleur ; la voiture se colorie et le reste,
 // comme sur la feuille. Dans « Je m'entraîne » (seconde chance) et « Je vérifie » (un essai, étoiles).
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { creerLecteur } from './audio.js?v=6eb07def';
-import { chargerTexte, cheminSon } from './donnees.js?v=6eb07def';
-import { visuel } from './cartes.js?v=6eb07def';
-import { melanger, tirer, serieARepasser, bilanEntraine, bilanVerifie, compteur, bravo } from './exercices.js?v=6eb07def';
-import { dessin } from './couleurs.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, muet } from './outils.js?v=1c477f7f';
+import { creerLecteur } from './audio.js?v=1c477f7f';
+import { chargerTexte, cheminSon } from './donnees.js?v=1c477f7f';
+import { visuel } from './cartes.js?v=1c477f7f';
+import { melanger, tirer, serieARepasser, bilanEntraine, bilanVerifie } from './exercices.js?v=1c477f7f';
+import { dessin } from './couleurs.js?v=1c477f7f';
+import { questionDeuxEtapes } from './deux-etapes.js?v=1c477f7f';
 
 const NUMEROS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
 
@@ -51,25 +51,8 @@ const phraseDe = (q, textes) => [textes.get('auto-nummer'), textes.get(q.numero)
 function question(q, ctx, verifie, rang, total, fin) {
   const { langue } = ctx;
   delete ctx.peint[q.numero]; // une question qui repasse : la voiture redevient blanche
-  const phrase = phraseDe(q, ctx.textes);
   const sons = muet ? [] : [ctx.son('auto-nummer'), ctx.son(q.numero), ctx.son('is'), q.couleur.son ? cheminSon(q.couleur, ctx.dossier) : ''].filter(Boolean);
   const lecteur = sons.length ? creerLecteur(sons, { nom: 'la phrase à écouter' }) : null; // le nom ne donne pas la réponse
-  const ecrit = el('p', { class: 'phrase', lang: langue }, phrase);
-  ecrit.hidden = !!lecteur; // avec le son, la phrase s'écrit après la réponse ; sans son, elle est l'énoncé
-
-  const titre = el('h2', { class: 'consigne', tabindex: '-1' }, icone(lecteur ? 'haut-parleur' : 'voiture'),
-    lecteur ? 'Écoute, puis touche la voiture et sa couleur.' : 'Lis, puis touche la voiture et sa couleur.');
-  const retour = el('p', { class: 'retour-ex', 'aria-live': 'polite' });
-  const av = avatar('neutre');
-  av.hidden = true; // l'avatar n'apparaît qu'après une réponse
-  const message = el('div', { class: 'message-ex' }, av, retour);
-  const suite = el('button', { type: 'button', class: 'action', hidden: '' }, rang === total ? 'Terminer' : 'Suivant', icone('droite'));
-  let premierCoup = true;
-  let montree = false; // une bonne réponse a dû être montrée : le son la redit
-  suite.addEventListener('click', () => fin(premierCoup));
-  const dire = (ic, texte, pose) => { retour.replaceChildren(icone(ic), texte); av.hidden = false; av.pose(pose); };
-  const marquer = (b, juste) => { b.classList.add(juste ? 'juste' : 'faux'); b.prepend(el('span', { class: 'marque-ex' }, icone(juste ? 'coche' : 'croix'))); };
-
   const autos = NUMEROS.map((numero) => {
     const b = el('button', { type: 'button', class: 'reponse auto', 'aria-label': `Voiture ${numero}` },
       el('span', { class: 'numero-auto' }, numero), voiture(ctx, ctx.peint[numero]));
@@ -77,57 +60,19 @@ function question(q, ctx, verifie, rang, total, fin) {
     return b;
   });
   const teintes = ctx.couleurs.map((c) => {
-    const b = el('button', { type: 'button', class: 'reponse teinte-choix', disabled: '' }, visuel(c, c.ind, langue));
+    const b = el('button', { type: 'button', class: 'reponse teinte-choix' }, visuel(c, c.ind, langue));
     b.juste = c === q.couleur;
     return b;
   });
-
-  // Une étape (la voiture, puis la couleur) : seconde chance dans « Je m'entraîne », un seul essai dans « Je vérifie ».
-  function etape(boutons, apres) {
-    let essais = 0;
-    const finir = () => { for (const x of boutons) x.disabled = true; apres(); };
-    for (const b of boutons) {
-      b.addEventListener('click', () => {
-        marquer(b, b.juste);
-        b.disabled = true;
-        if (b.juste) { dire('sourire', bravo(), 'content'); return finir(); }
-        premierCoup = false;
-        essais += 1;
-        if (!verifie && essais < 2) return dire('tourner', 'Essaie encore !', 'reflechit');
-        const bonne = boutons.find((x) => x.juste);
-        marquer(bonne, true);
-        bonne.classList.add('montree');
-        montree = true;
-        dire('bulle', verifie ? 'Pas grave, continue !' : 'Voici la bonne réponse.', verifie ? 'encourage' : 'explique');
-        finir();
-      });
-    }
-  }
-  const choisie = autos.find((b) => b.juste);
-  etape(autos, () => {
-    choisie.classList.add('choisie');
-    for (const b of teintes) b.disabled = false;
-    teintes[0].focus({ preventScroll: true });
-  });
-  etape(teintes, () => {
-    ctx.peint[q.numero] = q.couleur.ind.fond;
-    choisie.querySelector('svg.dessin-voiture').replaceWith(voiture(ctx, q.couleur.ind.fond));
-    ecrit.hidden = false;
-    if (montree) lecteur?.jouer(); // pas après une bonne réponse (demande du 2026-11-26) ; après un toucher : permis sur iPhone
-    if (rang === total && !premierCoup) suite.firstChild.textContent = 'Suivant'; // elle repassera
-    suite.hidden = false;
-    suite.focus();
-  });
-
-  const zone = el('div', { class: 'exercice ex-voitures' },
-    el('div', { class: 'tete-ex' }, titre, compteur(rang, total)),
-    el('div', { class: 'enonce' }, el('div', { class: 'pile' }, lecteur || '', ecrit)),
-    el('div', { class: 'grille-autos' }, ...autos),
-    el('div', { class: 'teintes' }, ...teintes),
-    message, suite);
-  zone.titre = titre;
-  zone.suite = suite;
-  return zone;
+  return questionDeuxEtapes({
+    classe: 'ex-voitures', langue, lecteur, phrase: phraseDe(q, ctx.textes), premiers: autos, seconds: teintes,
+    consigne: lecteur ? ['haut-parleur', 'Écoute, puis touche la voiture et sa couleur.'] : ['voiture', 'Lis, puis touche la voiture et sa couleur.'],
+    corps: [el('div', { class: 'grille-autos' }, ...autos), el('div', { class: 'teintes' }, ...teintes)],
+    fini: () => {
+      ctx.peint[q.numero] = q.couleur.ind.fond;
+      autos.find((b) => b.juste).querySelector('svg.dessin-voiture').replaceWith(voiture(ctx, q.couleur.ind.fond));
+    },
+  }, verifie, rang, total, fin);
 }
 
 // 10 phrases, les ratées repassent ; puis le bilan de la rubrique (étoiles et mot secret dans « Je vérifie »).

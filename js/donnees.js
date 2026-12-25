@@ -1,7 +1,7 @@
 // Lecture des fichiers texte de l'enseignant (catalogue.txt et chapitre.txt).
 // Chaque erreur dit le fichier, la ligne et comment corriger : l'enseignant
 // n'a que ces messages pour comprendre ce qui ne va pas.
-import { LANGUES, muet } from './outils.js?v=6eb07def';
+import { LANGUES, muet } from './outils.js?v=1c477f7f';
 
 const ID_VALIDE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
@@ -35,7 +35,27 @@ const SECTIONS = {
   heures: [2, 2, 'id | texte'],
   // « Les voitures » (v1.98) : auto-nummer, is et les nombres 1 à 10, chacun avec son son.
   voitures: [2, 2, 'id | texte'],
+  // « Habille le personnage », « Lis et dessine » et « Je sais déjà… » (2026-12-24).
+  habille: [4, 4, 'id d\'une phrase | vêtement | couleur | personne'],
+  dessins: [4, 4, 'id | phrase à dessiner | français | modèle'],
+  'je-sais': [3, 3, 'id | Je sais… | où s\'entraîner'],
 };
+
+// Modèle d'un dessin de [dessins], morceaux séparés par « + » : « bus=red » (images/bus.svg repeint), « zon » (tel quel),
+// « description-a.png », « horloge: 8:30 », « personne: trui=red, broek=blue » (js/personnage.js). null : mal écrit.
+export function lireModele(texte) {
+  const morceaux = texte.split(/\s\+\s/).map((m) => {
+    const t = m.trim();
+    if (t.startsWith('personne:')) return { personne: t.slice(9).trim() };
+    const h = /^horloge:\s*(\d{1,2}):(\d\d)$/.exec(t);
+    if (h) return { horloge: (+h[1] % 12) * 60 + +h[2] };
+    const i = /^([a-z0-9]+(?:-[a-z0-9]+)*)(\.[a-z]+)?(?:=(.+))?$/.exec(t);
+    const fond = i?.[3] ? couleurIndice(`couleur:${i[3]}`) : '';
+    return i && !!fond === !!i[3] ? { image: i[1] + (i[2] || '.svg'), fond } : null;
+  });
+  return morceaux.includes(null) ? null : morceaux;
+}
+const RUBRIQUE_LIEN = /^(comprends|decouvre|entraine|verifie|joue)(\/[a-z0-9-]+)?$/;
 // [explication] (« Je comprends », v1.65) : chaque ligne commence par son type ; colonnes [minimum, maximum].
 // « image | horloge-parts.svg | description » (v1.77) : un dessin du dossier images/ du chapitre.
 const EXPLICATION = { titre: [2, 2], texte: [2, 2], tableau: [2, 8], exemple: [3, 4], astuce: [2, 2], image: [3, 3] };
@@ -113,7 +133,7 @@ export function positionReponse(phrase, reponse) {
 }
 
 export function lireChapitre(texte, fichier = 'chapitre.txt') {
-  const resultat = { titre: '', note_parents: '', couleurs: '', boss: '', arene: '', cartes_francais: '', en_couleur: [], reprend: [], listes: [], mots: [], phrases: [], pistes: [], dictees: [], ordre: [], descriptions: [], finsDePhrase: [], explication: [], tri: [], pronoms: [], paires: [], ecoute: [], heures: [], voitures: [], erreurs: [] };
+  const resultat = { titre: '', note_parents: '', couleurs: '', boss: '', arene: '', cartes_francais: '', en_couleur: [], reprend: [], listes: [], mots: [], phrases: [], pistes: [], dictees: [], ordre: [], descriptions: [], finsDePhrase: [], explication: [], tri: [], pronoms: [], paires: [], ecoute: [], heures: [], voitures: [], habille: [], dessins: [], jeSais: [], erreurs: [] };
   const err = (num, message) => resultat.erreurs.push(erreur(fichier, num, message));
   const ids = new Map(); // id -> ligne, pour repérer les doublons dans tout le chapitre
   let section = null;
@@ -126,7 +146,7 @@ export function lireChapitre(texte, fichier = 'chapitre.txt') {
       section = titreSection[1].trim().toLowerCase();
       liste = '';
       if (!SECTIONS[section] && section !== 'explication') {
-        err(num, `la section « [${titreSection[1]}] » est inconnue. Les sections possibles sont [explication], [mots], [phrases], [pistes], [dictees], [ordre], [descriptions], [fin-de-phrase], [tri], [pronoms], [paires], [ecoute], [heures] et [voitures].`);
+        err(num, `la section « [${titreSection[1]}] » est inconnue. Les sections possibles sont [explication], [mots], [phrases], [pistes], [dictees], [ordre], [descriptions], [fin-de-phrase], [tri], [pronoms], [paires], [ecoute], [heures], [voitures], [habille], [dessins] et [je-sais].`);
         section = 'inconnue';
       }
       continue;
@@ -205,6 +225,12 @@ export function lireChapitre(texte, fichier = 'chapitre.txt') {
       resultat.ecoute.push({ id, reponse: c[1], ligne: num });
       continue;
     }
+    if (section === 'habille') { // de même : l'identifiant est celui d'une phrase
+      const fond = couleurIndice(`couleur:${c[2]}`);
+      if (!fond) err(num, `la couleur « ${c[2]} » n'est pas reconnue. Écris un de ces noms : ${Object.keys(COULEURS).join(', ')}.`);
+      else resultat.habille.push({ id, vetement: c[1], couleur: c[2], fond, personne: c[3], ligne: num });
+      continue;
+    }
     if (ids.has(id)) {
       err(num, `l'identifiant « ${id} » est déjà utilisé ligne ${ids.get(id)}. Chaque identifiant doit être unique dans le chapitre.`);
       continue;
@@ -230,6 +256,15 @@ export function lireChapitre(texte, fichier = 'chapitre.txt') {
     }
     if (section === 'mots' && c[3]?.startsWith('texte:') && !c[3].slice(6).trim()) {
       err(num, 'rien n\'est écrit après « texte: ». Écris ce qu\'il faut afficher en grand (exemple : texte:7).');
+      continue;
+    }
+    const dessine = section === 'dessins' && lireModele(c[3]);
+    if (section === 'dessins' && !dessine) {
+      err(num, `le modèle « ${c[3]} » n'est pas compris. Écris par exemple « bus=red », « bus=red + auto=blue », « horloge: 8:30 » ou « personne: trui=red ».`);
+      continue;
+    }
+    if (section === 'je-sais' && !RUBRIQUE_LIEN.test(c[2])) {
+      err(num, `« ${c[2]} » n'est pas une rubrique. Écris comprends, decouvre, entraine, verifie ou joue, suivi si besoin d'un exercice ou d'un jeu (exemple : entraine/ordre).`);
       continue;
     }
     ids.set(id, num);
@@ -264,6 +299,10 @@ export function lireChapitre(texte, fichier = 'chapitre.txt') {
       else resultat.pronoms.push({ id, phrase: c[1], sujet: c[2], bon: c[3], autres: c[4].split(',').map((x) => x.trim()).filter(Boolean), ligne: num });
     } else if (section === 'paires') {
       resultat.paires.push({ id, a: c[1], b: c[2], ligne: num });
+    } else if (section === 'dessins') {
+      resultat.dessins.push({ id, texte: c[1], francais: c[2], modele: dessine, ligne: num });
+    } else if (section === 'je-sais') {
+      resultat.jeSais.push({ id, texte: c[1], lien: c[2], ligne: num });
     } else if (section === 'heures' || section === 'voitures') {
       resultat[section].push({ id, texte: c[1], ligne: num });
     } else {
@@ -277,6 +316,9 @@ export function lireChapitre(texte, fichier = 'chapitre.txt') {
     if (!resultat.phrases.some((p) => p.id === e.id)) err(e.ligne, `la phrase « ${e.id} » n'est pas dans [phrases]. Recopie exactement son identifiant (1re colonne).`);
   }
   resultat.ecoute = resultat.ecoute.filter((e) => resultat.phrases.some((p) => p.id === e.id));
+  for (const h of resultat.habille) {
+    if (!resultat.phrases.some((p) => p.id === h.id)) err(h.ligne, `la phrase « ${h.id} » n'est pas dans [phrases]. Recopie exactement son identifiant (1re colonne).`);
+  }
   for (const f of resultat.finsDePhrase) {
     if (!resultat.mots.some((m) => m.id === f.mot)) err(f.ligne, `le mot « ${f.mot} » n'est pas dans [mots]. Recopie exactement son identifiant (1re colonne).`);
   }
@@ -331,7 +373,7 @@ export function fusionner(donnees, repris, dossier) {
   const marquer = (x) => ({ ...x, dossier, chapitre: repris.titre, liste: '' });
   const vus = new Set(donnees.mots.map((m) => m.mot.toLowerCase()));
   donnees.mots.push(...repris.mots.filter((m) => !vus.has(m.mot.toLowerCase())).map(marquer));
-  for (const s of ['phrases', 'pistes', 'dictees', 'ordre', 'descriptions']) donnees[s].push(...repris[s].map(marquer));
+  for (const s of ['phrases', 'pistes', 'dictees', 'ordre', 'descriptions', 'dessins']) donnees[s].push(...repris[s].map(marquer));
 }
 
 // Chapitre de révision : lit les chapitres de sa ligne « reprend: », dans l'ordre de la ligne.

@@ -91,3 +91,65 @@ zin-3 | Ze / draagt / een / gele / jurk. | b3 | dik
 zin-4 | Hij / heeft / gekruld / zwart / haar. | c2 | trui
 zin-5 | Hij / draagt / een / groene / pet. | c3 | groot
 zin-6 | Ze / draagt / een / paarse / rok. | d3 | slank
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+zin-7 | Hij / heeft / kort / bruin / haar. | a2 | pet
+zin-8 | Hij / draagt / een / bril. | a3 | groot
+zin-9 | Hij / draagt / een / rode / trui. | a4 | slank
+zin-10 | Zijn / broek / is / blauw. | a5 | sokken
+zin-11 | Haar / schoenen / zijn / wit. | b4 | rok
+zin-12 | Ze / draagt / een / roze / sjaal. | b5 | dik
+zin-13 | Hij / is / klein / en / dik. | c1 | trui
+zin-14 | Zijn / T-shirt / is / oranje. | c4 | laarzen
+zin-15 | Hij / draagt / een / blauwe / short. | c5 | slank
+zin-16 | Ze / heeft / kort / rood / haar. | d2 | jas
+zin-17 | Ze / draagt / grijze / sokken. | d4 | groot
+zin-18 | Haar / jas / is / zwart. | d5 | schoenen
+
+[habille]
+# « Habille le personnage » : phrase de [phrases] | vêtement (nom de son dessin) | couleur | personne.
+# Même personne sur plusieurs lignes : elle s'habille peu à peu.
+a4 | trui | red | coiffure=courts, cheveux=bruns, lunettes=rondes, taille=grande, silhouette=mince
+a5 | broek | blue | coiffure=courts, cheveux=bruns, lunettes=rondes, taille=grande, silhouette=mince
+b3 | jurk | yellow | coiffure=longs, cheveux=blonds, taille=petite
+b4 | schoenen | white | coiffure=longs, cheveux=blonds, taille=petite
+b5 | sjaal | pink | coiffure=longs, cheveux=blonds, taille=petite
+c3 | pet | green | coiffure=bouclés, cheveux=noirs, taille=petite, silhouette=costaude
+c4 | t-shirt | orange | coiffure=bouclés, cheveux=noirs, taille=petite, silhouette=costaude
+c5 | short | blue | coiffure=bouclés, cheveux=noirs, taille=petite, silhouette=costaude
+d3 | rok | purple | coiffure=carré, cheveux=roux, taille=grande
+d4 | sokken | gray | coiffure=carré, cheveux=roux, taille=grande
+d5 | jas | black | coiffure=carré, cheveux=roux, taille=grande
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | Hij draagt een rode trui. | Il porte un pull rouge. | personne: coiffure=courts, cheveux=bruns, trui=red
+dessin-2 | Zijn broek is groen. | Son pantalon est vert. | personne: coiffure=courts, cheveux=bruns, t-shirt=white, broek=green
+dessin-3 | Ze draagt een paarse jurk. | Elle porte une robe mauve. | personne: coiffure=longs, cheveux=bruns, jurk=purple
+dessin-4 | Haar schoenen zijn rood. | Ses chaussures sont rouges. | personne: coiffure=longs, cheveux=bruns, schoenen=red
+dessin-5 | Hij draagt een blauwe sjaal. | Il porte une écharpe bleue. | personne: coiffure=courts, cheveux=bruns, t-shirt=white, sjaal=blue
+dessin-6 | Ze draagt een gele pet. | Elle porte une casquette jaune. | personne: coiffure=longs, cheveux=bruns, pet=yellow
+dessin-7 | Zijn laarzen zijn geel. | Ses bottes sont jaunes. | personne: coiffure=courts, cheveux=bruns, laarzen=yellow
+dessin-8 | Hij heeft kort zwart haar. Hij draagt een bril. | Il a des cheveux noirs et courts. Il porte des lunettes. | personne: coiffure=courts, cheveux=noirs, lunettes=rondes
+dessin-9 | Ze heeft lang rood haar. Ze draagt een groene trui. | Elle a des cheveux roux et longs. Elle porte un pull vert. | personne: coiffure=longs, cheveux=roux, trui=green
+dessin-10 | Hij heeft gekruld blond haar. Zijn T-shirt is rood. | Il a des cheveux blonds et bouclés. Son t-shirt est rouge. | personne: coiffure=bouclés, cheveux=blonds, t-shirt=red
+dessin-11 | Ze heeft lang bruin haar. Haar rok is roze. | Elle a des cheveux bruns et longs. Sa jupe est rose. | personne: coiffure=longs, cheveux=bruns, t-shirt=white, rok=pink
+dessin-12 | Hij is groot. Ze is klein. | Il est grand. Elle est petite. | personne: coiffure=courts, cheveux=bruns, taille=grande + personne: coiffure=longs, cheveux=bruns, taille=petite, t-shirt=pink
+dessin-13 | Hij draagt een zwarte jas en een gele sjaal. | Il porte une veste noire et une écharpe jaune. | personne: coiffure=courts, cheveux=bruns, jas=black, sjaal=yellow
+dessin-14 | Ze draagt een blauwe short en rode sokken. | Elle porte un short bleu et des chaussettes rouges. | personne: coiffure=longs, cheveux=bruns, t-shirt=white, short=blue, sokken=red
+dessin-15 | Ze draagt een wit hemd en een zwarte rok. | Elle porte une chemise blanche et une jupe noire. | personne: coiffure=longs, cheveux=bruns, hemd=white, rok=black
+dessin-16 | Hij draagt een oranje T-shirt en een grijze broek. | Il porte un t-shirt orange et un pantalon gris. | personne: coiffure=courts, cheveux=bruns, t-shirt=orange, broek=gray
+dessin-17 | Hij heeft kort rood haar. Hij draagt een paarse trui. | Il a des cheveux roux et courts. Il porte un pull mauve. | personne: coiffure=courts, cheveux=roux, trui=purple
+dessin-18 | Ze draagt een bril en een rode jurk. | Elle porte des lunettes et une robe rouge. | personne: coiffure=longs, cheveux=bruns, lunettes=rondes, jurk=red
+dessin-19 | Hij draagt een groene pet en een blauwe jas. | Il porte une casquette verte et une veste bleue. | personne: coiffure=courts, cheveux=bruns, pet=green, jas=blue
+dessin-20 | Haar jas is roze. Haar broek is zwart. | Sa veste est rose. Son pantalon est noir. | personne: coiffure=longs, cheveux=bruns, jas=pink, broek=black
+dessin-21 | Hij is groot en slank. Hij heeft kort bruin haar. Hij draagt een bril. Hij draagt een rode trui. Zijn broek is blauw. | Il est grand et mince. Il a des cheveux bruns et courts. Il porte des lunettes. Il porte un pull rouge. Son pantalon est bleu. | description-a.png
+dessin-22 | Ze is klein. Ze heeft lang blond haar. Ze draagt een gele jurk. Haar schoenen zijn wit. Ze draagt een roze sjaal. | Elle est petite. Elle a des cheveux blonds et longs. Elle porte une robe jaune. Ses chaussures sont blanches. Elle porte une écharpe rose. | description-b.png
+dessin-23 | Hij is klein en dik. Hij heeft gekruld zwart haar. Hij draagt een groene pet. Zijn T-shirt is oranje. Hij draagt een blauwe short. | Il est petit et fort. Il a des cheveux noirs et bouclés. Il porte une casquette verte. Son t-shirt est orange. Il porte un short bleu. | description-c.png
+dessin-24 | Ze is groot. Ze heeft kort rood haar. Ze draagt een paarse rok. Ze draagt grijze sokken. Haar jas is zwart. | Elle est grande. Elle a des cheveux roux et courts. Elle porte une jupe mauve. Elle porte des chaussettes grises. Sa veste est noire. | description-d.png
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais nommer mes vêtements. | decouvre
+sais-2 | Je sais dire ce que quelqu'un porte. | entraine/habille
+sais-3 | Je sais comprendre la description d'une personne. | joue/dessine

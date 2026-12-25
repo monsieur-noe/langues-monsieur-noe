@@ -39,3 +39,42 @@ order-1 | I / go / to / school / by / bus. | transport-p5-1 | on foot
 order-2 | I / go / to / school / on foot. | transport-p5-2 | metro
 order-3 | We / go / on / holiday / by / plane. | transport-p5-3 | on foot
 order-4 | My / dad / goes / to / work / by / train. | transport-p5-4 | on foot
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+order-5 | How / do / you / go / to / school? | | coach
+order-6 | My / mum / goes / to / work / by / car. | | on foot
+order-7 | We / go / on / holiday / by / train. | | on foot
+order-8 | I / go / to / school / by / scooter. | | truck
+order-9 | My / brother / goes / to / school / by / bus. | | metro
+order-10 | Do / you / go / to / school / on foot? | | metro
+order-11 | They / go / to / work / by / metro. | | boat
+order-12 | We / go / on / holiday / by / coach. | | on foot
+order-13 | The / helicopter / is / yellow. | | coach
+order-14 | There / is / a / truck. | | on foot
+order-15 | There / are / two / orange / scooters. | | coach
+order-16 | There / are / three / blue / planes. | | boat
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | The helicopter is red. | L'hélicoptère est rouge. | helicopter=red
+dessin-2 | The truck is blue. | Le camion est bleu. | truck=blue
+dessin-3 | The scooter is green. | La trottinette est verte. | scooter=green
+dessin-4 | The coach is purple. | L'autocar est mauve. | coach=purple
+dessin-5 | The train is yellow and the boat is red. | Le train est jaune et le bateau est rouge. | trein=yellow + boot=red
+dessin-6 | The car is black and the motorcycle is orange. | La voiture est noire et la moto est orange. | auto=black + motor=orange
+dessin-7 | There is a blue truck and a red scooter. | Il y a un camion bleu et une trottinette rouge. | truck=blue + scooter=red
+dessin-8 | There is a yellow helicopter and a green plane. | Il y a un hélicoptère jaune et un avion vert. | helicopter=yellow + vliegtuig=green
+dessin-9 | There is a pink bus and a grey metro. | Il y a un bus rose et un métro gris. | bus=pink + metro=gray
+dessin-10 | There are two orange scooters. | Il y a deux trottinettes orange. | scooter=orange + scooter=orange
+dessin-11 | There are two black trucks. | Il y a deux camions noirs. | truck=black + truck=black
+dessin-12 | There are three blue planes. | Il y a trois avions bleus. | vliegtuig=blue + vliegtuig=blue + vliegtuig=blue
+dessin-13 | There are three red motorcycles. | Il y a trois motos rouges. | motor=red + motor=red + motor=red
+dessin-14 | I go to school by bus. The bus is green. | Je vais à l'école en bus. Le bus est vert. | bus=green
+dessin-15 | We go on holiday by plane. The plane is red. | Nous partons en vacances en avion. L'avion est rouge. | vliegtuig=red
+dessin-16 | My dad goes to work by train. The train is blue. | Mon papa va au travail en train. Le train est bleu. | trein=blue
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire comment je vais à l'école. | decouvre
+sais-2 | Je sais nommer douze moyens de transport. | entraine
+sais-3 | Je sais parler d'un voyage. | entraine/ordre

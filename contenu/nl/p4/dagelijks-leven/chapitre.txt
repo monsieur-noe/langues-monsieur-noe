@@ -75,6 +75,18 @@ ordre-5 | Om / zeven / uur / sta / ik / op. | routine-p1 | wekker
 ordre-6 | Om / half / acht / ontbijt / ik. | routine-p2 | klok
 ordre-7 | Om / half / negen / ga / ik / naar / bed. | routine-p6 | school
 ordre-8 | Hoe / laat / is / het? | routine-p7 | klok
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+ordre-9 | Ik / was / me. | was-me | tanden
+ordre-10 | Ik / kleed / me / aan. | kleed-me-aan | school
+ordre-11 | Ik / ga / naar / school. | ga-naar-school | klok
+ordre-12 | Ik / eet / mijn / boterhammen. | eet-boterhammen | wekker
+ordre-13 | Ik / kijk / naar / TV. | kijk-naar-tv | uur
+ordre-14 | Ik / ga / naar / bed. | ga-naar-bed | tanden
+ordre-15 | Om / kwart / over / acht / ga / ik / naar / school. | routine-p3 | klok
+ordre-16 | Om / twaalf / uur / eet / ik / mijn / boterhammen. | routine-p4 | wekker
+ordre-17 | Om / half / vier / ga / ik / naar / huis. | routine-p5 | tanden
+ordre-18 | Hoe / laat / sta / jij / op? | routine-p8 | wekker
 
 [heures]
 # « Hoe laat is het? » dans « Je m'entraîne » : le site dessine l'horloge et colle les sons (audio/<id>.m4a) :
@@ -107,3 +119,32 @@ vijf-voor | vijf voor
 10 | tien
 11 | elf
 12 | twaalf
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | Het is acht uur. | Il est 8 heures. | horloge: 8:00
+dessin-2 | Het is drie uur. | Il est 3 heures. | horloge: 3:00
+dessin-3 | Het is twaalf uur. | Il est 12 heures. | horloge: 12:00
+dessin-4 | Het is half acht. | Il est 7 h 30. | horloge: 7:30
+dessin-5 | Het is half drie. | Il est 2 h 30. | horloge: 2:30
+dessin-6 | Het is half elf. | Il est 10 h 30. | horloge: 10:30
+dessin-7 | Het is kwart over drie. | Il est 3 h 15. | horloge: 3:15
+dessin-8 | Het is kwart over tien. | Il est 10 h 15. | horloge: 10:15
+dessin-9 | Het is kwart voor negen. | Il est 8 h 45. | horloge: 8:45
+dessin-10 | Het is kwart voor vier. | Il est 3 h 45. | horloge: 3:45
+dessin-11 | Het is tien over zes. | Il est 6 h 10. | horloge: 6:10
+dessin-12 | Het is vijf over één. | Il est 1 h 05. | horloge: 1:05
+dessin-13 | Het is vijf voor zeven. | Il est 6 h 55. | horloge: 6:55
+dessin-14 | Het is tien voor half negen. | Il est 8 h 20. | horloge: 8:20
+dessin-15 | Het is tien over half negen. | Il est 8 h 40. | horloge: 8:40
+dessin-16 | Om zeven uur sta ik op. | À 7 heures, je me lève. | horloge: 7:00 + sta-op
+dessin-17 | Om half acht ontbijt ik. | À 7 h 30, je prends mon petit-déjeuner. | horloge: 7:30 + ontbijt
+dessin-18 | Om kwart over acht ga ik naar school. | À 8 h 15, je vais à l'école. | horloge: 8:15 + ga-naar-school
+dessin-19 | Om half vier ga ik naar huis. | À 15 h 30, je rentre à la maison. | horloge: 3:30 + ga-naar-huis
+dessin-20 | Om half negen ga ik naar bed. | À 20 h 30, je vais au lit. | horloge: 8:30 + ga-naar-bed
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais raconter ma journée. | decouvre
+sais-2 | Je sais dire l'heure. | entraine/heures
+sais-3 | Je sais dire à quelle heure je me lève. | entraine/ordre

@@ -4,12 +4,12 @@
 // pris dans le chapitre, puis dans les autres chapitres de la même année et de la même langue.
 // Le son ne part jamais seul : au toucher de « Écoute » (1re manche), puis de « Suivant » (décision de l'enseignant du 2026-11-08).
 // Version difficile : 9 ballons, mots encore plus proches. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel } from './cartes.js?v=6eb07def';
-import { melanger, bilanEntraine, compteur, bravo } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel, coupures } from './cartes.js?v=1c477f7f';
+import { melanger, tirer, bilanEntraine, compteur, bravo } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 const MANCHES = 8;
 
@@ -108,7 +108,7 @@ if (typeof document !== 'undefined') {
     sprite.append(s);
   }
   if (!document.querySelector('link[href*="jeu-ballons.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-ballons.css?v=6eb07def' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-ballons.css?v=1c477f7f' }));
   }
 }
 
@@ -139,7 +139,7 @@ async function lancer(zone, contenu, difficile) {
   // Chapitre de révision : il contient déjà tous les mots de l'année.
   const ailleurs = contenu.revision ? [] : await motsDeLAnnee(contenu);
   const pool = [...contenu.mots, ...ailleurs];
-  const plan = melanger(cibles(contenu.mots)).slice(0, MANCHES);
+  const plan = tirer(cibles(contenu.mots), Math.min(MANCHES, cibles(contenu.mots).length));
   const decor = melanger(Object.keys(DECORS))[0]; // un décor au hasard à chaque partie
   let manche = 0;
   let premierCoup = 0;
@@ -174,8 +174,8 @@ async function lancer(zone, contenu, difficile) {
     const dire = (ic, txt, pose) => { retour.replaceChildren(icone(ic), txt); av.pose(pose); };
 
     const ballons = mots.map((m, k) => {
-      const etiquette = el('span', { class: 'mot-ballon', lang: langue }, m.mot);
-      if (m.mot.length > 9) etiquette.classList.add('long');
+      const etiquette = el('span', { class: 'mot-ballon', lang: langue }, coupures(m.mot, langue));
+      if (m.mot.length > 7) etiquette.classList.add('long');
       const b = el('button', { type: 'button', class: `ballon bal-${decor}${DECORS[decor].etiquette ? ' bal-etiquette' : ''}` }, dessin(decor, k), etiquette);
       b.addEventListener('click', () => toucher(b, m));
       return b;
@@ -217,7 +217,7 @@ async function lancer(zone, contenu, difficile) {
       el('div', { class: 'tete-ex' }, titre, compteur(manche, plan.length)),
       enonce,
       // Un mot long dans la manche : sur téléphone, les 9 ballons passent sur 2 colonnes (sinon le mot déborde).
-      el('div', { class: `ballons n${nbBallons}${mots.some((m) => m.mot.length > 10) ? ' larges' : ''}` }, ...ballons),
+      el('div', { class: `ballons n${nbBallons}${mots.some((m) => m.mot.length > 10 || (langue !== 'nl' && /[^\s-]{8}/.test(m.mot))) ? ' larges' : ''}` }, ...ballons),
       message, suite);
     zone.replaceChildren(ex);
     if (muet || declencheSon) {

@@ -111,6 +111,20 @@ order-3 | She / has / long hair. | tohave-p4 | have
 order-4 | They / have / blue eyes. | tohave-p6 | has
 order-5 | I / don't / have / a bike. | tohave-n1 | doesn't
 order-6 | She / doesn't / have / glasses. | tohave-n2 | don't
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+order-7 | You / have / a bike. | tohave-p2 | has
+order-8 | We / have / a cat. | tohave-p5 | has
+order-9 | It / has / four legs. | tohave-p7 | have
+order-10 | They / don't / have / a cat. | tohave-n3 | doesn't
+order-11 | We / don't / have / a dog. | | doesn't
+order-12 | Do / you / have / a pet? | | does
+order-13 | Does / he / have / a brother? | | do
+order-14 | Do / they / have / a dog? | | does
+order-15 | Does / he / have / glasses? | | do
+order-16 | He / has / a red cap. | | have
+order-17 | She / has / curly hair. | | have
+order-18 | My / dad / has / glasses. | | have
 
 [tri]
 # Jeu « Je trie » (comme to-be), avec deux boîtes : have, has. Pas de son.
@@ -126,6 +140,17 @@ sort-7 | she | has
 sort-8 | my mum | has
 sort-9 | my brother | has
 sort-10 | the dog | has
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+sort-11 | my parents | have
+sort-12 | the cats | have
+sort-13 | the dogs | have
+sort-14 | Tom and Emma | have
+sort-15 | my friend and I | have
+sort-16 | it | has
+sort-17 | my dad | has
+sort-18 | my sister | has
+sort-19 | Emma | has
+sort-20 | the cat | has
 
 [pronoms]
 # Jeu « Je remplace par le pronom » (comme to-be). Pas de son.
@@ -137,6 +162,21 @@ pronoun-3 | The dog has a ball. | The dog | It | He, She, They
 pronoun-4 | My friends have bikes. | My friends | They | He, She, It
 pronoun-5 | My brother and I have a dog. | My brother and I | We | They, He, She
 pronoun-6 | The cat has green eyes. | The cat | It | He, She, We
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+pronoun-7 | My mum has long hair. | My mum | She | He, It, They
+pronoun-8 | My brother has a bike. | My brother | He | She, It, We
+pronoun-9 | Emma has a dog. | Emma | She | He, It, We
+pronoun-10 | Tom has a red cap. | Tom | He | She, It, They
+pronoun-11 | My parents have a cat. | My parents | They | We, He, She
+pronoun-12 | Tom and Emma have bikes. | Tom and Emma | They | We, He, She
+pronoun-13 | My sister and I have a dog. | My sister and I | We | They, She, He
+pronoun-14 | The cats have green eyes. | The cats | They | It, We, He
+pronoun-15 | The dogs have a ball. | The dogs | They | It, We, She
+pronoun-16 | The rabbit has four legs. | The rabbit | It | He, She, We
+pronoun-17 | My friend and I have red pens. | My friend and I | We | They, He, It
+pronoun-18 | My mum and my dad have glasses. | My mum and my dad | They | We, He, She
+pronoun-19 | Emma and I have blue eyes. | Emma and I | We | They, She, It
+pronoun-20 | The cat has four legs. | The cat | It | He, She, They
 
 [paires]
 # « Memory des paires » (comme to-be) : un pronom et son verbe.
@@ -149,3 +189,34 @@ pair-4 | she | has
 pair-5 | it | has
 pair-6 | we | have
 pair-7 | they | have
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+pair-8 | my mum | has
+pair-9 | my brother | has
+pair-10 | the dog | has
+pair-11 | Emma | has
+pair-12 | my friends | have
+pair-13 | my parents | have
+pair-14 | the cats | have
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | She has long hair. | Elle a les cheveux longs. | personne: coiffure=longs, cheveux=bruns, t-shirt=purple
+dessin-2 | He has short black hair. | Il a les cheveux courts et noirs. | personne: coiffure=courts, cheveux=noirs
+dessin-3 | She has curly red hair. | Elle a les cheveux bouclés et roux. | personne: coiffure=bouclés, cheveux=roux, t-shirt=green
+dessin-4 | He has glasses. | Il a des lunettes. | personne: coiffure=courts, cheveux=bruns, lunettes=rondes
+dessin-5 | They have blue eyes. | Ils ont les yeux bleus. | personne: coiffure=courts, cheveux=blonds, couleurYeux=bleus + personne: coiffure=longs, cheveux=blonds, couleurYeux=bleus, t-shirt=pink
+dessin-6 | I have a dog. | J'ai un chien. | personne: coiffure=courts, cheveux=bruns, compagnon=chien
+dessin-7 | You have a cat. | Tu as un chat. | personne: coiffure=longs, cheveux=roux, compagnon=chat, t-shirt=yellow
+dessin-8 | She has a rabbit. | Elle a un lapin. | personne: coiffure=longs, cheveux=blonds, compagnon=lapin, t-shirt=purple
+dessin-9 | He has a red cap. | Il a une casquette rouge. | personne: coiffure=courts, cheveux=bruns, cap=red
+dessin-10 | She has a yellow dress. | Elle a une robe jaune. | personne: coiffure=longs, cheveux=noirs, dress=yellow
+dessin-11 | You have red shoes. | Tu as des chaussures rouges. | personne: coiffure=courts, cheveux=blonds, shoes=red
+dessin-12 | He has a green jumper and a blue scarf. | Il a un pull vert et une écharpe bleue. | personne: coiffure=courts, cheveux=noirs, jumper=green, scarf=blue
+dessin-13 | They have orange T-shirts. | Ils ont des t-shirts orange. | personne: coiffure=courts, cheveux=noirs, t-shirt=orange + personne: coiffure=longs, cheveux=bruns, t-shirt=orange
+dessin-14 | We have black glasses. | Nous avons des lunettes noires. | personne: coiffure=courts, cheveux=blonds, lunettes=carrées + personne: coiffure=longs, cheveux=roux, lunettes=carrées, t-shirt=green
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire « j'ai » et « tu as ». | comprends
+sais-2 | Je sais choisir have ou has. | entraine/tri
+sais-3 | Je sais dire ce que quelqu'un a. | joue/dessine

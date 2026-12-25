@@ -1,8 +1,8 @@
 // Page enseignant de la version anglaise P6 : solutions, codes de secours, remise à zéro, mode d'emploi. Code PIN 2512.
-import { el } from '../js/outils.js?v=6eb07def';
-import { EN } from './donnees.js?v=6eb07def';
-import { effacer, lire, etoile, getal, reponses, ETAPES } from './commun-en.js?v=6eb07def';
-import { saisieCode } from '../escape-noel/commun.js?v=6eb07def';
+import { el } from '../js/outils.js?v=1c477f7f';
+import { EN } from './donnees.js?v=1c477f7f';
+import { effacer, lire, etoile, getal, reponses, ETAPES } from './commun-en.js?v=1c477f7f';
+import { saisieCode } from '../escape-noel/commun.js?v=1c477f7f';
 
 const main = document.querySelector('main');
 

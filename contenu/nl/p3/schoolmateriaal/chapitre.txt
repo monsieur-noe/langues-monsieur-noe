@@ -66,3 +66,46 @@ zin-2 | Mijn / boekentas / is / blauw. | school-p3 | pennenzak
 zin-3 | Ik / heb / een / rode / gom. | school-p5 | lat
 zin-4 | Er / is / een / kast. | school-p8 | stoel
 zin-5 | Er / zijn / drie / ramen. | school-p9 | deur
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+zin-6 | Mag / ik / je / schaar / hebben? | school-p2 | gom
+zin-7 | Mijn / pennenzak / is / groot. | school-p4 | boek
+zin-8 | Mijn / lat / is / geel. | school-p6 | stift
+zin-9 | Het / bord / is / groen. | school-p7 | raam
+zin-10 | De / deur / is / groen. | | klas
+zin-11 | Ik / heb / een / rood / boek. | | map
+zin-12 | Er / zijn / twee / groene / stoelen. | | tafel
+zin-13 | Er / zijn / drie / rode / boeken. | | gom
+zin-14 | Mag / ik / je / potlood / hebben? | | slijper
+zin-15 | De / klok / is / rood. | | kast
+zin-16 | Ik / heb / een / groene / plakstift. | | lat
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | Mijn boekentas is blauw. | Mon cartable est bleu. | boekentas=blue
+dessin-2 | Ik heb een rode gom. | J'ai une gomme rouge. | gom=red
+dessin-3 | Mijn lat is geel. | Ma latte est jaune. | lat=yellow
+dessin-4 | Het bord is groen. | Le tableau est vert. | bord=green
+dessin-5 | Er is een bruine kast. | Il y a une armoire brune. | kast=brown
+dessin-6 | Er zijn drie ramen. | Il y a trois fenêtres. | raam + raam + raam
+dessin-7 | Mijn pennenzak is paars. | Mon plumier est mauve. | pennenzak=purple
+dessin-8 | Ik heb een zwarte map. | J'ai un classeur noir. | map=black
+dessin-9 | De deur is rood. | La porte est rouge. | deur=red
+dessin-10 | Ik heb een blauw boek. | J'ai un livre bleu. | boek=blue
+dessin-11 | Ik heb een oranje schaar. | J'ai des ciseaux orange. | schaar=orange
+dessin-12 | Mijn plakstift is roze. | Mon bâton de colle est rose. | plakstift=pink
+dessin-13 | De school is geel. | L'école est jaune. | school=yellow
+dessin-14 | De tafel is bruin. De stoel is rood. | La table est brune. La chaise est rouge. | tafel=brown + stoel=red
+dessin-15 | Het bureau is grijs. De klok is blauw. | Le bureau est gris. L'horloge est bleue. | bureau=gray + klok=blue
+dessin-16 | Ik heb een geel potlood en een roze gom. | J'ai un crayon jaune et une gomme rose. | potlood=yellow + gom=pink
+dessin-17 | Ik heb een rode lat en een blauwe vulpen. | J'ai une latte rouge et un stylo bleu. | lat=red + vulpen=blue
+dessin-18 | Ik heb een paarse stift en een groene slijper. | J'ai un marqueur mauve et un taille-crayon vert. | stift=purple + slijper=green
+dessin-19 | Er zijn twee groene stoelen. | Il y a deux chaises vertes. | stoel=green + stoel=green
+dessin-20 | Er zijn drie rode boeken. | Il y a trois livres rouges. | boek=red + boek=red + boek=red
+dessin-21 | Er zijn drie kleurpotloden: rood, geel en blauw. | Il y a trois crayons de couleur : rouge, jaune et bleu. | kleurpotlood=red + kleurpotlood=yellow + kleurpotlood=blue
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais nommer ce qu'il y a dans mon cartable. | decouvre
+sais-2 | Je sais demander un objet à un ami. | entraine/ordre
+sais-3 | Je sais dire la couleur de mes affaires. | joue/dessine

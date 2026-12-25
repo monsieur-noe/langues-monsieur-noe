@@ -7,12 +7,12 @@
 // Phrases : celles du chapitre (traduites, sans « ... », avec leur son) ; s'il en a moins de 4, on complète avec
 // celles des chapitres déjà vus (même langue, même année, plus haut dans la liste : décision de l'enseignant).
 // Images : contenu/sentier/<vue>.jpg (Gemini, enseignant) si elles existent, sinon formes simples dessinées ici.
-import { el, icone, muet, parametre } from './outils.js?v=6eb07def';
-import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { melanger, compteur, bravo } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
-import { allumerFlamme } from './flammes.js?v=6eb07def';
+import { el, icone, muet, parametre } from './outils.js?v=1c477f7f';
+import { cheminSon, lireCatalogue, lireChapitre, chargerTexte, cheminChapitre, fichiersPresents } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { melanger, neufs, noter, compteur, bravo } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
+import { allumerFlamme } from './flammes.js?v=1c477f7f';
 
 const MAX_FOURCHES = 4;
 const MIN_FOURCHES = 3;
@@ -63,9 +63,9 @@ export const enMots = (mots) => mots.map((m) => ({ ...m, phrase: m.mot, estMot: 
 // Le piège d'une phrase est une autre phrase, celui d'un mot un autre mot (longueur proche).
 export function planSentier(propres, empruntees, mots = [], hasard = Math.random) {
   const bon = (l) => l.filter((p) => jouable(p));
-  const toutes = [...melanger(bon(propres)), ...melanger(bon(empruntees))];
+  const toutes = [...neufs(bon(propres)), ...neufs(bon(empruntees))];
   const phrases = toutes.length >= 2 ? toutes : []; // une phrase seule n'aurait pas d'autre phrase pour piège
-  const lesMots = melanger(bon(mots));
+  const lesMots = neufs(bon(mots));
   const deux = phrases.slice(0, 2);
   const cibles = melanger([...deux, ...lesMots, ...phrases.slice(2)].slice(0, MAX_FOURCHES));
   const traductionsPhrases = phrases.map((p) => p.francais);
@@ -297,10 +297,11 @@ function fourche(f, ctx, rang, total, vue, fin) {
 let styleCharge = false;
 async function lancer(zone, contenu) {
   if (!styleCharge) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-sentier.css?v=6eb07def' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-sentier.css?v=1c477f7f' }));
     styleCharge = true;
   }
   const plan = planSentier(contenu.phrases, emprunts, enMots(contenu.mots));
+  noter(plan.map((f) => f.phrase));
   const fichiers = VUES.map((v) => `${DECOR}${v}.jpg`);
   const presents = await fichiersPresents(fichiers);
   const vue = chemin(Object.fromEntries(VUES.map((v, k) => [v, presents.has(fichiers[k]) && fichiers[k]])));

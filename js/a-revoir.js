@@ -2,8 +2,8 @@
 // Gardé sur l'appareil seulement (cahier §2 règle 5), jamais envoyé. Navigateur qui refuse : pas de carnet, sans message.
 // Un mot raté dans « Je m'entraîne » ou « Je vérifie » revient le lendemain, puis 3 et 7 jours plus tard s'il est
 // réussi ; trois réussites et il sort du carnet. Raté : il repart du début.
-import { jour, decaler } from './flammes.js?v=6eb07def';
-import { melanger, variantesPossibles } from './exercices.js?v=6eb07def';
+import { jour, decaler } from './flammes.js?v=1c477f7f';
+import { melanger, variantesPossibles } from './exercices.js?v=1c477f7f';
 
 const CLE = 'a-revoir';
 const DELAIS = [1, 3, 7];

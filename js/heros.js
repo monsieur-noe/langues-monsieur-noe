@@ -253,9 +253,11 @@ const LUNETTES = {
     + fin('M110 112 L120 112', '#fff', 3) + fin('M103 116 L86 112', K, 4.5)),
 };
 
+// `fonce` : visière et côté (celle des récompenses garde ses deux rouges).
+const casquette = (c, fonce = ombre(c)) => forme('M82 94 C82 44 116 28 150 28 C184 28 218 44 218 94 Q150 80 82 94Z', c, `<path d="M176 36 Q206 50 214 90 Q200 86 190 86 Q190 58 176 36Z" fill="${fonce}"/>`)
+  + forme('M84 94 Q150 78 216 94 Q222 106 210 108 Q150 96 90 108 Q78 106 84 94Z', fonce) + `<circle cx="150" cy="30" r="5" fill="${fonce}"/>`;
 const TETE = {
-  casquette: forme('M82 94 C82 44 116 28 150 28 C184 28 218 44 218 94 Q150 80 82 94Z', '#E2403F', '<path d="M176 36 Q206 50 214 90 Q200 86 190 86 Q190 58 176 36Z" fill="#B42F2E"/>')
-    + forme('M84 94 Q150 78 216 94 Q222 106 210 108 Q150 96 90 108 Q78 106 84 94Z', '#B42F2E') + '<circle cx="150" cy="30" r="5" fill="#B42F2E"/>',
+  casquette: casquette('#E2403F', '#B42F2E'),
   bonnet: forme('M80 98 C78 32 120 16 150 16 C180 16 222 32 220 98Z', '#5B4BC4')
     + forme('M76 84 Q150 72 224 84 L224 104 Q150 94 76 104Z', '#7F6EE0') + fin('M100 82 V100 M125 78 V96 M150 77 V95 M175 78 V96 M200 82 V100', '#4a3caa', 3)
     + '<circle cx="150" cy="14" r="16" fill="#F4F1EA"/>',
@@ -329,7 +331,7 @@ const OMBRE_BUSTE = (t) => `<path d="M180 196 Q196 200 200 214 L196 280 Q188 284
 const BANDE = 'M102 268 Q150 278 198 268 L198 284 Q150 294 102 284Z'; // bas du pull, du sweat et du gilet
 const COL = 'M132 193 Q141 200 150 199 Q159 200 168 193 L162 212 L150 201 L138 212Z'; // col de chemise et de polo
 const DENIM = '#5B84C4';
-const LONGUES = ['pull', 'sweat', 'carreaux', 'veste', 'gilet', 'combinaison'];
+const LONGUES = ['chemise', 'pull', 'sweat', 'carreaux', 'veste', 'gilet', 'combinaison'];
 // Formes des hauts, partagées par tous les héros d'une page (ids identiques, géométrie identique).
 const DEFS = `<defs><clipPath id="hb-courtes"><path d="${COURTES}"/></clipPath><clipPath id="hb-buste"><path d="${BUSTE}"/></clipPath></defs>`;
 const pointilles = (d, coul) => fin(d, coul, 2.5).replace('/>', ' stroke-dasharray="7 6"/>');
@@ -404,13 +406,13 @@ function unBras(q, p, manche, longue, tient) {
 const aDroite = (s) => (s ? `<g transform="matrix(-1 0 0 1 300 0)">${s}</g>` : '');
 
 // Le haut (après les bras, qui passent dessous) ; `t` sa couleur, `p` la peau.
-function dessinerHaut(haut, t, p) {
+function dessinerHaut(haut, t, p, jean = DENIM) {
   if (haut === 'robe') return forme(ROBE, t, `<path d="M180 196 Q196 200 200 214 L216 316 Q206 320 198 322 Q200 256 180 196Z" fill="${ombre(t)}" stroke="none"/>`)
     + pointilles('M90 310 Q150 324 210 310', ombre(t)) + miroir(pointilles('M86 230 Q95 237 104 236', ombre(t)));
   if (haut === 'debardeur') return `<path d="${EPAULES}" fill="${p}" stroke="none"/>` + fin('M88 220 Q92 192 120 192 M180 192 Q208 192 212 220', K, 5)
     + forme(DEBARDEUR, t, OMBRE_BUSTE(t)) + pointilles('M108 274 Q150 284 192 274', ombre(t));
   const longue = LONGUES.includes(haut);
-  const fond = haut === 'veste' ? DENIM : t;
+  const fond = haut === 'veste' ? jean : t;
   const clip = longue ? 'hb-buste' : 'hb-courtes';
   const motif = haut === 'carreaux' ? carreaux(t, clip) : haut === 'fleurs' ? fleurettes(clip) : '';
   let s = forme(longue ? BUSTE : COURTES, fond, motif + OMBRE_BUSTE(fond));
@@ -423,7 +425,7 @@ function dessinerHaut(haut, t, p) {
   if (haut === 'sweat') s += forme('M126 236 H174 L182 264 H118Z', teinte(t, 0.9))
     + forme('M118 198 Q150 176 182 198 Q178 212 150 214 Q122 212 118 198Z', ombre(t));
   if (haut === 'veste') s += forme('M134 194 Q150 204 166 194 L168 285 Q150 290 132 285Z', t, `<path d="M156 200 L166 196 L168 285 L160 286Z" fill="${ombre(t)}" stroke="none"/>`)
-    + miroir(forme('M108 220 H128 V238 Q118 242 108 238Z', teinte(DENIM, 0.85)) + pointilles('M118 198 Q112 240 110 278', teinte(DENIM, 1.4)));
+    + miroir(forme('M108 220 H128 V238 Q118 242 108 238Z', teinte(jean, 0.85)) + pointilles('M118 198 Q112 240 110 278', teinte(jean, 1.4)));
   if (haut === 'gilet') s += forme('M134 194 Q150 200 166 194 L150 240Z', '#F4F1EA') + fin('M150 240 V270', K, 3) + boutons([248, 260], teinte(t, 1.5));
   if (haut === 'combinaison') s += fin('M150 204 V284', ombre(t), 3.5) + forme('M162 216 H184 V236 Q173 240 162 236Z', ombre(t));
   return s;
@@ -433,7 +435,7 @@ function detailsCol(haut, t) {
   if (haut === 'sweat') return fin('M143 204 L141 230 M157 204 L159 230', ombre(t), 3.5);
   if (haut === 'maillot') return fin('M137 198 L150 212 L163 198', '#fff', 5);
   if (haut === 'polo') return forme(COL, teinte(t, 0.88)) + fin('M150 204 V226', ombre(t), 3) + boutons([212, 222]);
-  if (haut === 'carreaux' || haut === 'fleurs') return forme(COL, haut === 'fleurs' ? teinte(t, 0.88) : '#F4F1EA') + fin('M150 204 V282', ombre(t), 3) + boutons([220, 240, 260]);
+  if (haut === 'carreaux' || haut === 'fleurs' || haut === 'chemise') return forme(COL, haut !== 'carreaux' ? teinte(t, 0.88) : '#F4F1EA') + fin('M150 204 V282', ombre(t), 3) + boutons([220, 240, 260]);
   if (haut === 'robe' || haut === 'tshirt' || haut === 'debardeur') return fin('M134 198 Q150 208 166 198', ombre(t), 3);
   return '';
 }
@@ -665,8 +667,11 @@ export const hautTete = (h) => { // le casque monte plus haut que le crâne
 };
 
 // Le héros en entier, dans un cadre de 300 × 444 ; `expression` : content, attaque ou aie (cahier §7.12).
-export function dessinerHeros(h, expression = 'content') {
-  const v = valeurs(h);
+export const dessinerHeros = (h, expression = 'content') => dessiner(valeurs(h), expression, chapeauPorte());
+// Un personnage décrit dans un chapitre (js/personnage.js : « Lis et dessine », « Habille le personnage ») : les choix par
+// défaut, changés par `v` ; ses pièces à lui : echarpe, casquette, chaussettes, veste et barbe (des couleurs). Jamais de chapeau de fête.
+export const dessinerPersonnage = (v) => dessiner({ ...valeurs({}), ...v }, 'content', false);
+function dessiner(v, expression, avecFete) {
   const { peau: p, coiffure, cheveux: ch, haut, couleur: t } = v;
   const combi = haut === 'combinaison';
   const bas = combi ? 'jean' : v.bas;
@@ -683,10 +688,10 @@ export function dessinerHeros(h, expression = 'content') {
   // Derrière tout, cheveux compris ; groupe `cape` : elle flotte à l'entrée et à la victoire (jeu-boss.js).
   s += stature((AILES[v.ailes] || '') + (v.cape ? `<g class="cape">${cape(v.cape)}</g>` : ''));
   // Chapeau de sorcière (pointe étroite) : les cheveux ne dépassent que sous le bord (pointes, afro).
-  const sousChapeau = (x) => (chapeauPorte() && feteDuJour === 'halloween' && x
+  const sousChapeau = (x) => (avecFete && feteDuJour === 'halloween' && x
     ? `<defs><clipPath id="hb-sous-chapeau"><rect x="-50" y="96" width="400" height="400"/></clipPath></defs><g clip-path="url(#hb-sous-chapeau)">${x}</g>` : x);
   s += sousChapeau((ARRIERE[coiffure] || (() => ''))(ch));
-  let corps = jambesDe(bas, cb, p, yb) + chaussures(v.chaussures, v.couleurChaussures, p, yb) + dessusBas(bas, cb);
+  let corps = jambesDe(bas, cb, p, yb) + (v.chaussettes ? miroir(forme(`M110 322 H141 V${yb} H110Z`, v.chaussettes, fin('M112 332 H139', ombre(v.chaussettes)))) : '') + chaussures(v.chaussures, v.couleurChaussures, p, yb) + dessusBas(bas, cb);
   if (fauteuil) corps += `<rect x="92" y="282" width="116" height="22" rx="8" fill="#888780"/><rect x="100" y="386" width="100" height="10" rx="5" fill="#888780"/>`;
   // Pose (v1.99) : le bras qui tient un objet ne se pose pas sur la hanche ; avec le bouclier (bras droit), le coucou
   // et le pouce passent à la main gauche, qui est libre.
@@ -696,9 +701,9 @@ export function dessinerHeros(h, expression = 'content') {
   if (tient && kg === 'hanche') kg = 'bas';
   if (bouclier && kd === 'hanche') kd = 'bas';
   const qg = POS[kg], qd = POS[kd];
-  const manche = haut === 'veste' ? DENIM : t, longue = LONGUES.includes(haut);
+  const denim = v.veste || DENIM, manche = haut === 'veste' ? denim : t, longue = LONGUES.includes(haut);
   const bg = unBras(qg, p, manche, longue, tient), bd = unBras(qd, p, manche, longue, false);
-  corps += bg.dessous + aDroite(bd.dessous) + dessinerHaut(haut, t, p);
+  corps += bg.dessous + aDroite(bd.dessous) + dessinerHaut(haut, t, p, denim);
   const salopette = !combi && (bas === 'salopette' || bas === 'salopetteShort') && haut !== 'robe';
   if (salopette) corps += bavette(cb);
   corps += forme('M139 178 L139 198 Q150 204 161 198 L161 178Z', p, `<path d="M139 182 Q150 194 161 182 L161 190 Q150 198 139 190Z" fill="${ombre(p)}" stroke="none"/>`);
@@ -723,6 +728,8 @@ export function dessinerHeros(h, expression = 'content') {
     const [y, k] = salopette ? [264, 0.8] : haut === 'veste' ? [246, 0.7] : haut === 'gilet' ? [252, 0.6] : [240, 1];
     corps += `<g transform="translate(150 ${y}) scale(${k})" stroke-width="4">${MOTIF[v.motif]}</g>`;
   }
+  if (v.echarpe) corps += forme('M156 212 L180 208 L184 264 L160 268Z', v.echarpe, fin('M162 256 L182 253', ombre(v.echarpe)))
+    + forme('M112 184 Q150 208 188 184 L192 206 Q150 230 108 206Z', v.echarpe);
   s += stature(corps);
   // Tête : oreilles, visage et son ombre, joues, yeux, nez, bouche, cheveux, lunettes, chapeau.
   s += miroir(forme('M90 98 C70 92 64 120 72 132 C78 142 90 140 92 132Z', p) + fin('M80 108 C74 118 78 128 86 130', K, 3));
@@ -730,11 +737,12 @@ export function dessinerHeros(h, expression = 'content') {
   s += `<defs><clipPath id="hb-v-${v.contour}"><path d="${VISAGES[v.contour]}"/></clipPath></defs>`
     + forme(VISAGES[v.contour], p, `<path clip-path="url(#hb-v-${v.contour})" d="M188 56 C206 80 210 130 190 160 C178 174 164 180 150 182 C176 182 214 160 216 104 C216 80 204 64 188 56Z" fill="${ombre(p)}" stroke="none"/>`);
   s += joues(v.visage) + yeux(v.yeux, expression, coiffure === 'rasés' ? teinte(p, 0.45) : ch, v.couleurYeux)
-    + fin('M146 130 C138 138 142 148 152 147 C158 146 160 141 156 138', K, 3) + BOUCHE[expression];
-  s += sousChapeau((AVANT[coiffure] || (() => ''))(ch));
+    + fin('M146 130 C138 138 142 148 152 147 C158 146 160 141 156 138', K, 3) + (v.barbe ? forme('M88 122 C92 168 116 198 150 198 C184 198 208 168 212 122 C204 146 190 152 176 150 Q150 142 124 150 C110 152 96 146 88 122Z', v.barbe) : '') + BOUCHE[expression];
+  s += sousChapeau((AVANT[v.casquette && coiffure === 'courts' ? 'carré' : coiffure] || (() => ''))(ch));
   if (v.lunettes) s += LUNETTES[v.lunettes];
-  if (v.armure.includes('c')) s += casque(metal); // le casque remplace ce qui est « sur la tête »
-  else if (chapeauPorte()) s += `<g class="chapeau-fete">${CHAPEAUX[feteDuJour]}</g>`;
+  if (v.casquette) s += casquette(v.casquette); // sans l'épi des cheveux courts, qui la traverserait
+  else if (v.armure.includes('c')) s += casque(metal); // le casque remplace ce qui est « sur la tête »
+  else if (avecFete) s += `<g class="chapeau-fete">${CHAPEAUX[feteDuJour]}</g>`;
   else if (v.tete) s += TETE[v.tete];
   s += '</g>';
   // Compagnon assis à côté du héros, sur le sol (quelle que soit sa taille).

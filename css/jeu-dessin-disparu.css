@@ -1,8 +1,8 @@
 /* Jeu « Le dessin disparu » : 5 cases (3 + 2), le mot écrit sous chaque dessin, puis les mots à choisir. */
-.grille-dd { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; width: 100%; max-width: 30rem; }
+.grille-dd { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; width: 100%; max-width: 30rem; }
 .case-dd {
-  flex: 0 0 calc((100% - 1.5rem) / 3); /* 3 par ligne, la seconde ligne centrée */
-  min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .3rem;
+  flex: 0 0 calc((100% - .8rem) / 3); /* 3 par ligne, la seconde ligne centrée */
+  min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .3rem .1rem;
   font: inherit; color: var(--encre);
   background: var(--surface); border: 2px solid var(--trait); border-radius: 1.25rem; box-shadow: var(--ombre);
 }
@@ -20,7 +20,7 @@ button.case-dd:active { transform: scale(.97); }
   font-size: 3rem; font-weight: 700; color: var(--acc);
   border: 3px dashed var(--trait); border-radius: 1.25rem;
 }
-.mot-dd { font-size: 1.25rem; text-align: center; overflow-wrap: break-word; hyphens: auto; } /* coupé seulement s'il ne tient pas seul */
+.mot-dd { max-width: 100%; font-size: 1.25rem; text-align: center; overflow-wrap: break-word; hyphens: auto; } /* coupé seulement s'il ne tient pas seul */
 /* Phase 2 : les mots s'effacent (place gagnée sur téléphone) ; un dessin s'efface en fondu, le « ? » apparaît. */
 .phase2 .mot-dd { display: none; }
 .disparu .dessin-dd > :first-child { opacity: 0; }

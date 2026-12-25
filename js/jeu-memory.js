@@ -1,12 +1,12 @@
 // Jeu « Le memory qui parle » (cahier 7.9) : des cartes retournées ; chaque paire = une carte « son »
 // (qui dit le mot quand on la retourne) et la carte de son indice (dessin, couleur, chiffre, ou le français).
 // Deux cartes qui ne vont pas ensemble se retournent seules après environ une seconde. Pas de limite de coups.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel } from './cartes.js?v=6eb07def';
-import { melanger, bilanEntraine } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel, coupures } from './cartes.js?v=1c477f7f';
+import { melanger, tirer, bilanEntraine } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 const PAIRES = 6;
 const PAUSE = 1000; // le temps de voir les deux cartes avant qu'elles se retournent (pas un chronomètre)
@@ -14,7 +14,7 @@ const avecSon = (contenu) => contenu.mots.filter((m) => m.son || muet); // versi
 
 // Les cartes : pour chaque mot tiré (6 au plus), une carte « son » et une carte « indice », mélangées.
 export function jeuMemory(mots, paires = PAIRES) {
-  return melanger(melanger(mots).slice(0, paires).flatMap((mot) => [{ mot, son: true }, { mot, son: false }]));
+  return melanger(tirer(mots, Math.min(paires, mots.length)).flatMap((mot) => [{ mot, son: true }, { mot, son: false }]));
 }
 export const vontEnsemble = (a, b) => a.mot === b.mot && a.son !== b.son;
 
@@ -37,7 +37,7 @@ function lancer(zone, contenu) {
   const boutons = cartes.map((c) => {
     // Un son par carte « son », joué par le lecteur unique du site.
     const lecteur = c.son && !muet ? creerLecteur(cheminSon(c.mot, dossier), { nom: 'le mot' }) : null;
-    const face = el('span', { class: 'face-memory' }, c.son ? (muet ? el('span', { class: 'mot', lang: langue }, c.mot.mot) : icone('haut-parleur')) : visuel(c.mot, c.mot.ind, langue));
+    const face = el('span', { class: 'face-memory' }, c.son ? (muet ? el('span', { class: 'mot', lang: langue }, coupures(c.mot.mot, langue)) : icone('haut-parleur')) : visuel(c.mot, c.mot.ind, langue));
     face.querySelector('img')?.setAttribute('loading', 'eager'); // face cachée : l'image doit être prête avant qu'on la retourne
     const b = el('button', { type: 'button', class: 'reponse carte-memory', 'aria-label': 'Carte cachée' },
       el('span', { class: 'dos-memory', 'aria-hidden': 'true' }, '?'), face);

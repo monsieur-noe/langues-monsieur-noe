@@ -36,3 +36,22 @@ presenter-2 | Ik / ben / 8 / jaar / oud. | savoir-se-presenter
 presenter-3 | Ik / woon / in / Charleroi. | savoir-se-presenter | drie
 presenter-4 | Ik / ben / een jongen (of meisje) | savoir-se-presenter | zeven
 presenter-5 | Ik / zit / in / het / derde / leerjaar. | savoir-se-presenter | vijf
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+zin-1 | Hallo, / ik / ben / Emma. | | vijf
+zin-2 | Ik / ben / 9 / jaar / oud.
+zin-3 | Ik / ben / 10 / jaar / oud.
+zin-4 | Ik / woon / in / Brussel. | | acht
+zin-5 | Ik / woon / in / Namen. | | zes
+zin-6 | Ik / woon / in / België. | | nul
+zin-7 | Ik / ben / een / jongen. | | negen
+zin-8 | Ik / ben / een / meisje. | | tien
+zin-9 | Ik / zit / in / het / tweede / leerjaar. | | twee
+zin-10 | Ik / zit / in / het / vierde / leerjaar. | | acht
+zin-11 | Ik / ben / Lucas / en / ik / woon / in / Luik. | | drie
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire mon prénom et mon âge. | entraine/ordre
+sais-2 | Je sais compter de 0 à 10. | decouvre
+sais-3 | Je sais écrire les nombres que j'entends. | entraine/dictees

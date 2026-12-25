@@ -1,9 +1,9 @@
 // Briques de la version anglaise P6 : sauvegarde (sa propre clé), étapes, solutions, étoiles, bulles en anglais.
 // Le reste (cadenas, indices, fenêtre, sapin) vient de ../escape-noel/commun.js.
-import { el } from '../js/outils.js?v=6eb07def';
-import { EN } from './donnees.js?v=6eb07def';
-import { svg, pointsEtoile } from '../escape-noel/commun.js?v=6eb07def';
-import { DONNEES as D } from '../escape-noel/donnees.js?v=6eb07def';
+import { el } from '../js/outils.js?v=1c477f7f';
+import { EN } from './donnees.js?v=1c477f7f';
+import { svg, pointsEtoile } from '../escape-noel/commun.js?v=1c477f7f';
+import { DONNEES as D } from '../escape-noel/donnees.js?v=1c477f7f';
 
 // ---------- Sauvegarde sur la tablette : clé à part, pour ne jamais gêner la version néerlandaise ----------
 export const CLE = 'escapeNoelEnP6';
@@ -45,7 +45,7 @@ export function etoile(nom, avecChiffre = true, v = 'A') {
   const n = getal(nom, v);
   return svg('0 0 200 200', `<polygon points="${pointsEtoile(100, 106, 96)}" fill="${D.sterren[nom].kleur}" stroke="#13203b" stroke-width="7" stroke-linejoin="round"/>`
     + (avecChiffre ? `<circle cx="100" cy="112" r="38" fill="#fff" stroke="#13203b" stroke-width="5"/><text x="100" y="131" text-anchor="middle" font-size="56" font-weight="700" fill="#13203b">${n}</text>` : ''),
-  avecChiffre ? `Star ${EN.kleuren[nom]} : ${n}` : `Star ${EN.kleuren[nom]}`);
+  avecChiffre ? `The ${EN.kleuren[nom]} star: ${n}` : `The ${EN.kleuren[nom]} star`);
 }
 
 // ---------- Images : celles de la version néerlandaise (../escape-noel/images/<id>.png), sinon l'emoji ----------

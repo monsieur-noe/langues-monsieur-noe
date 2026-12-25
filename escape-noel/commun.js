@@ -1,6 +1,6 @@
 // Briques communes de l'escape game de Noël : sauvegarde, images, cadenas, indices, étoiles, sapin. Aucun son (décidé le 2026-12-11).
-import { el } from '../js/outils.js?v=6eb07def';
-import { DONNEES as D } from './donnees.js?v=6eb07def';
+import { el } from '../js/outils.js?v=1c477f7f';
+import { DONNEES as D } from './donnees.js?v=1c477f7f';
 
 // ---------- Sauvegarde sur la tablette (une seule clé, aucune donnée personnelle) ----------
 export const CLE = 'escapeNoel2026';
@@ -89,10 +89,12 @@ export function etoile(nom, avecChiffre = true, v = 'A') {
   const { kleur } = D.sterren[nom], getal_ = getal(nom, v);
   return svg('0 0 200 200', `<polygon points="${pointsEtoile(100, 106, 96)}" fill="${kleur}" stroke="#13203b" stroke-width="7" stroke-linejoin="round"/>`
     + (avecChiffre ? `<circle cx="100" cy="112" r="38" fill="#fff" stroke="#13203b" stroke-width="5"/><text x="100" y="131" text-anchor="middle" font-size="56" font-weight="700" fill="#13203b">${getal_}</text>` : ''),
-  avecChiffre ? `Ster ${nom} : ${getal_}` : `Ster ${nom}`);
+  avecChiffre ? `${nomEtoile(nom)}: ${getal_}` : nomEtoile(nom));
 }
 
 // ---------- Barre de progression : un sapin, la lettre et 6 emplacements d'étoiles ----------
+// « De groene ster » : la couleur s'accorde devant le nom (oranje ne change pas).
+export const nomEtoile = (nom) => `De ${{ groen: 'groene', geel: 'gele', rood: 'rode', blauw: 'blauwe', paars: 'paarse' }[nom] ?? nom} ster`;
 export const ORDRE_ETOILES = ['groen', 'geel', 'rood', 'blauw', 'oranje', 'paars'];
 // faites = nombre d'étoiles gagnées ; avecLettre = la lettre est trouvée ; neuve = la dernière étoile vient d'être gagnée (elle s'allume).
 // noms = les étoiles de la version (4 dans la version courte).

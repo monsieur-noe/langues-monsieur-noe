@@ -1,15 +1,15 @@
 // Jeu « Le memory des paires » (v1.65, grammaire) : les lignes de [paires] (« he | is »), deux cartes écrites par paire.
 // Deux cartes vont ensemble si elles forment une paire du fichier, par leur texte : « is » va avec he, she et it.
 // Même allure que « Le memory qui parle » ; sans son, il est pareil dans la version muette.
-import { el, icone } from './outils.js?v=6eb07def';
-import { melanger, bilanEntraine } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone } from './outils.js?v=1c477f7f';
+import { melanger, tirer, bilanEntraine } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 const PAIRES = 6;
 const PAUSE = 1000; // le temps de voir les deux cartes avant qu'elles se retournent (pas un chronomètre)
 
 export function cartesPaires(paires, n = PAIRES) {
-  return melanger(melanger(paires).slice(0, n).flatMap((p) => [{ texte: p.a, cote: 'a' }, { texte: p.b, cote: 'b' }]));
+  return melanger(tirer(paires, Math.min(n, paires.length)).flatMap((p) => [{ texte: p.a, cote: 'a' }, { texte: p.b, cote: 'b' }]));
 }
 export const vontEnsemblePaires = (paires, x, y) => x.cote !== y.cote
   && paires.some((p) => p.a === (x.cote === 'a' ? x : y).texte && p.b === (x.cote === 'a' ? y : x).texte);

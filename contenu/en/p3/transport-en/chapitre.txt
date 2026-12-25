@@ -31,3 +31,53 @@ motorcycle | motorcycle | la moto | motor.svg
 # de transport. C'est pourquoi ce chapitre n'a pas de « Mots en ordre ».
 transport-p1 | How do you go to school? | Comment vas-tu à l'école ?
 transport-p2 | I go to school... | Je vais à l'école en vélo / à pied.
+
+[ordre]
+# id | cases | son à écouter à la fin (facultatif) | intrus (facultatif)
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+sentence-1 | How / do / you / go / to / school? | transport-p1 | bus
+sentence-2 | I / go / to / school / by / bus. | | bicycle
+sentence-3 | I / go / to / school / by / bicycle. | | train
+sentence-4 | I / go / to / school / on foot. | | car
+sentence-5 | I / go / to / school / by / car. | | boat
+sentence-6 | I / go / to / school / by / train. | | taxi
+sentence-7 | I / go / to / school / by / metro. | | plane
+sentence-8 | Do / you / go / to / school / by / bus? | | metro
+sentence-9 | The / bus / is / blue. | | bicycle
+sentence-10 | The / boat / is / red. | | car
+sentence-11 | The / metro / is / green. | | motorcycle
+sentence-12 | The / motorcycle / is / blue. | | train
+sentence-13 | The / train / is / red. | | taxi
+sentence-14 | There / are / two / red / bicycles. | | on foot
+sentence-15 | There / are / three / yellow / cars. | | on foot
+sentence-16 | There / are / two / blue / boats. | | on foot
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | The bus is red. | Le bus est rouge. | bus=red
+dessin-2 | The car is blue. | La voiture est bleue. | auto=blue
+dessin-3 | The bicycle is green. | Le vélo est vert. | fiets=green
+dessin-4 | The boat is yellow. | Le bateau est jaune. | boot=yellow
+dessin-5 | The train is orange. | Le train est orange. | trein=orange
+dessin-6 | The taxi is black. | Le taxi est noir. | taxi=black
+dessin-7 | The plane is grey. | L'avion est gris. | vliegtuig=gray
+dessin-8 | The motorcycle is purple. | La moto est mauve. | motor=purple
+dessin-9 | The metro is green. | Le métro est vert. | metro=green
+dessin-10 | The car is red. The bicycle is blue. | La voiture est rouge. Le vélo est bleu. | auto=red + fiets=blue
+dessin-11 | The bus is yellow. The taxi is black. | Le bus est jaune. Le taxi est noir. | bus=yellow + taxi=black
+dessin-12 | The train is green. The boat is red. | Le train est vert. Le bateau est rouge. | trein=green + boot=red
+dessin-13 | The bicycle is pink. The car is brown. | Le vélo est rose. La voiture est brune. | fiets=pink + auto=brown
+dessin-14 | The plane is blue. The bus is red. | L'avion est bleu. Le bus est rouge. | vliegtuig=blue + bus=red
+dessin-15 | The motorcycle is black. The taxi is yellow. | La moto est noire. Le taxi est jaune. | motor=black + taxi=yellow
+dessin-16 | The boat is white. The metro is orange. | Le bateau est blanc. Le métro est orange. | boot=white + metro=orange
+dessin-17 | There are two red bicycles. | Il y a deux vélos rouges. | fiets=red + fiets=red
+dessin-18 | There are two blue boats. | Il y a deux bateaux bleus. | boot=blue + boot=blue
+dessin-19 | There are three yellow cars. | Il y a trois voitures jaunes. | auto=yellow + auto=yellow + auto=yellow
+dessin-20 | There are three green buses. | Il y a trois bus verts. | bus=green + bus=green + bus=green
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire comment je vais à l'école. | decouvre
+sais-2 | Je sais nommer dix moyens de transport. | entraine
+sais-3 | Je sais dire la couleur d'un bus ou d'un vélo. | entraine/couleurs

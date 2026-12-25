@@ -1,12 +1,12 @@
 // Jeu « Les jumeaux » (cahier 7.9, demandé le 2026-11-08) : la carte A montre 4 dessins, la carte B 4 mots
 // (haut-parleurs, ou mots écrits dans la version sans son). Un seul mot de B va avec un dessin de A : l'enfant touche ce dessin.
 // 8 manches, un jumeau différent à chaque fois. Version difficile : 6 + 6. Rien n'est enregistré.
-import { el, icone, muet } from './outils.js?v=6eb07def';
-import { cheminSon } from './donnees.js?v=6eb07def';
-import { creerLecteur, arreter } from './audio.js?v=6eb07def';
-import { visuel } from './cartes.js?v=6eb07def';
-import { melanger, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=6eb07def';
-import { avatar } from './avatar.js?v=6eb07def';
+import { el, icone, muet } from './outils.js?v=1c477f7f';
+import { cheminSon } from './donnees.js?v=1c477f7f';
+import { creerLecteur, arreter } from './audio.js?v=1c477f7f';
+import { visuel, coupures } from './cartes.js?v=1c477f7f';
+import { melanger, neufs, noter, sansArticle, bilanEntraine, compteur, bravo, fete } from './exercices.js?v=1c477f7f';
+import { avatar } from './avatar.js?v=1c477f7f';
 
 const MANCHES = 8;
 const utilisables = (contenu) => contenu.mots.filter((m) => m.son || muet); // version muette : le mot est écrit
@@ -56,7 +56,7 @@ function assez(pool, taille) {
 export function planJumeaux(pool, cote, manches = MANCHES) {
   const taille = 2 * cote - 1;
   const plan = [];
-  for (const jumeau of melanger(pool)) {
+  for (const jumeau of neufs(pool)) {
     if (plan.length === manches) break;
     const mots = choisir(jumeau, pool, taille);
     if (mots.length < taille) continue; // ce jumeau se confond avec trop de mots : on en prend un autre
@@ -67,6 +67,7 @@ export function planJumeaux(pool, cote, manches = MANCHES) {
       b: melanger([jumeau, ...autres.slice(cote - 1)]),
     });
   }
+  noter(plan.map((m) => m.jumeau));
   return plan;
 }
 
@@ -105,7 +106,7 @@ function ajouterPictogramme() {
 if (typeof document !== 'undefined') {
   ajouterPictogramme();
   if (!document.querySelector('link[href*="jeu-jumeaux.css"]')) {
-    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-jumeaux.css?v=6eb07def' }));
+    document.head.append(el('link', { rel: 'stylesheet', href: 'css/jeu-jumeaux.css?v=1c477f7f' }));
   }
 }
 
@@ -126,7 +127,7 @@ function manche(q, ctx, rang, total, fin) {
   // Carte B : un haut-parleur par mot (avec sa forme), ou le mot écrit.
   const motsB = q.b.map((m, k) => {
     const lecteur = muet ? null : creerLecteur(cheminSon(m, dossier), { nom: `le mot ${FORMES[k][0]}`, avecBarre: false, lent: false });
-    const bloc = el('div', { class: 'mot-jumeaux' }, muet ? el('span', { class: 'mot', lang: langue }, m.mot) : forme(k), lecteur || '');
+    const bloc = el('div', { class: 'mot-jumeaux' }, muet ? el('span', { class: 'mot', lang: langue }, coupures(m.mot, langue)) : forme(k), lecteur || '');
     return bloc;
   });
   const bJumeau = motsB[q.b.indexOf(q.jumeau)];

@@ -189,7 +189,11 @@ Les images viennent plus tard, quand vous les avez (partie 4). En attendant, les
 - `liste: Les mois` dans `[mots]` : range les mots qui suivent dans une liste de « Je découvre ». Dans `[phrases]`, avec **exactement le même nom**, elle range les phrases avec cette liste.
 - La **dictée de mots** n'a pas de ligne à écrire : le site la fabrique seul dès que le chapitre a au moins 5 mots avec leur son.
 - `dates | Les dates | dates:` dans `[dictees]` : une dictée de dates tirées au hasard (il faut les jours, les mois et les nombres de 1 à 31 dans `[mots]`, avec leur son).
-- `[ordre]` : le jeu « Mots en ordre », une ligne par manche ; la 4e colonne donne un intrus (un mot en trop à laisser de côté).
+- `[ordre]` : le jeu « Mots en ordre », une ligne par manche ; la 4e colonne donne un intrus (un mot en trop à laisser de côté). Une partie prend 8 lignes : 16 au moins donnent deux parties différentes de suite.
+- `[dessins]` : le jeu « Lis et dessine », une phrase par ligne, **sans rien enregistrer**. Pour chaque nouveau chapitre, demandez à Claude si ce jeu convient : il écrit les phrases, vous les relisez.
+- `[habille]` : l'exercice « Habille le personnage », pour un chapitre sur les vêtements.
+- `[je-sais]` : le bloc « Je sais déjà… », 2 ou 3 phrases « Je sais… » avec l'exercice où s'entraîner. Pour changer une phrase, corrigez seulement la 2e colonne.
+- L'exercice **« 25 ou 52 ? »** n'a pas de ligne à écrire : il apparaît seul en néerlandais si le chapitre a les nombres jusqu'à 100 avec leur son.
 - `[fin-de-phrase]` : l'exercice « Het is… », une ligne par manche ; la dernière colonne nomme le mot qui donne l'image et le son.
 
 ## 6. Vérifier votre travail avec la page de contrôle

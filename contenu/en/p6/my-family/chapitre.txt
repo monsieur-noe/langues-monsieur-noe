@@ -109,7 +109,7 @@ family-p4 | Sophie is Amira's mother. | Sophie est la mère d'Amira. | Amira's |
 family-p5 | Amira has a brother. | Amira a un frère. | has | have, is
 family-p6 | My grandfather has a beard. | Mon grand-père a une barbe. | has | have, is
 family-p7 | My aunt has curly hair. | Ma tante a les cheveux bouclés. | has | have, is
-family-p8 | Eva has freckles. | Eva a des taches de rousseur. | freckles | glasses, beard, tall
+family-p8 | Eva has freckles. | Eva a des taches de rousseur. | freckles | sister, beard, tall
 family-p9 | Marc is very tall. | Marc est très grand. | is | are, has
 family-p10 | Eva doesn't have glasses. | Eva n'a pas de lunettes. | doesn't | don't, isn't, aren't
 family-p11 | Do you have a sister? | As-tu une sœur ? | Do | Does, Are
@@ -118,7 +118,7 @@ family-p12 | Is Lina your sister? | Lina est-elle ta sœur ? | Is | Are, Has
 [ordre]
 # id | cases | son à écouter à la fin | intrus
 family-order-1 | I / am / eleven. | family-p1 | glasses
-family-order-2 | Noah / and / Eva / are / twins. | family-p2 | freckles
+family-order-2 | Noah and Eva / are / twins. | family-p2 | freckles
 family-order-3 | Sophie / is / Amira's / mother. | family-p4 | glasses
 family-order-4 | Amira / has / a / brother. | family-p5 | freckles
 family-order-5 | My / grandfather / has / a / beard. | family-p6 | twins
@@ -126,6 +126,17 @@ family-order-6 | My / aunt / has / curly / hair. | family-p7 | baby
 family-order-7 | Marc / is / very / tall. | family-p9 | cousin
 family-order-8 | Eva / doesn't / have / glasses. | family-p10 | father
 family-order-9 | Do / you / have / a / sister? | family-p11 | freckles
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+family-order-10 | Lina / is / a / baby. | family-p3 | glasses
+family-order-11 | Eva / has / freckles. | family-p8 | tall
+family-order-12 | Is / Lina / your / sister? | family-p12 | beard
+family-order-13 | My / mother / has / long / hair. | | twins
+family-order-14 | My / brother / is / very / tall. | | glasses
+family-order-15 | My / parents / have / glasses. | | beard
+family-order-16 | My / uncle / has / a / beard. | | glasses
+family-order-17 | Does / your / cousin / have / freckles? | | glasses
+family-order-18 | My / sister / doesn't / have / curly / hair. | | beard
 
 [tri]
 # « To be or to have ? » (Je trie) : l'enfant range chaque mot dans la boîte « I am » ou « I have ».
@@ -142,3 +153,36 @@ tobehave-9 | a sister | I have
 tobehave-10 | long hair | I have
 tobehave-11 | cold | I am
 tobehave-12 | a beard | I have
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+tobehave-13 | ten years old | I am
+tobehave-14 | short | I am
+tobehave-15 | blond | I am
+tobehave-16 | an only child | I am
+tobehave-17 | a cousin | I have
+tobehave-18 | an uncle | I have
+tobehave-19 | curly hair | I have
+tobehave-20 | straight hair | I have
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | My mother has long hair. | Ma mère a les cheveux longs. | personne: coiffure=longs, cheveux=bruns, t-shirt=purple
+dessin-2 | My father has a beard. | Mon père a une barbe. | personne: coiffure=courts, cheveux=bruns, barbe=brown
+dessin-3 | My brother has short hair. | Mon frère a les cheveux courts. | personne: coiffure=courts, cheveux=blonds
+dessin-4 | My sister has freckles. | Ma sœur a des taches de rousseur. | personne: coiffure=longs, cheveux=roux, visage=taches de rousseur, t-shirt=green
+dessin-5 | My aunt has curly hair. | Ma tante a les cheveux bouclés. | personne: coiffure=bouclés, cheveux=noirs, t-shirt=yellow
+dessin-6 | My grandfather has a beard and glasses. | Mon grand-père a une barbe et des lunettes. | personne: coiffure=courts, cheveux=gray, barbe=gray, lunettes=rondes
+dessin-7 | My grandmother has curly hair and glasses. | Ma grand-mère a les cheveux bouclés et des lunettes. | personne: coiffure=bouclés, cheveux=gray, lunettes=rondes, jurk=purple
+dessin-8 | My uncle has short hair and a beard. | Mon oncle a les cheveux courts et une barbe. | personne: coiffure=courts, cheveux=noirs, barbe=black, t-shirt=green
+dessin-9 | My cousin has long blond hair. | Ma cousine a de longs cheveux blonds. | personne: coiffure=longs, cheveux=blonds, t-shirt=pink
+dessin-10 | My brother is tall. My sister is short. | Mon frère est grand. Ma sœur est petite. | personne: coiffure=courts, cheveux=bruns, taille=grande + personne: coiffure=longs, cheveux=bruns, t-shirt=pink, taille=petite
+dessin-11 | My stepfather is tall. My mother is short. | Mon beau-père est grand. Ma mère est petite. | personne: coiffure=courts, cheveux=noirs, t-shirt=orange, taille=grande + personne: coiffure=longs, cheveux=blonds, t-shirt=purple, taille=petite
+dessin-12 | The twins have glasses. | Les jumeaux ont des lunettes. | personne: coiffure=courts, cheveux=bruns, lunettes=rondes, t-shirt=green + personne: coiffure=courts, cheveux=bruns, lunettes=rondes, t-shirt=green
+dessin-13 | My brother has curly hair and freckles. | Mon frère a les cheveux bouclés et des taches de rousseur. | personne: coiffure=bouclés, cheveux=roux, visage=taches de rousseur
+dessin-14 | My sister has straight hair and glasses. | Ma sœur a les cheveux raides et des lunettes. | personne: coiffure=longs, cheveux=noirs, lunettes=rondes, t-shirt=yellow
+dessin-15 | My parents have glasses. | Mes parents ont des lunettes. | personne: coiffure=courts, cheveux=noirs, lunettes=rondes, taille=grande + personne: coiffure=longs, cheveux=roux, lunettes=rondes, t-shirt=pink
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais présenter ma famille. | decouvre
+sais-2 | Je sais décrire une personne. | joue/dessine
+sais-3 | Je sais poser des questions sur la famille. | entraine/ordre

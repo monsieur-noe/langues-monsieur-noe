@@ -42,3 +42,47 @@ is | is
 8 | acht
 9 | negen
 10 | tien
+
+[ordre]
+# id | cases | son à écouter à la fin (facultatif) | intrus (facultatif)
+# Lignes ajoutées par Claude le 2026-12-24 (plus de parties différentes). À relire par l'enseignant.
+# Son de la 3e colonne : une phrase déjà enregistrée. Sans son : la phrase n'a pas besoin d'enregistrement.
+zin-1 | Wat / is / je / lievelingskleur? | lievelingskleur-vraag | rood
+zin-2 | Mijn / lievelingskleur / is / blauw.
+zin-3 | Mijn / lievelingskleur / is / groen.
+zin-4 | Is / je / lievelingskleur / paars?
+zin-5 | Auto / nummer / één / is / rood.
+zin-6 | Auto / nummer / drie / is / geel.
+zin-7 | Auto / nummer / vijf / is / blauw.
+zin-8 | Auto / nummer / acht / is / oranje.
+zin-9 | Auto / nummer / tien / is / zwart.
+zin-10 | De / auto / is / grijs.
+zin-11 | Mijn / auto / is / wit.
+zin-12 | Is / de / auto / bruin?
+zin-13 | Ja, / de / auto / is / bruin.
+zin-14 | Nee, / de / auto / is / roze.
+zin-15 | De / auto / is / rood / en / zwart.
+zin-16 | Auto / nummer / twee / is / wit / en / blauw.
+
+[dessins]
+# « Lis et dessine » : id | phrase | français | dessin du site. Jamais de son. À relire par l'enseignant (2026-12-24).
+dessin-1 | Auto nummer één is rood. Auto nummer twee is blauw. | La voiture 1 est rouge. La voiture 2 est bleue. | auto=red + auto=blue
+dessin-2 | Auto nummer één is geel. Auto nummer twee is groen. | La voiture 1 est jaune. La voiture 2 est verte. | auto=yellow + auto=green
+dessin-3 | Auto nummer één is zwart. Auto nummer twee is oranje. | La voiture 1 est noire. La voiture 2 est orange. | auto=black + auto=orange
+dessin-4 | Auto nummer één is roze. Auto nummer twee is bruin. | La voiture 1 est rose. La voiture 2 est brune. | auto=pink + auto=brown
+dessin-5 | Auto nummer één is grijs. Auto nummer twee is rood. | La voiture 1 est grise. La voiture 2 est rouge. | auto=gray + auto=red
+dessin-6 | Auto nummer één is paars. Auto nummer twee is geel. | La voiture 1 est mauve. La voiture 2 est jaune. | auto=purple + auto=yellow
+dessin-7 | Auto nummer één is blauw. Auto nummer twee is wit. | La voiture 1 est bleue. La voiture 2 est blanche. | auto=blue + auto=white
+dessin-8 | Auto nummer één is groen. Auto nummer twee is roze. | La voiture 1 est verte. La voiture 2 est rose. | auto=green + auto=pink
+dessin-9 | Auto nummer één is oranje. Auto nummer twee is paars. | La voiture 1 est orange. La voiture 2 est mauve. | auto=orange + auto=purple
+dessin-10 | Auto nummer één is rood. Auto nummer twee is geel. Auto nummer drie is groen. | La voiture 1 est rouge. La voiture 2 est jaune. La voiture 3 est verte. | auto=red + auto=yellow + auto=green
+dessin-11 | Auto nummer één is blauw. Auto nummer twee is oranje. Auto nummer drie is zwart. | La voiture 1 est bleue. La voiture 2 est orange. La voiture 3 est noire. | auto=blue + auto=orange + auto=black
+dessin-12 | Auto nummer één is roze. Auto nummer twee is grijs. Auto nummer drie is bruin. | La voiture 1 est rose. La voiture 2 est grise. La voiture 3 est brune. | auto=pink + auto=gray + auto=brown
+dessin-13 | Auto nummer één is groen. Auto nummer twee is rood. Auto nummer drie is paars. | La voiture 1 est verte. La voiture 2 est rouge. La voiture 3 est mauve. | auto=green + auto=red + auto=purple
+dessin-14 | Auto nummer één is geel. Auto nummer twee is blauw. Auto nummer drie is roze. | La voiture 1 est jaune. La voiture 2 est bleue. La voiture 3 est rose. | auto=yellow + auto=blue + auto=pink
+
+[je-sais]
+# « Je sais déjà… » : id | phrase | où s'entraîner. À relire par l'enseignant (2026-12-24).
+sais-1 | Je sais dire ma couleur préférée. | decouvre
+sais-2 | Je sais dire onze couleurs. | entraine
+sais-3 | Je sais dessiner des voitures de la bonne couleur. | joue/dessine
